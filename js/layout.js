@@ -13,11 +13,11 @@
   var MENU = [
     { key: 'nav.products', zh: '产品交易',   hash: '#trade',  route: 'product'   }, // GPU Shop
     { key: 'nav.repair',   zh: '维修服务',   hash: '#repair'                    }, // Repair
-    { key: 'nav.ops',      zh: '算力运维',   page: 'ops.html',       route: 'ops'      }, // O&M
+    { key: 'nav.ops',      zh: '算力运维',   page: 'ops',       route: 'ops'      }, // O&M
     { key: 'nav.cases',    zh: '维修案例',   hash: '#cases',  route: 'cases'     }, // Cases
     { key: 'nav.kb',       zh: '技术知识库', page: 'blog/',          route: 'blog'     }, // Tech Knowledge Base
-    { key: 'nav.tradeIn',  zh: '以旧换新',   page: 'trade-in.html',  route: 'trade-in' }, // Trade-In
-    { key: 'nav.hosting',  zh: '机房托管',   page: 'hosting.html',   route: 'hosting'  }, // Hosting
+    { key: 'nav.tradeIn',  zh: '以旧换新',   page: 'trade-in',  route: 'trade-in' }, // Trade-In
+    { key: 'nav.hosting',  zh: '机房托管',   page: 'hosting',   route: 'hosting'  }, // Hosting
     { key: 'nav.training', zh: '维修培训',   page: 'training/',      route: 'training' }, // GPU Repair Training
     { key: 'nav.about',    zh: '关于我们',   hash: '#about'                     }, // About
     { key: 'nav.contactUs',zh: '联系我们',   hash: '#contact'                    }  // Contact Us
