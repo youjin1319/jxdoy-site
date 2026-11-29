@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="yandex-verification" content="24c87bd1b59ef7a8">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<title>B300 GPU Power Consumption: TDP &amp; Server Power Guide</title>
+<meta name="description" content="B300 GPU power consumption explained: TDP, per-rack B300 server power, cooling and PSU sizing. Get a quote for supply, rental, buyback or maintenance.">
+<meta name="keywords" content="b300 gpu power consumption,b300 gpu tdp,b300 server power">
+<link rel="canonical" href="https://jxdoy.com/b300-gpu-power-consumption-tdp">
+<meta property="og:type" content="website">
+<meta property="og:title" content="B300 GPU Power Consumption, TDP and Server Power: A Buyer's Guide">
+<meta property="og:url" content="https://jxdoy.com/b300-gpu-power-consumption-tdp">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "B300 GPU Power Consumption, TDP and Server Power: A Buyer's Guide",
+  "description": "B300 GPU power consumption explained: TDP, per-rack B300 server power, cooling and PSU sizing. Get a quote for supply, rental, buyback or maintenance.",
+  "datePublished": "2026-11-10",
+  "dateModified": "2026-11-10",
+  "author": {
+    "@type": "Organization",
+    "name": "杭州九旭",
+    "url": "https://jxdoy.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://jxdoy.com/#organization",
+    "name": "杭州九旭"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://jxdoy.com/b300-gpu-power-consumption-tdp"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much power does a single B300 GPU consume?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Published figures place B300 per-GPU TDP at roughly 1,400 W, meaningfully higher than the ~1,000 W class of the prior B200 generation. That figure is a thermal design point under sustained load; real draw fluctuates with workload, clocks and cooling. Confirm the exact value against the OEM datasheet for the specific SKU you intend to deploy."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is B300 GPU TDP the same as B300 server power?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. TDP covers the accelerator package only. B300 server power is the full AC draw at the PDU, including CPUs, memory, NICs, NVSwitch, fans or pumps, and PSU conversion losses. An 8-GPU B300 node typically lands around 10–12 kW, and rack-scale 72-GPU systems are quoted above 120 kW. Always size facilities against measured node draw."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can my existing data centre support B300 server power?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "At 10–12 kW per node and 120 kW+ per rack, most legacy air-cooled halls cannot. You will usually need liquid cooling — direct-to-chip with CDUs — plus higher-capacity busway, floor loading assessment and additional facility headroom of 20–30%. We can help model the requirements against your site before you commit to hardware."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does power consumption affect B300 rental pricing?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Rental pricing reflects the GPU configuration, node density, cooling design, contract length and service level — and power-hungry platforms carry higher facility and cooling costs for the provider. We quote per project rather than publishing fixed rates. Share your workload, duration and site constraints and we will return a configured proposal."
+      }
+    }
+  ]
+}
+</script>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #0a0a0f; color: #e0e0ec; font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; line-height: 1.85; padding: 40px 20px; }
+.wrap { max-width: 780px; margin: 0 auto; }
+.breadcrumb { font-size: 14px; color: #7a7a90; margin-bottom: 24px; }
+.breadcrumb a { color: #5b9dff; text-decoration: none; }
+h1 { font-size: 30px; font-weight: 700; color: #fff; margin-bottom: 14px; line-height: 1.4; }
+.meta { color: #606078; font-size: 14px; margin-bottom: 32px; padding-bottom: 20px; border-bottom: 1px solid #1e1e2e; }
+h2 { font-size: 22px; color: #fff; margin: 40px 0 16px; padding-left: 12px; border-left: 3px solid #5b9dff; }
+h3 { font-size: 18px; color: #d0d0e0; margin: 28px 0 12px; }
+p { margin-bottom: 16px; color: #c0c0d0; }
+ul, ol { margin: 0 0 20px 24px; color: #c0c0d0; }
+li { margin-bottom: 8px; }
+table { width: 100%; border-collapse: collapse; margin: 20px 0 28px; font-size: 15px; }
+th { background: #16161f; color: #fff; text-align: left; padding: 12px 14px; border: 1px solid #24243a; font-weight: 600; }
+td { padding: 12px 14px; border: 1px solid #24243a; color: #c0c0d0; }
+tr:nth-child(even) td { background: #10101a; }
+strong { color: #fff; }
+.cta { margin-top: 48px; padding: 28px; background: linear-gradient(135deg,#12121c,#1a1a2e); border: 1px solid #2a2a3e; border-radius: 12px; text-align: center; }
+.cta h3 { margin-top: 0; color: #fff; }
+.cta p { color: #9090a8; font-size: 15px; }
+.cta a { display: inline-block; background: #5b9dff; color: #0a0a0f; padding: 12px 32px; border-radius: 8px; text-decoration: none; font-weight: 600; }
+footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid #1e1e2e; color: #606078; font-size: 14px; text-align: center; }
+footer a { color: #5b9dff; text-decoration: none; }
+</style>
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GLPMJ9Z9G1"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-GLPMJ9Z9G1', { anonymize_ip: true });
+</script>
+<!-- End Google Analytics 4 -->
+<!-- Microsoft Clarity -->
+<script type="text/javascript">
+(function(c,l,a,r,i,t,y){
+  c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+  t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+  y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(window, document, "clarity", "script", "zc05idord1");
+</script>
+<!-- End Microsoft Clarity -->
+</head>
+<body>
+<div class="wrap">
+
+<div class="breadcrumb"><a href="https://jxdoy.com/">Home</a> › B300 GPU Server</div>
+
+<h1>B300 GPU Power Consumption, TDP and Server Power: A Buyer's Guide</h1>
+<div class="meta">Hangzhou Jiuxu GPU Infrastructure Team · 2026-11-10 · B300 Supply · Global Delivery · 60-Day Warranty</div>
+
+<h2>B300 GPU Power Consumption: The Headline Numbers</h2>
+<p>NVIDIA's Blackwell Ultra generation — widely referred to by buyers, integrators and resellers as <strong>B300</strong> — sits at the top of the current accelerator stack, and its power envelope is the first number any infrastructure team has to plan around. Public vendor and OEM documentation places per-GPU TDP in the region of <strong>1,400 W</strong>, a substantial step up from the ~1,000 W class of the previous B200 generation. Final figures vary by SKU, board design, memory configuration and the OEM's thermal solution.</p>
+<p>That headline number matters, but it is rarely the number you actually design a data hall against. Facilities, colocation providers and finance teams should plan against <strong>whole-node and whole-rack draw</strong>, not the GPU package alone. This guide explains the difference, shows how to size power and cooling, and outlines what drives pricing when you buy, rent or refresh B300 capacity.</p>
+
+<h2>B300 GPU TDP vs. Real-World B300 Server Power</h2>
+<p><strong>B300 GPU TDP</strong> is a thermal design point: it describes the sustained heat load the GPU package is designed to dissipate under sustained compute workloads. <strong>B300 server power</strong> is something different — it is the AC input draw of a complete node measured at the rack PDU, and it includes every component that supports the GPUs:</p>
+<ul><li>Host CPUs and system memory in the head node</li><li>HBM stacks and on-package memory (already inside the GPU figure, but thermally coupled)</li><li>NVSwitch / scale-up fabric silicon and retimers</li><li>Scale-out NICs and DPUs — often 400G or 800G per GPU</li><li>Fan trays or liquid-cooling pumps and CDUs</li><li>PSU conversion losses (typically 3–8% at load) and redundancy overhead</li></ul>
+<p>In practice, an 8-GPU B300 node lands in the <strong>10–12 kW</strong> AC range depending on CPU count, NIC load and cooling method, and a 72-GPU rack-scale system such as GB300 NVL72 is widely quoted at <strong>120 kW and above</strong>. Liquid cooling is effectively mandatory at that density; air-cooled deployment is only realistic for small, under-clocked node counts.</p>
+
+<h2>B300 Power Planning Reference</h2>
+<p>The table below is an indicative planning aid for early-stage sizing. Always confirm against the specific OEM datasheet and your actual workload profile — inference at sustained load and bursty fine-tuning behave very differently at the PDU.</p>
+<table><tr><th>Planning item</th><th>Indicative figure</th><th>What it means for your design</th></tr><tr><td>Per-GPU TDP (B300)</td><td>~1,400 W class</td><td>Thermal design point per accelerator package</td></tr><tr><td>8-GPU node AC draw</td><td>~10–12 kW</td><td>Size circuit breakers and PDU drops from this, not from TDP</td></tr><tr><td>Rack-scale system (72 GPUs)</td><td>~120 kW+</td><td>Requires liquid cooling, high-density busway and CDU capacity</td></tr><tr><td>PSU configuration</td><td>N+N or N+1 per node</td><td>Redundancy raises nameplate capacity above steady-state draw</td></tr><tr><td>Cooling approach</td><td>Direct-to-chip liquid; air only at low density</td><td>Drives CDU sizing, floor loading and facility retrofit cost</td></tr><tr><td>Facility headroom</td><td>20–30% above steady state</td><td>Absorbs transients, GPU boost behaviour and future refresh</td></tr></table>
+
+<h2>What Drives the Price of B300 Capacity</h2>
+<p>B300 pricing is not a single list number — it is a function of configuration, delivery and service scope. When you request a quote from us, expect the following factors to shape it:</p>
+<ul><li><strong>SKU and memory configuration</strong> — board variant, HBM capacity and interconnect topology</li><li><strong>Node integration</strong> — bare GPU, integrated 8-GPU node, or full rack-scale system</li><li><strong>Cooling design</strong> — air, direct-to-chip liquid, or a facility-ready CDU loop</li><li><strong>Networking</strong> — scale-out NIC speed and switch fabric included or excluded</li><li><strong>Delivery region and logistics</strong> — destination, customs documentation and lead time</li><li><strong>Service level</strong> — warranty length, on-site spares pool, advance replacement terms</li><li><strong>Commercial model</strong> — outright purchase, short- or long-term rental, or lease-to-own</li></ul></ul>
+<p>Because these variables move together, we quote per project rather than publishing fixed prices. Send us your target workload, density and timeline and we will return a configured proposal with the power and cooling implications made explicit.</p>
+
+<h2>Why Buyers Work With Hangzhou Jiuxu</h2>
+<p>Hangzhou Jiuxu (jxdoy.com) supplies, rents, buys back and maintains enterprise GPU infrastructure, including Blackwell-generation accelerators and the power-dense platforms around them. Our team supports the full lifecycle:</p>
+<ul><li><strong>Supply</strong> — new and fully tested GPU servers, nodes and rack-scale systems configured to your specification</li><li><strong>Rental</strong> — short-term and multi-quarter capacity for training bursts, pilots and overflow</li><li><strong>Buyback and recycling</strong> — residual-value assessment and compliant asset recovery for legacy fleets</li><li><strong>Maintenance and spares</strong> — diagnostics, component replacement and service plans</li><li><strong>Global delivery</strong> — export documentation and logistics coordination on every shipment</li></ul></ul>
+<p>All transactions are handled in line with applicable export control, sanctions and trade compliance requirements. We do not assist buyers in circumventing any regulatory restriction; where a destination or end use requires authorisation, we will tell you plainly and work within the rules.</p>
+
+<h2>Frequently Asked Questions</h2>
+<h3>How much power does a single B300 GPU consume?</h3><p>Published figures place B300 per-GPU TDP at roughly 1,400 W, meaningfully higher than the ~1,000 W class of the prior B200 generation. That figure is a thermal design point under sustained load; real draw fluctuates with workload, clocks and cooling. Confirm the exact value against the OEM datasheet for the specific SKU you intend to deploy.</p>
+<h3>Is B300 GPU TDP the same as B300 server power?</h3><p>No. TDP covers the accelerator package only. B300 server power is the full AC draw at the PDU, including CPUs, memory, NICs, NVSwitch, fans or pumps, and PSU conversion losses. An 8-GPU B300 node typically lands around 10–12 kW, and rack-scale 72-GPU systems are quoted above 120 kW. Always size facilities against measured node draw.</p>
+<h3>Can my existing data centre support B300 server power?</h3><p>At 10–12 kW per node and 120 kW+ per rack, most legacy air-cooled halls cannot. You will usually need liquid cooling — direct-to-chip with CDUs — plus higher-capacity busway, floor loading assessment and additional facility headroom of 20–30%. We can help model the requirements against your site before you commit to hardware.</p>
+<h3>Does power consumption affect B300 rental pricing?</h3><p>Yes. Rental pricing reflects the GPU configuration, node density, cooling design, contract length and service level — and power-hungry platforms carry higher facility and cooling costs for the provider. We quote per project rather than publishing fixed rates. Share your workload, duration and site constraints and we will return a configured proposal.</p>
+
+<div class="cta">
+<h3>Need B300 GPU servers? Get a quote today.</h3>
+<p>Supply · Rental · Trade-in · Chip-level repair &amp; maintenance. Global shipping, 60-day warranty, 24/7 support.</p>
+<a href="https://jxdoy.com/#contact">Contact Us</a>
+</div>
+
+<footer>
+© 2026 杭州九旭 · <a href="https://jxdoy.com/">jxdoy.com</a> · <a href="https://jxdoy.com/sitemap.xml">Sitemap</a>
+</footer>
+
+</div>
+</body>
+</html>

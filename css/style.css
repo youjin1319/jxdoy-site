@@ -1,0 +1,198 @@
+/* ====== Custom Styles for 杭州九旭 ====== */
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Selection */
+::selection {
+  background: rgba(0, 212, 255, 0.3);
+  color: #fff;
+}
+
+/* === Reveal Animation === */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger delays */
+.delay-100 { transition-delay: 0.1s; }
+.delay-200 { transition-delay: 0.2s; }
+.delay-400 { transition-delay: 0.4s; }
+.delay-600 { transition-delay: 0.6s; }
+
+/* Keyframe for fade-in-up (hero) */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in-up {
+  opacity: 0;
+  animation: fadeInUp 0.8s ease-out forwards;
+}
+.animate-fade-in-up.delay-200 { animation-delay: 0.2s; }
+.animate-fade-in-up.delay-400 { animation-delay: 0.4s; }
+.animate-fade-in-up.delay-600 { animation-delay: 0.6s; }
+
+/* Keyframe for simple fade-in */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+.animate-fade-in {
+  opacity: 0;
+  animation: fadeIn 0.6s ease-out forwards;
+}
+
+/* === Product Card Hover === */
+.product-card {
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.product-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(0, 212, 255, 0.5);
+  box-shadow: 0 0 30px rgba(0, 212, 255, 0.08), 0 0 60px rgba(37, 99, 235, 0.05);
+}
+.product-card .h-48 {
+  transition: transform 0.4s ease;
+}
+.product-card:hover .h-48 {
+  transform: scale(1.05);
+}
+.product-card .h-48 i {
+  transition: transform 0.4s ease, opacity 0.4s ease;
+}
+.product-card:hover .h-48 i {
+  transform: scale(1.2);
+  opacity: 0.6;
+}
+
+/* === Category Tab === */
+.cat-tab {
+  transition: all 0.25s ease;
+}
+.cat-tab.active {
+  background: rgba(0, 212, 255, 0.15);
+  color: #00d4ff;
+  border-color: rgba(0, 212, 255, 0.3);
+  box-shadow: 0 0 15px rgba(0, 212, 255, 0.1);
+}
+
+/* === Case Card === */
+.case-card:hover {
+  border-color: rgba(0, 212, 255, 0.3);
+}
+.case-card:hover .case-after {
+  opacity: 1;
+}
+
+/* === Navbar scroll effect === */
+#navbar.scrolled {
+  background: rgba(10, 10, 15, 0.95);
+  border-bottom-color: rgba(30, 30, 46, 0.8);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* === Mobile menu === */
+#mobileMenu.show {
+  display: block;
+}
+
+/* === Counter animation === */
+.counter {
+  display: inline-block;
+}
+
+/* === Scrollbar === */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0a0f;
+}
+::-webkit-scrollbar-thumb {
+  background: #1e1e2e;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2e2e4e;
+}
+
+/* === Floating CTA pulse === */
+@keyframes floatPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(0, 212, 255, 0.3); }
+  50%      { box-shadow: 0 0 0 12px rgba(0, 212, 255, 0); }
+}
+.fixed.bottom-8.right-8 a:first-child {
+  animation: floatPulse 2s infinite;
+}
+
+/* === Stats box glow === */
+#trade ~ section:first-of-type .rounded-2xl {
+  box-shadow: 0 0 60px rgba(0, 212, 255, 0.05), 0 0 100px rgba(37, 99, 235, 0.03);
+}
+
+/* === Responsive adjustments === */
+@media (max-width: 768px) {
+  .product-card:hover {
+    transform: translateY(-3px);
+  }
+
+  h1 {
+    font-size: 2rem !important;
+  }
+  h2 {
+    font-size: 1.75rem !important;
+  }
+
+  .reveal {
+    transform: translateY(15px);
+  }
+}
+
+/* === Case before/after layers === */
+.case-before,
+.case-after {
+  transition: opacity 0.5s ease;
+}
+
+/* === Pricing table highlight glow === */
+.border-accent\\/50:has(+ .bg-gradient-to-b) {
+  /* Adjacent sibling glow handled by border */
+}
+
+/* === Gradient text helper === */
+.gradient-text {
+  background: linear-gradient(135deg, #00d4ff, #2563eb);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* === AEO answer cards === */
+.aeo-card {
+  border-left: 4px solid rgba(0, 212, 255, 0.5);
+}
+.aeo-card:hover {
+  border-left-color: #2563eb;
+}
+
+/* === swap table === */
+.swap-table th {
+  background: rgba(0, 212, 255, 0.08);
+  color: #e5e7eb;
+  font-weight: 600;
+}
+.swap-table td {
+  color: #9ca3af;
+}
+.swap-table tr:hover td {
+  background: rgba(0, 212, 255, 0.04);
+}

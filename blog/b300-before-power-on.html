@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<title data-i18n="meta.title">B300千万级的机器，摆上台第一件事不是拆 | 杭州九旭</title>
+<meta name="description" content="千万级B300设备的维修纪律：先静态后动态、报错是结果不是答案、留痕可回溯、能连续跑才算修好。上电前必须做完的检查顺序，以及为什么不能插电先看反应。">
+<meta name="keywords" content="B300维修,高价值设备维修,上电时序,静态检测,Burn-in,维修纪律,GPU维修流程">
+<link rel="canonical" href="https://jxdoy.com/blog/b300-before-power-on">
+<meta property="og:type" content="article">
+<meta property="og:title" content="B300千万级的机器，摆上台第一件事不是拆">
+<meta property="og:url" content="https://jxdoy.com/blog/b300-before-power-on">
+<meta property="og:locale" content="zh_CN">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "B300千万级的机器，摆上台第一件事不是拆",
+  "description": "千万级B300设备的维修纪律：先静态后动态、报错是结果不是答案、留痕可回溯、能连续跑才算修好。",
+  "datePublished": "2026-11-09",
+  "dateModified": "2026-11-11",
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://jxdoy.com/#organization",
+    "name": "杭州九旭",
+    "logo": { "@type": "ImageObject", "url": "https://jxdoy.com/assets/images/logo.svg" }
+  },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://jxdoy.com/blog/b300-before-power-on" }
+}
+</script>
+
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #0a0a0f; color: #e0e0ec; font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; line-height: 1.85; padding: 104px 20px 40px; }
+.wrap { max-width: 780px; margin: 0 auto; }
+.breadcrumb { font-size: 14px; color: #7a7a90; margin-bottom: 24px; }
+.breadcrumb a { color: #5b9dff; text-decoration: none; }
+h1 { font-size: 30px; font-weight: 700; color: #fff; margin-bottom: 14px; line-height: 1.4; }
+.meta { color: #606078; font-size: 14px; margin-bottom: 32px; padding-bottom: 20px; border-bottom: 1px solid #1e1e2e; }
+h2 { font-size: 22px; color: #fff; margin: 40px 0 16px; padding-left: 12px; border-left: 3px solid #5b9dff; }
+h3 { font-size: 18px; color: #d0d0e0; margin: 28px 0 12px; }
+p { margin-bottom: 16px; color: #c0c0d0; }
+ul, ol { margin: 0 0 20px 24px; color: #c0c0d0; }
+li { margin-bottom: 8px; }
+strong { color: #fff; }
+.warn { background: #1a1410; border-left: 3px solid #ff9d4d; padding: 16px 18px; margin: 24px 0; border-radius: 6px; color: #e0c0a0; font-size: 15px; }
+.cta { margin-top: 48px; padding: 28px; background: linear-gradient(135deg,#12121c,#1a1a2e); border: 1px solid #2a2a3e; border-radius: 12px; text-align: center; }
+.cta h3 { margin-top: 0; color: #fff; }
+.cta p { color: #9090a8; font-size: 15px; }
+.cta a { display: inline-block; background: #5b9dff; color: #0a0a0f; padding: 12px 32px; border-radius: 8px; text-decoration: none; font-weight: 600; }
+footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid #1e1e2e; color: #606078; font-size: 14px; text-align: center; }
+footer a { color: #5b9dff; text-decoration: none; }
+</style>
+<link rel="stylesheet" href="../css/layout.css">
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GLPMJ9Z9G1"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-GLPMJ9Z9G1', { anonymize_ip: true });
+</script>
+<!-- End Google Analytics 4 -->
+<!-- Microsoft Clarity -->
+<script type="text/javascript">
+(function(c,l,a,r,i,t,y){
+  c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+  t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+  y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(window, document, "clarity", "script", "zc05idord1");
+</script>
+<!-- End Microsoft Clarity -->
+</head>
+<body>
+
+<!-- 全局导航（根 Layout）：js/layout.js 注入 -->
+<script src="../js/layout.js"></script>
+<div class="wrap">
+
+<div class="breadcrumb"><a href="https://jxdoy.com/" data-i18n="art.b300p.crumbHome">首页</a> › <a href="/blog/" data-i18n="footer.kb">技术知识库</a> › <span data-i18n="art.b300p.crumbCat">维修工艺</span></div>
+
+<h1>B300千万级的机器，摆上台第一件事不是拆</h1>
+<div class="meta" data-i18n="art.b300p.meta">行业实操分享 · 2026-11-09 · 阅读约4分钟</div>
+
+<p>一台八位数的设备摆上工作台，最不该做的动作，是插电看看什么反应。</p>
+
+<p>越贵的机器，越要先忍住。</p>
+
+<h2>01 ｜ 上电不是诊断，是赌</h2>
+
+<p>供电域短路、板层受潮、器件击穿，断电时还能查还能救；一带电，一个点烧成一片，本可修的板子直接判废。所以顺序是反的：先静态后动态，外观、阻值、绝缘、上电时序条件一项项过完，再谈通电。</p>
+
+<div class="warn"><strong>◆ 贵的机器不是修坏的，是“看一眼”看坏的。</strong></div>
+
+<h2>02 ｜ 报错是结果，不是答案</h2>
+
+<p>HBM3E 报错、ECC 告警、卡不识别、链路丢失，系统给的是最后扛不住的那一环，不是最先出问题的地方。根因常在上游：供电纹波、时序、互连阻抗、主板某一路。只盯报错修，件换了、点亮了，跑两小时又回去了。</p>
+
+<p>先把范围从整机缩到板级、再缩到供电域或互连域，X-Ray、红外、阻抗这些无损手段排在前面，让“拆”来得尽量晚、尽量准。</p>
+
+<div class="warn"><strong>◆ 报错是结果，不是答案。</strong></div>
+
+<h2>03 ｜ 最值钱的不是手，是忍住不动手那半天</h2>
+
+<p>“差不多”是这行最贵的三个字。参数差一点、时序差一点，普通设备上只是偶尔重启，这类设备上就是整批任务中断。所以每次返修都得说清三件事：为什么动这里、之前排除了什么、动完靠什么验证。说不清，就不动。</p>
+
+<p>留痕不是给谁检查，是给下一次同样的故障留一条能走回去的路。</p>
+
+<div class="warn"><strong>◆ 说不清为什么修，就别动手。</strong></div>
+
+<h2>04 ｜ 能开机是给机器看的，能连续跑才是给人看的</h2>
+
+<p>点亮只是最容易的一步。无损核验、长时间 Burn-in、满负载复测、数据留档，才算具备交付条件；热起来才出状况，是这类设备最典型的脾气。</p>
+
+<p>还有一类情况，我们一上手就说修不了——不是没把握修亮，是没把握让它稳定跑完整个生命周期。千万级的设备，对方要的是确定性，不是奇迹。</p>
+
+<p>你们碰到过“修完又退回来”吗？最后查出来是哪一层，评论区聊聊。</p>
+
+<div class="cta">
+<h3 data-i18n="art.b300p.ctaTitle">高价值设备需要检修？</h3>
+<p data-i18n="art.b300p.ctaSub">先静态后动态标准流程 · X-Ray探伤 · Burn-in老化验证 · 全国28城上门</p>
+<a href="https://jxdoy.com/#contact" data-i18n="btn.contact">立即咨询</a>
+</div>
+
+<footer>
+<span data-i18n="art.b300p.footText">杭州九旭 · 英伟达GPU二手交易与芯片级维修</span><br>
+<a href="https://jxdoy.com/" data-i18n="footer.backHome">返回首页</a> · <a href="/blog/" data-i18n="footer.kb">技术知识库</a><br><span class="blog-contact-line"><span data-i18n="contact.phone">电话</span> +86 13325714313 · <span data-i18n="contact.wechat">微信</span> 13325714313 <button type="button" class="copy-btn" data-copy="13325714313" data-done-zh="已复制" data-done-en="Copied" data-i18n="contact.copy" onclick="jxCopy(this)">复制</button> · <span data-i18n="contact.whatsapp">WhatsApp</span> <a href="https://wa.me/8613325714313" target="_blank" rel="noopener">+86 13325714313</a> · <span data-i18n="contact.email">邮箱</span> <a href="mailto:xjhua188@gmail.com">xjhua188@gmail.com</a></span>
+</footer>
+
+</div>
+<script src="../js/i18n.js"></script>
+<script>
+i18n.register({
+  'meta.title': { zh:'B300千万级的机器，摆上台第一件事不是拆 | 杭州九旭', en:'A Ten-Million-Yuan B300 on the Bench: The First Move Is Not to Disassemble | Hangzhou Jiuxu' },
+  'art.b300p.crumbHome': { zh:'首页', en:'Home' },
+  'art.b300p.crumbCat': { zh:'维修工艺', en:'Repair Discipline' },
+  'art.b300p.meta': { zh:'行业实操分享 · 2026-11-09 · 阅读约4分钟', en:'Industry Field Notes · 2026-11-09 · ~4 min read' },
+  'art.b300p.ctaTitle': { zh:'高价值设备需要检修？', en:'High-Value Equipment Needing Repair?' },
+  'art.b300p.ctaSub': { zh:'先静态后动态标准流程 · X-Ray探伤 · Burn-in老化验证 · 全国28城上门', en:'Static-first workflow · X-Ray inspection · Burn-in validation · On-site service in 28 cities' },
+  'art.b300p.footText': { zh:'杭州九旭 · 英伟达GPU二手交易与芯片级维修', en:'Hangzhou Jiuxu · Pre-Owned NVIDIA GPU Trading & Chip-Level Repair' }
+});
+</script>
+<script src="https://lead-bot.xjhua188.workers.dev/widget.js?site=jxdoy" defer></script>
+</body>
+</html>

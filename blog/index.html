@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0a0a0f">
+<meta name="author" content="杭州九旭">
+<title data-i18n="meta.title">GPU维修与二手GPU知识库 | 杭州九旭技术文章</title>
+<meta name="description" content="杭州九旭GPU技术知识库：A100/H100维修价格、显存损坏诊断、二手GPU验机流程、BGA返修原理、矿卡识别方法。10年以上芯片级维修经验，修复率99.2%。">
+<meta name="keywords" content="GPU维修,A100维修,H100维修,显存损坏,二手GPU,矿卡识别,BGA返修,GPU掉卡,杭州九旭">
+<link rel="canonical" href="https://jxdoy.com/blog/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="杭州九旭">
+<meta property="og:title" content="GPU维修与二手GPU知识库 | 杭州九旭">
+<meta property="og:description" content="A100/H100维修价格、显存损坏诊断、二手GPU验机、矿卡识别方法。">
+<meta property="og:url" content="https://jxdoy.com/blog/">
+<meta property="og:locale" content="zh_CN">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "@id": "https://jxdoy.com/blog/#collection",
+  "url": "https://jxdoy.com/blog/",
+  "name": "GPU维修与二手GPU知识库",
+  "description": "杭州九旭GPU技术文章合集，覆盖维修价格、故障诊断、验机流程、采购指南。",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://jxdoy.com/#website",
+    "url": "https://jxdoy.com",
+    "name": "杭州九旭"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://jxdoy.com/#organization",
+    "name": "杭州九旭",
+    "url": "https://jxdoy.com"
+  },
+  "mainEntity": {
+    "@type": "ItemList",
+    "numberOfItems": 10,
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "A100/H100显卡维修价格与周期全解析", "url": "https://jxdoy.com/blog/a100-h100-repair-price" },
+      { "@type": "ListItem", "position": 2, "name": "GPU显存损坏怎么判断？显存故障诊断完全指南", "url": "https://jxdoy.com/blog/vram-failure-diagnosis" },
+      { "@type": "ListItem", "position": 3, "name": "GPU掉卡/不识别故障排查手册", "url": "https://jxdoy.com/blog/gpu-drop-detection" },
+      { "@type": "ListItem", "position": 4, "name": "二手GPU验机流程：从GPU-Z到FurMark", "url": "https://jxdoy.com/blog/used-gpu-inspection" },
+      { "@type": "ListItem", "position": 5, "name": "矿卡识别方法与避坑指南", "url": "https://jxdoy.com/blog/mining-card-identification" },
+      { "@type": "ListItem", "position": 6, "name": "BGA芯片级返修究竟是什么？", "url": "https://jxdoy.com/blog/bga-rework-explained" },
+      { "@type": "ListItem", "position": 7, "name": "H100/H200/B300集群故障排查：HGX平台CRPS电源实操维修分享", "url": "https://jxdoy.com/blog/hgx-crps-power-repair" },
+      { "@type": "ListItem", "position": 8, "name": "GB300别盲目上手！国内存量很少，踩一次坑代价都很大", "url": "https://jxdoy.com/blog/gb300-hands-on-guide" },
+      { "@type": "ListItem", "position": 9, "name": "H200、B300集群看多了！不到3万，华硕GX10桌面GB超算，对标DGX Spark", "url": "https://jxdoy.com/blog/gx10-desktop-supercomputer" },
+      { "@type": "ListItem", "position": 10, "name": "B300千万级的机器，摆上台第一件事不是拆", "url": "https://jxdoy.com/blog/b300-before-power-on" }
+    ]
+  }
+}
+</script>
+
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background: #0a0a0f; color: #e8e8f0;
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  line-height: 1.8; padding: 104px 20px 40px;
+}
+.wrap { max-width: 860px; margin: 0 auto; }
+.breadcrumb { font-size: 14px; color: #7a7a90; margin-bottom: 24px; }
+.breadcrumb a { color: #5b9dff; text-decoration: none; }
+h1 { font-size: 32px; font-weight: 700; margin-bottom: 12px; color: #fff; }
+.lead { color: #a8a8c0; font-size: 16px; margin-bottom: 40px; padding-bottom: 24px; border-bottom: 1px solid #1e1e2e; }
+.cards { display: grid; gap: 20px; }
+.card {
+  background: #12121c; border: 1px solid #1e1e2e; border-radius: 12px;
+  padding: 24px; transition: all .2s;
+}
+.card:hover { border-color: #5b9dff; transform: translateY(-2px); }
+.card h2 { font-size: 19px; margin-bottom: 10px; }
+.card h2 a { color: #fff; text-decoration: none; }
+.card h2 a:hover { color: #5b9dff; }
+.card p { color: #9090a8; font-size: 15px; }
+.card .meta { margin-top: 14px; font-size: 13px; color: #606078; }
+.tag {
+  display: inline-block; background: #1a1a2e; color: #5b9dff;
+  font-size: 12px; padding: 3px 10px; border-radius: 4px; margin-right: 8px;
+}
+.cta {
+  margin-top: 48px; padding: 28px; background: linear-gradient(135deg, #12121c, #1a1a2e);
+  border: 1px solid #2a2a3e; border-radius: 12px; text-align: center;
+}
+.cta h3 { font-size: 20px; margin-bottom: 10px; }
+.cta p { color: #9090a8; font-size: 15px; margin-bottom: 18px; }
+.cta a {
+  display: inline-block; background: #5b9dff; color: #0a0a0f;
+  padding: 12px 32px; border-radius: 8px; text-decoration: none;
+  font-weight: 600; transition: .2s;
+}
+.cta a:hover { background: #7db0ff; }
+footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid #1e1e2e; color: #606078; font-size: 14px; text-align: center; }
+footer a { color: #5b9dff; text-decoration: none; }
+</style>
+<link rel="stylesheet" href="../css/layout.css">
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GLPMJ9Z9G1"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-GLPMJ9Z9G1', { anonymize_ip: true });
+</script>
+<!-- End Google Analytics 4 -->
+<!-- Microsoft Clarity -->
+<script type="text/javascript">
+(function(c,l,a,r,i,t,y){
+  c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+  t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+  y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(window, document, "clarity", "script", "zc05idord1");
+</script>
+<!-- End Microsoft Clarity -->
+</head>
+<body>
+<!-- 全局导航（根 Layout）：js/layout.js 注入 -->
+<script src="../js/layout.js"></script>
+<div class="wrap">
+
+  <div class="breadcrumb"><a href="https://jxdoy.com/" data-i18n="blogx.crumb.home">首页</a> › <span data-i18n="blogx.crumb.kb">GPU技术知识库</span></div>
+
+  <h1 data-i18n="blogx.h1">GPU维修与二手GPU知识库</h1>
+  <p class="lead" data-i18n="blogx.lead">杭州九旭技术团队撰写的芯片级维修与二手GPU交易实务文章。涵盖维修价格、故障诊断、验机流程、采购避坑，基于10年以上一线维修经验与真实案例数据。</p>
+
+  <div class="cards">
+
+    <div class="card">
+      <h2><a href="/blog/a100-h100-repair-price.html" data-i18n="blogx.c1.title">A100/H100显卡维修价格与周期全解析</a></h2>
+      <p data-i18n="blogx.c1.desc">数据中心级GPU维修的真实成本结构：显存颗粒更换、核心重植、底板BGA加焊分别报价多少？为什么H100维修比A100贵将近一倍？附常见故障类型与对应价格区间。</p>
+      <div class="meta"><span class="tag" data-i18n="blogx.c1.tag1">企业级GPU</span><span class="tag" data-i18n="blogx.c1.tag2">价格透明</span><span data-i18n="blogx.c1.meta">2026-10-14 · 约3200字</span></div>
+    </div>
+
+    <div class="card">
+      <h2><a href="/blog/vram-failure-diagnosis.html" data-i18n="blogx.c2.title">GPU显存损坏怎么判断？显存故障诊断完全指南</a></h2>
+      <p data-i18n="blogx.c2.desc">花屏、黑屏、跑分异常、游戏闪退——哪些是显存故障，哪些是核心或供电问题？教你用免费工具做初步定位，避免被不良商家以"核心坏了"为由漫天要价。</p>
+      <div class="meta"><span class="tag" data-i18n="blogx.c2.tag1">故障诊断</span><span class="tag" data-i18n="blogx.c2.tag2">自助排查</span><span data-i18n="blogx.c2.meta">2026-10-14 · 约2800字</span></div>
+    </div>
+
+    <div class="card">
+      <h2><a href="/blog/gpu-drop-detection.html" data-i18n="blogx.c3.title">GPU掉卡/不识别故障排查手册</a></h2>
+      <p data-i18n="blogx.c3.desc">服务器8卡只认7张、NVSwitch链路异常、系统反复失联。掉卡故障的五个层级排查路径，以及什么时候必须送修而不能自行处理。</p>
+      <div class="meta"><span class="tag" data-i18n="blogx.c3.tag1">服务器GPU</span><span class="tag" data-i18n="blogx.c3.tag2">掉卡故障</span><span data-i18n="blogx.c3.meta">2026-10-14 · 约2600字</span></div>
+    </div>
+
+    <div class="card">
+      <h2><a href="/blog/used-gpu-inspection.html" data-i18n="blogx.c4.title">二手GPU验机流程：从GPU-Z到FurMark</a></h2>
+      <p data-i18n="blogx.c4.desc">买二手A100/H100/4090必做的七步验机。GPU-Z看参数、FurMark烤机看稳定性、3DMark比跑分、SN码查保修，每一步该看什么数值、什么范围算正常。</p>
+      <div class="meta"><span class="tag" data-i18n="blogx.c4.tag1">二手交易</span><span class="tag" data-i18n="blogx.c4.tag2">验机流程</span><span data-i18n="blogx.c4.meta">2026-10-14 · 约2900字</span></div>
+    </div>
+
+    <div class="card">
+      <h2><a href="/blog/mining-card-identification.html" data-i18n="blogx.c5.title">矿卡识别方法与避坑指南</a></h2>
+      <p data-i18n="blogx.c5.desc">外观、BIOS、显存品牌、风扇磨损、PCB变色——五个维度识别矿卡。附具体判断标准和常见话术拆解，帮你避开"低价高配"陷阱。</p>
+      <div class="meta"><span class="tag" data-i18n="blogx.c5.tag1">风险识别</span><span class="tag" data-i18n="blogx.c5.tag2">避坑</span><span data-i18n="blogx.c5.meta">2026-10-14 · 约2400字</span></div>
+    </div>
+
+    <div class="card">
+      <h2><a href="/blog/bga-rework-explained.html" data-i18n="blogx.c6.title">BGA芯片级返修究竟是什么？</a></h2>
+      <p data-i18n="blogx.c6.desc">为什么GPU维修要上BGA返修台而不是普通烙铁？微米级焊接、温度曲线、X-RAY探伤分别在做什么，以及没有这些设备会带来什么后果。</p>
+      <div class="meta"><span class="tag" data-i18n="blogx.c6.tag1">维修技术</span><span class="tag" data-i18n="blogx.c6.tag2">工艺科普</span><span data-i18n="blogx.c6.meta">2026-10-14 · 约2200字</span></div>
+    </div>
+
+    <div class="card">
+      <h2><a href="/blog/hgx-crps-power-repair.html" data-i18n="blogx.c7.title">H100/H200/B300集群故障排查：HGX平台CRPS电源实操维修分享</a></h2>
+      <p data-i18n="blogx.c7.desc">机房训练随机掉卡、NVLink Linkdown、持续ECC告警，根源可能不在GPU而在CRPS冗余电源。指示灯状态对照、高频失效点位、五步现场排查流程与维修验收标准。</p>
+      <div class="meta"><span class="tag" data-i18n="blogx.c7.tag1">供电维修</span><span class="tag" data-i18n="blogx.c7.tag2">集群故障</span><span data-i18n="blogx.c7.meta">2026-11-02 · 约2200字</span></div>
+    </div>
+
+    <div class="card">
+      <h2><a href="/blog/gb300-hands-on-guide.html" data-i18n="blogx.c8.title">GB300别盲目上手！国内存量很少，踩一次坑代价都很大</a></h2>
+      <p data-i18n="blogx.c8.desc">GB300 NVL72计算托盘与独立B300 SXM是两套完全不同的体系：NV-HBI紧耦合、无法单卡隔离验证、液冷微渗漏隐性腐蚀。上手前必须分清的架构差异与排查思路。</p>
+      <div class="meta"><span class="tag" data-i18n="blogx.c8.tag1">GB300</span><span class="tag" data-i18n="blogx.c8.tag2">平台认知</span><span data-i18n="blogx.c8.meta">2026-10-30 · 约2600字</span></div>
+    </div>
+
+    <div class="card">
+      <h2><a href="/blog/gx10-desktop-supercomputer.html" data-i18n="blogx.c9.title">H200、B300集群看多了！不到3万，华硕GX10桌面GB超算，对标DGX Spark</a></h2>
+      <p data-i18n="blogx.c9.desc">原型验证只能排队等集群？华硕Ascent GX10：原生GB10 Grace Blackwell桌面超算，128GB统一内存、FP4 1000 TOPS、整机170W，把前期试错从集群里剥离出来。</p>
+      <div class="meta"><span class="tag" data-i18n="blogx.c9.tag1">桌面超算</span><span class="tag" data-i18n="blogx.c9.tag2">行业观察</span><span data-i18n="blogx.c9.meta">2026-11-05 · 约1800字</span></div>
+    </div>
+
+    <div class="card">
+      <h2><a href="/blog/b300-before-power-on.html" data-i18n="blogx.c10.title">B300千万级的机器，摆上台第一件事不是拆</a></h2>
+      <p data-i18n="blogx.c10.desc">供电域短路一带电就烧成一片；报错只是最后扛不住的一环。千万级设备的维修纪律：先静态后动态、报错不是答案、留痕可回溯、能连续跑才算修好。</p>
+      <div class="meta"><span class="tag" data-i18n="blogx.c10.tag1">维修纪律</span><span class="tag" data-i18n="blogx.c10.tag2">高价值设备</span><span data-i18n="blogx.c10.meta">2026-11-09 · 约900字</span></div>
+    </div>
+
+  </div>
+
+  <div class="cta">
+    <h3 data-i18n="blogx.cta.title">需要GPU检测或维修报价？</h3>
+    <p data-i18n="blogx.cta.desc">全国顺丰包邮寄修，核心城市4小时上门 · 免费检测出不修不收费 · 修复率99.2%</p>
+    <a href="https://jxdoy.com/#contact" data-i18n="blogx.cta.btn">立即咨询报价</a>
+  </div>
+
+  <footer>
+    <span data-i18n="blogx.footer.line">杭州九旭 · 英伟达GPU二手交易与芯片级维修 · 全国28城上门服务</span><br>
+    <a href="https://jxdoy.com/" data-i18n="footer.backHome">返回首页</a>
+    <br><span class="blog-contact-line"><span data-i18n="contact.phone">电话</span> +86 13325714313 · <span data-i18n="contact.wechat">微信</span> 13325714313 <button type="button" class="copy-btn" data-copy="13325714313" data-done-zh="已复制" data-done-en="Copied" data-i18n="contact.copy" onclick="jxCopy(this)">复制</button> · <span data-i18n="contact.whatsapp">WhatsApp</span> <a href="https://wa.me/8613325714313" target="_blank" rel="noopener">+86 13325714313</a> · <span data-i18n="contact.email">邮箱</span> <a href="mailto:xjhua188@gmail.com">xjhua188@gmail.com</a></span>
+  </footer>
+
+</div>
+<script src="../js/i18n.js"></script>
+<script>
+i18n.register({
+  'meta.title': { zh:'GPU维修与二手GPU知识库 | 杭州九旭技术文章', en:'GPU Repair & Pre-Owned GPU Knowledge Base | Hangzhou Jiuxu Tech Articles' },
+  'blogx.crumb.home': { zh:'首页', en:'Home' },
+  'blogx.crumb.kb': { zh:'GPU技术知识库', en:'GPU Tech Knowledge Base' },
+  'blogx.h1': { zh:'GPU维修与二手GPU知识库', en:'GPU Repair & Pre-Owned GPU Knowledge Base' },
+  'blogx.lead': { zh:'杭州九旭技术团队撰写的芯片级维修与二手GPU交易实务文章。涵盖维修价格、故障诊断、验机流程、采购避坑，基于10年以上一线维修经验与真实案例数据。', en:'Practical articles on chip-level repair and the pre-owned GPU trade, written by the Hangzhou Jiuxu engineering team. Repair pricing, fault diagnosis, inspection procedures and buying pitfalls — grounded in 10+ years of front-line repair experience and real case data.' },
+
+  'blogx.c1.title': { zh:'A100/H100显卡维修价格与周期全解析', en:'A100/H100 GPU Repair Pricing & Turnaround, Fully Explained' },
+  'blogx.c1.desc': { zh:'数据中心级GPU维修的真实成本结构：显存颗粒更换、核心重植、底板BGA加焊分别报价多少？为什么H100维修比A100贵将近一倍？附常见故障类型与对应价格区间。', en:'The real cost structure of data center GPU repair: what do VRAM chip replacement, core reballing and baseboard BGA re-soldering each cost? Why does H100 repair cost nearly double an A100? Includes common fault types and their price ranges.' },
+  'blogx.c1.tag1': { zh:'企业级GPU', en:'Enterprise GPU' },
+  'blogx.c1.tag2': { zh:'价格透明', en:'Transparent Pricing' },
+  'blogx.c1.meta': { zh:'2026-10-14 · 约3200字', en:'2026-10-14 · ~3,200 words' },
+
+  'blogx.c2.title': { zh:'GPU显存损坏怎么判断？显存故障诊断完全指南', en:'How to Tell If Your GPU VRAM Is Failing: Complete Diagnostic Guide' },
+  'blogx.c2.desc': { zh:'花屏、黑屏、跑分异常、游戏闪退——哪些是显存故障，哪些是核心或供电问题？教你用免费工具做初步定位，避免被不良商家以"核心坏了"为由漫天要价。', en:'Artifacts, black screens, abnormal benchmark scores, game crashes — which are VRAM faults, and which are core or power-delivery issues? Learn to narrow it down with free tools, and avoid shops that blame a "dead core" to overcharge you.' },
+  'blogx.c2.tag1': { zh:'故障诊断', en:'Fault Diagnosis' },
+  'blogx.c2.tag2': { zh:'自助排查', en:'DIY Troubleshooting' },
+  'blogx.c2.meta': { zh:'2026-10-14 · 约2800字', en:'2026-10-14 · ~2,800 words' },
+
+  'blogx.c3.title': { zh:'GPU掉卡/不识别故障排查手册', en:'GPU Drop-off & Not-Recognized Troubleshooting Manual' },
+  'blogx.c3.desc': { zh:'服务器8卡只认7张、NVSwitch链路异常、系统反复失联。掉卡故障的五个层级排查路径，以及什么时候必须送修而不能自行处理。', en:'A server sees only 7 of its 8 GPUs, NVSwitch links act up, the system keeps losing contact. A five-level troubleshooting path for GPU drop-off faults — and when the card must go to a professional instead.' },
+  'blogx.c3.tag1': { zh:'服务器GPU', en:'Server GPU' },
+  'blogx.c3.tag2': { zh:'掉卡故障', en:'GPU Drop-off' },
+  'blogx.c3.meta': { zh:'2026-10-14 · 约2600字', en:'2026-10-14 · ~2,600 words' },
+
+  'blogx.c4.title': { zh:'二手GPU验机流程：从GPU-Z到FurMark', en:'Pre-Owned GPU Inspection Workflow: From GPU-Z to FurMark' },
+  'blogx.c4.desc': { zh:'买二手A100/H100/4090必做的七步验机。GPU-Z看参数、FurMark烤机看稳定性、3DMark比跑分、SN码查保修，每一步该看什么数值、什么范围算正常。', en:'The seven-step inspection every buyer of a used A100/H100/4090 must run. Check specs with GPU-Z, stability with FurMark, scores with 3DMark, warranty via the SN code — what to look at in each step and what counts as normal.' },
+  'blogx.c4.tag1': { zh:'二手交易', en:'Pre-Owned Trading' },
+  'blogx.c4.tag2': { zh:'验机流程', en:'Inspection Workflow' },
+  'blogx.c4.meta': { zh:'2026-10-14 · 约2900字', en:'2026-10-14 · ~2,900 words' },
+
+  'blogx.c5.title': { zh:'矿卡识别方法与避坑指南', en:'How to Spot Mining Cards & Avoid the Pitfalls' },
+  'blogx.c5.desc': { zh:'外观、BIOS、显存品牌、风扇磨损、PCB变色——五个维度识别矿卡。附具体判断标准和常见话术拆解，帮你避开"低价高配"陷阱。', en:'Five dimensions for spotting ex-mining cards: cosmetics, BIOS, VRAM brand, fan wear, PCB discoloration. With concrete criteria and a breakdown of common sales pitches, so you can dodge the "cheap high-spec" trap.' },
+  'blogx.c5.tag1': { zh:'风险识别', en:'Risk Screening' },
+  'blogx.c5.tag2': { zh:'避坑', en:'Pitfall Guide' },
+  'blogx.c5.meta': { zh:'2026-10-14 · 约2400字', en:'2026-10-14 · ~2,400 words' },
+
+  'blogx.c6.title': { zh:'BGA芯片级返修究竟是什么？', en:'What Exactly Is Chip-Level BGA Rework?' },
+  'blogx.c6.desc': { zh:'为什么GPU维修要上BGA返修台而不是普通烙铁？微米级焊接、温度曲线、X-RAY探伤分别在做什么，以及没有这些设备会带来什么后果。', en:'Why does GPU repair need a BGA rework station instead of a plain soldering iron? What micron-level soldering, temperature profiles and X-RAY inspection each do — and what happens without them.' },
+  'blogx.c6.tag1': { zh:'维修技术', en:'Repair Techniques' },
+  'blogx.c6.tag2': { zh:'工艺科普', en:'Process Explained' },
+  'blogx.c6.meta': { zh:'2026-10-14 · 约2200字', en:'2026-10-14 · ~2,200 words' },
+
+  'blogx.c7.title': { zh:'H100/H200/B300集群故障排查：HGX平台CRPS电源实操维修分享', en:'H100/H200/B300 Cluster Troubleshooting: HGX CRPS PSU Field Repair Notes' },
+  'blogx.c7.desc': { zh:'机房训练随机掉卡、NVLink Linkdown、持续ECC告警，根源可能不在GPU而在CRPS冗余电源。指示灯状态对照、高频失效点位、五步现场排查流程与维修验收标准。', en:'Random GPU drop-offs, NVLink link-downs and persistent ECC alerts during training may root in the CRPS redundant PSU, not the GPU. LED status guide, common failure points, a five-step field workflow and post-repair acceptance criteria.' },
+  'blogx.c7.tag1': { zh:'供电维修', en:'PSU Repair' },
+  'blogx.c7.tag2': { zh:'集群故障', en:'Cluster Faults' },
+  'blogx.c7.meta': { zh:'2026-11-02 · 约2200字', en:'2026-11-02 · ~2,200 words' },
+
+  'blogx.c8.title': { zh:'GB300别盲目上手！国内存量很少，踩一次坑代价都很大', en:'Think Twice Before Working on GB300: Scarce Stock, Costly Mistakes' },
+  'blogx.c8.desc': { zh:'GB300 NVL72计算托盘与独立B300 SXM是两套完全不同的体系：NV-HBI紧耦合、无法单卡隔离验证、液冷微渗漏隐性腐蚀。上手前必须分清的架构差异与排查思路。', en:'The GB300 NVL72 compute tray and a standalone B300 SXM are two different worlds: tight NV-HBI coupling, no per-GPU isolation, hidden coolant-microleak corrosion. The architecture gaps and triage approach you must know first.' },
+  'blogx.c8.tag1': { zh:'GB300', en:'GB300' },
+  'blogx.c8.tag2': { zh:'平台认知', en:'Platform Guide' },
+  'blogx.c8.meta': { zh:'2026-10-30 · 约2600字', en:'2026-10-30 · ~2,600 words' },
+
+  'blogx.c9.title': { zh:'H200、B300集群看多了！不到3万，华硕GX10桌面GB超算，对标DGX Spark', en:'After All Those H200/B300 Clusters: ASUS GX10 Desktop GB Supercomputer vs DGX Spark' },
+  'blogx.c9.desc': { zh:'原型验证只能排队等集群？华硕Ascent GX10：原生GB10 Grace Blackwell桌面超算，128GB统一内存、FP4 1000 TOPS、整机170W，把前期试错从集群里剥离出来。', en:'Still queueing for cluster time just to prototype? The ASUS Ascent GX10 is a native GB10 Grace Blackwell desktop supercomputer — 128GB unified memory, FP4 1000 TOPS, 170W total — pulling early-stage trial-and-error off the cluster.' },
+  'blogx.c9.tag1': { zh:'桌面超算', en:'Desktop HPC' },
+  'blogx.c9.tag2': { zh:'行业观察', en:'Industry Watch' },
+  'blogx.c9.meta': { zh:'2026-11-05 · 约1800字', en:'2026-11-05 · ~1,800 words' },
+
+  'blogx.c10.title': { zh:'B300千万级的机器，摆上台第一件事不是拆', en:'A Ten-Million-Yuan B300 on the Bench: First Rule, Don’t Start Disassembling' },
+  'blogx.c10.desc': { zh:'供电域短路一带电就烧成一片；报错只是最后扛不住的一环。千万级设备的维修纪律：先静态后动态、报错不是答案、留痕可回溯、能连续跑才算修好。', en:'A shorted power domain turns one burnt spot into a whole board the moment you power up; error codes are just the last link to fail. Repair discipline for ultra-high-value gear: static before dynamic, codes are not answers, leave a trail, and only sustained runs count as fixed.' },
+  'blogx.c10.tag1': { zh:'维修纪律', en:'Repair Discipline' },
+  'blogx.c10.tag2': { zh:'高价值设备', en:'High-Value Gear' },
+  'blogx.c10.meta': { zh:'2026-11-09 · 约900字', en:'2026-11-09 · ~900 words' },
+
+  'blogx.cta.title': { zh:'需要GPU检测或维修报价？', en:'Need a GPU Inspection or Repair Quote?' },
+  'blogx.cta.desc': { zh:'全国顺丰包邮寄修，核心城市4小时上门 · 免费检测出不修不收费 · 修复率99.2%', en:'Free SF Express mail-in nationwide, 4h on-site in major cities · Free diagnosis — no fix, no fee · 99.2% repair rate' },
+  'blogx.cta.btn': { zh:'立即咨询报价', en:'Get a Repair Quote' },
+
+  'blogx.footer.line': { zh:'杭州九旭 · 英伟达GPU二手交易与芯片级维修 · 全国28城上门服务', en:'Hangzhou Jiuxu · Pre-Owned NVIDIA GPU Trading & Chip-Level Repair · On-Site Service in 28 Cities' }
+});
+</script>
+<script src="https://lead-bot.xjhua188.workers.dev/widget.js?site=jxdoy" defer></script>
+</body>
+</html>

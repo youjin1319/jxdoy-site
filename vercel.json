@@ -1,0 +1,8 @@
+{
+  "buildCommand": "node build-config.js",
+  "outputDirectory": ".",
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/training.html", "destination": "/training/", "permanent": true }
+  ]
+}

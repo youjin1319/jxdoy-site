@@ -1,0 +1,180 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="index, follow">
+<meta name="description" content="杭州九旭GPU芯片级维修案例库 — A100显存更换、H100 NVSwitch修复、RTX 4090过热花屏等真实案例。修复率99.2%，60天质保。">
+<title data-i18n="meta.title">维修案例 | 杭州九旭 — GPU芯片级维修真实案例</title>
+<link rel="canonical" href="https://jxdoy.com/cases">
+<meta property="og:type" content="website">
+<meta property="og:title" content="GPU维修案例库 | 杭州九旭">
+<meta property="og:description" content="A100/H100/RTX 4090等真实GPU维修案例，芯片级修复能力见证。修复率99.2%，60天质保。">
+<meta property="og:url" content="https://jxdoy.com/cases">
+<meta property="og:image" content="https://jxdoy.com/assets/images/repair/case-scene-damaged.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="GPU维修案例库 | 杭州九旭">
+<meta name="twitter:description" content="A100/H100/RTX 4090真实维修案例，修复率99.2%。">
+<meta name="twitter:image" content="https://jxdoy.com/assets/images/repair/case-scene-damaged.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "首页", "item": "https://jxdoy.com/" },
+    { "@type": "ListItem", "position": 2, "name": "维修案例", "item": "https://jxdoy.com/cases" }
+  ]
+}
+</script>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={theme:{extend:{colors:{bg:'#0a0a0f',card:'#111118',border:'#1e1e2e',accent:'#00d4ff',accent2:'#2563eb',green:'#10b981',warn:'#f59e0b',text:'#e5e7eb',muted:'#9ca3af'},fontFamily:{sans:['"PingFang SC"','"Microsoft YaHei"','"Helvetica Neue"','Arial','sans-serif']}}}}</script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/chatbot.css">
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GLPMJ9Z9G1"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-GLPMJ9Z9G1', { anonymize_ip: true });
+</script>
+<!-- End Google Analytics 4 -->
+<!-- Microsoft Clarity -->
+<script type="text/javascript">
+(function(c,l,a,r,i,t,y){
+  c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+  t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+  y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(window, document, "clarity", "script", "zc05idord1");
+</script>
+<!-- End Microsoft Clarity -->
+</head>
+<body class="bg-bg text-text font-sans">
+
+<!-- 全局导航（根 Layout）：js/layout.js 注入 -->
+<script src="js/layout.js"></script>
+
+<section class="pt-32 pb-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-14">
+      <h1 class="text-3xl sm:text-4xl font-bold mb-4"><span data-i18n="casesx.h1a">维修</span><span data-i18n="casesx.h1b" class="bg-gradient-to-r from-accent to-accent2 bg-clip-text text-transparent">案例库</span></h1>
+      <div class="w-20 h-1 bg-gradient-to-r from-accent to-accent2 mx-auto rounded-full mb-4"></div>
+      <p data-i18n="casesx.desc" class="text-muted max-w-xl mx-auto">每一个案例都是我们技术实力的见证</p>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-14 p-6 rounded-2xl bg-card border border-border">
+      <div class="text-center"><div class="text-2xl font-bold text-green counter" data-target="1286">0</div><div data-i18n="cases.total" class="text-xs text-muted mt-1">累计修复GPU</div></div>
+      <div class="text-center"><div class="text-2xl font-bold text-green counter" data-target="99.2">0</div><div data-i18n="cases.success" class="text-xs text-muted mt-1">修复成功率(%)</div></div>
+      <div class="text-center"><div class="text-2xl font-bold bg-gradient-to-r from-accent to-accent2 bg-clip-text text-transparent counter" data-target="32">0</div><div data-i18n="cases.cities" class="text-xs text-muted mt-1">覆盖城市</div></div>
+      <div class="text-center"><div class="text-2xl font-bold bg-gradient-to-r from-accent to-accent2 bg-clip-text text-transparent counter" data-target="96">0</div><div data-i18n="cases.avgTime" class="text-xs text-muted mt-1">平均修复时间(h)</div></div>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Case 1 -->
+      <div class="rounded-xl bg-card border border-border overflow-hidden group hover:border-accent/30 transition-all">
+        <div class="relative h-52 overflow-hidden"><img src="assets/images/repair/case-scene-damaged.jpg" onerror="this.src='assets/images/repair/case-scene-damaged.svg'" alt="BGA返修台故障诊断" class="absolute inset-0 w-full h-full object-cover"><img src="assets/images/repair/case-scene-repaired.jpg" onerror="this.src='assets/images/repair/case-scene-repaired.svg'" alt="BGA修复完成" class="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-500"><span data-i18n="cases.hover" class="absolute top-3 right-3 px-2 py-1 rounded text-xs font-medium bg-card/80 text-muted backdrop-blur-sm">Hover看修复后</span></div>
+        <div class="p-5"><span data-i18n="casesx.c1.tag" class="text-xs px-2 py-1 rounded bg-accent/10 text-accent font-medium">AI算力卡</span><h3 data-i18n="casesx.c1.title" class="font-semibold mt-2 mb-2">A100 SXM4 80GB 显存颗粒更换</h3><p data-i18n="casesx.c1.desc" class="text-muted text-sm mb-3">6颗HBM2e显存颗粒全部更换，恢复完整80GB容量，算力跑分恢复到出厂标准的98.5%</p><div class="flex items-center justify-between text-xs text-muted"><span><i class="fa-regular fa-clock mr-1"></i><span data-i18n="casesx.c1.time">3个工作日</span></span><span data-i18n="casesx.status" class="text-green font-medium">✅ 修复成功</span></div></div>
+      </div>
+      <!-- Case 2 -->
+      <div class="rounded-xl bg-card border border-border overflow-hidden group hover:border-accent/30 transition-all">
+        <div class="relative h-52 overflow-hidden"><img src="assets/images/repair/case-equip-damaged.jpg" onerror="this.src='assets/images/repair/case-equip-damaged.svg'" alt="X-RAY检测GPU故障" class="absolute inset-0 w-full h-full object-cover"><img src="assets/images/repair/case-equip-repaired.jpg" onerror="this.src='assets/images/repair/case-equip-repaired.svg'" alt="X-RAY检测通过" class="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-500"><span data-i18n="cases.hover" class="absolute top-3 right-3 px-2 py-1 rounded text-xs font-medium bg-card/80 text-muted backdrop-blur-sm">Hover看修复后</span></div>
+        <div class="p-5"><span data-i18n="casesx.c2.tag" class="text-xs px-2 py-1 rounded bg-accent2/10 text-accent2 font-medium">服务器</span><h3 data-i18n="casesx.c2.title" class="font-semibold mt-2 mb-2">H100 8卡服务器 NVSwitch故障</h3><p data-i18n="casesx.c2.desc" class="text-muted text-sm mb-3">NVSwitch链路重建 + 3张掉卡GPU底板BGA加焊，恢复8卡全互联拓扑</p><div class="flex items-center justify-between text-xs text-muted"><span><i class="fa-regular fa-clock mr-1"></i><span data-i18n="casesx.c2.time">5个工作日</span></span><span data-i18n="casesx.status" class="text-green font-medium">✅ 修复成功</span></div></div>
+      </div>
+      <!-- Case 3 -->
+      <div class="rounded-xl bg-card border border-border overflow-hidden group hover:border-accent/30 transition-all">
+        <div class="relative h-52 overflow-hidden"><img src="assets/images/repair/case-tech-damaged.jpg" onerror="this.src='assets/images/repair/case-tech-damaged.svg'" alt="工程师诊断GPU故障" class="absolute inset-0 w-full h-full object-cover"><img src="assets/images/repair/case-tech-repaired.jpg" onerror="this.src='assets/images/repair/case-tech-repaired.svg'" alt="工程师完成GPU修复" class="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-500"><span data-i18n="cases.hover" class="absolute top-3 right-3 px-2 py-1 rounded text-xs font-medium bg-card/80 text-muted backdrop-blur-sm">Hover看修复后</span></div>
+        <div class="p-5"><span data-i18n="casesx.c3.tag" class="text-xs px-2 py-1 rounded bg-green/10 text-green font-medium">游戏卡</span><h3 data-i18n="casesx.c3.title" class="font-semibold mt-2 mb-2">RTX 4090 核心过热花屏</h3><p data-i18n="casesx.c3.desc" class="text-muted text-sm mb-3">更换液金导热介质 + 散热模组深度清洁，烤机温度从95°C降至70°C</p><div class="flex items-center justify-between text-xs text-muted"><span><i class="fa-regular fa-clock mr-1"></i><span data-i18n="casesx.c3.time">2个工作日</span></span><span data-i18n="casesx.status" class="text-green font-medium">✅ 修复成功</span></div></div>
+      </div>
+      <!-- Case 4 -->
+      <div class="rounded-xl bg-card border border-border overflow-hidden group hover:border-accent/30 transition-all">
+        <div class="relative h-52 overflow-hidden"><img src="assets/images/repair/case-scene-damaged.jpg" onerror="this.src='assets/images/repair/case-scene-damaged.svg'" alt="BGA返修台故障诊断" class="absolute inset-0 w-full h-full object-cover"><img src="assets/images/repair/case-scene-repaired.jpg" onerror="this.src='assets/images/repair/case-scene-repaired.svg'" alt="BGA修复完成" class="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-500"><span data-i18n="cases.hover" class="absolute top-3 right-3 px-2 py-1 rounded text-xs font-medium bg-card/80 text-muted backdrop-blur-sm">Hover看修复后</span></div>
+        <div class="p-5"><span data-i18n="casesx.c4.tag" class="text-xs px-2 py-1 rounded bg-accent/10 text-accent font-medium">AI算力卡</span><h3 data-i18n="casesx.c4.title" class="font-semibold mt-2 mb-2">A40 48GB 电源模块短路修复</h3><p data-i18n="casesx.c4.desc" class="text-muted text-sm mb-3">定位短路电容，更换VRM供电模块，恢复稳定12V供电</p><div class="flex items-center justify-between text-xs text-muted"><span><i class="fa-regular fa-clock mr-1"></i><span data-i18n="casesx.c4.time">1个工作日</span></span><span data-i18n="casesx.status" class="text-green font-medium">✅ 修复成功</span></div></div>
+      </div>
+      <!-- Case 5 -->
+      <div class="rounded-xl bg-card border border-border overflow-hidden group hover:border-accent/30 transition-all">
+        <div class="relative h-52 overflow-hidden"><img src="assets/images/repair/case-equip-damaged.jpg" onerror="this.src='assets/images/repair/case-equip-damaged.svg'" alt="X-RAY检测GPU故障" class="absolute inset-0 w-full h-full object-cover"><img src="assets/images/repair/case-equip-repaired.jpg" onerror="this.src='assets/images/repair/case-equip-repaired.svg'" alt="X-RAY检测通过" class="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-500"><span data-i18n="cases.hover" class="absolute top-3 right-3 px-2 py-1 rounded text-xs font-medium bg-card/80 text-muted backdrop-blur-sm">Hover看修复后</span></div>
+        <div class="p-5"><span data-i18n="casesx.c5.tag" class="text-xs px-2 py-1 rounded bg-accent/10 text-accent font-medium">AI算力卡</span><h3 data-i18n="casesx.c5.title" class="font-semibold mt-2 mb-2">H200 141GB SXM5 接口损坏</h3><p data-i18n="casesx.c5.desc" class="text-muted text-sm mb-3">SXM5接口金手指修复 + 底座更换，恢复NVLink全带宽</p><div class="flex items-center justify-between text-xs text-muted"><span><i class="fa-regular fa-clock mr-1"></i><span data-i18n="casesx.c5.time">4个工作日</span></span><span data-i18n="casesx.status" class="text-green font-medium">✅ 修复成功</span></div></div>
+      </div>
+      <!-- Case 6 -->
+      <div class="rounded-xl bg-card border border-border overflow-hidden group hover:border-accent/30 transition-all">
+        <div class="relative h-52 overflow-hidden"><img src="assets/images/repair/case-tech-damaged.jpg" onerror="this.src='assets/images/repair/case-tech-damaged.svg'" alt="工程师诊断GPU故障" class="absolute inset-0 w-full h-full object-cover"><img src="assets/images/repair/case-tech-repaired.jpg" onerror="this.src='assets/images/repair/case-tech-repaired.svg'" alt="工程师完成GPU修复" class="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-500"><span data-i18n="cases.hover" class="absolute top-3 right-3 px-2 py-1 rounded text-xs font-medium bg-card/80 text-muted backdrop-blur-sm">Hover看修复后</span></div>
+        <div class="p-5"><span data-i18n="casesx.c6.tag" class="text-xs px-2 py-1 rounded bg-green/10 text-green font-medium">游戏卡</span><h3 data-i18n="casesx.c6.title" class="font-semibold mt-2 mb-2">RTX 3090 24GB 显存虚焊</h3><p data-i18n="casesx.c6.desc" class="text-muted text-sm mb-3">24颗GDDR6X显存逐一BGA加焊，修复随机花屏死机故障</p><div class="flex items-center justify-between text-xs text-muted"><span><i class="fa-regular fa-clock mr-1"></i><span data-i18n="casesx.c6.time">2个工作日</span></span><span data-i18n="casesx.status" class="text-green font-medium">✅ 修复成功</span></div></div>
+      </div>
+      <!-- Case 7 -->
+      <div class="rounded-xl bg-card border border-border overflow-hidden group hover:border-accent/30 transition-all">
+        <div class="relative h-52 overflow-hidden"><img src="assets/images/repair/case-scene-damaged.jpg" onerror="this.src='assets/images/repair/case-scene-damaged.svg'" alt="BGA返修台故障诊断" class="absolute inset-0 w-full h-full object-cover"><img src="assets/images/repair/case-scene-repaired.jpg" onerror="this.src='assets/images/repair/case-scene-repaired.svg'" alt="BGA修复完成" class="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-500"><span data-i18n="cases.hover" class="absolute top-3 right-3 px-2 py-1 rounded text-xs font-medium bg-card/80 text-muted backdrop-blur-sm">Hover看修复后</span></div>
+        <div class="p-5"><span data-i18n="casesx.c7.tag" class="text-xs px-2 py-1 rounded bg-accent2/10 text-accent2 font-medium">数据中心</span><h3 data-i18n="casesx.c7.title" class="font-semibold mt-2 mb-2">B200 SuperPod 批量GPU掉卡</h3><p data-i18n="casesx.c7.desc" class="text-muted text-sm mb-3">SuperPod整机12张B200批量诊断，修复5张掉卡GPU，3天恢复训练</p><div class="flex items-center justify-between text-xs text-muted"><span><i class="fa-regular fa-clock mr-1"></i><span data-i18n="casesx.c7.time">3个工作日</span></span><span data-i18n="casesx.status" class="text-green font-medium">✅ 修复成功</span></div></div>
+      </div>
+      <!-- Case 8 -->
+      <div class="rounded-xl bg-card border border-border overflow-hidden group hover:border-accent/30 transition-all">
+        <div class="relative h-52 overflow-hidden"><img src="assets/images/repair/case-equip-damaged.jpg" onerror="this.src='assets/images/repair/case-equip-damaged.svg'" alt="X-RAY检测GPU故障" class="absolute inset-0 w-full h-full object-cover"><img src="assets/images/repair/case-equip-repaired.jpg" onerror="this.src='assets/images/repair/case-equip-repaired.svg'" alt="X-RAY检测通过" class="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-500"><span data-i18n="cases.hover" class="absolute top-3 right-3 px-2 py-1 rounded text-xs font-medium bg-card/80 text-muted backdrop-blur-sm">Hover看修复后</span></div>
+        <div class="p-5"><span data-i18n="casesx.c8.tag" class="text-xs px-2 py-1 rounded bg-green/10 text-green font-medium">游戏卡</span><h3 data-i18n="casesx.c8.title" class="font-semibold mt-2 mb-2">RTX 4080 风扇停转 + PCB腐蚀</h3><p data-i18n="casesx.c8.desc" class="text-muted text-sm mb-3">更换散热风扇模组 + PCB板超声波清洗 + 腐蚀线路飞线修复</p><div class="flex items-center justify-between text-xs text-muted"><span><i class="fa-regular fa-clock mr-1"></i><span data-i18n="casesx.c8.time">2个工作日</span></span><span data-i18n="casesx.status" class="text-green font-medium">✅ 修复成功</span></div></div>
+      </div>
+      <!-- Case 9 -->
+      <div class="rounded-xl bg-card border border-border overflow-hidden group hover:border-accent/30 transition-all">
+        <div class="relative h-52 overflow-hidden"><img src="assets/images/repair/case-tech-damaged.jpg" onerror="this.src='assets/images/repair/case-tech-damaged.svg'" alt="工程师诊断GPU故障" class="absolute inset-0 w-full h-full object-cover"><img src="assets/images/repair/case-tech-repaired.jpg" onerror="this.src='assets/images/repair/case-tech-repaired.svg'" alt="工程师完成GPU修复" class="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-500"><span data-i18n="cases.hover" class="absolute top-3 right-3 px-2 py-1 rounded text-xs font-medium bg-card/80 text-muted backdrop-blur-sm">Hover看修复后</span></div>
+        <div class="p-5"><span data-i18n="casesx.c9.tag" class="text-xs px-2 py-1 rounded bg-accent/10 text-accent font-medium">AI算力卡</span><h3 data-i18n="casesx.c9.title" class="font-semibold mt-2 mb-2">A800 80GB PCIe 固件崩溃</h3><p data-i18n="casesx.c9.desc" class="text-muted text-sm mb-3">BIOS/UEFI固件烧录修复 + 驱动兼容性验证，恢复完整算力</p><div class="flex items-center justify-between text-xs text-muted"><span><i class="fa-regular fa-clock mr-1"></i><span data-i18n="casesx.c9.time">1个工作日</span></span><span data-i18n="casesx.status" class="text-green font-medium">✅ 修复成功</span></div></div>
+      </div>
+    </div>
+
+    <div class="text-center mt-14 p-12 rounded-2xl bg-card border border-border">
+      <h2 data-i18n="cases.cta" class="text-2xl font-bold mb-4">您的GPU需要维修？</h2>
+      <p data-i18n="cases.ctaSub" class="text-muted mb-6">免费检测 · 快速报价 · 全国寄修 · 60天质保</p>
+      <a href="index.html#contact" class="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-accent to-accent2 rounded-full text-white font-semibold text-lg hover:shadow-xl hover:shadow-accent2/30 transition-all"><i class="fa-solid fa-screwdriver-wrench mr-2"></i><span data-i18n="btn.contact">立即咨询</span></a>
+    </div>
+  </div>
+</section>
+
+<script src="js/i18n.js"></script>
+<script>
+i18n.register({
+  'meta.title':     { zh:'维修案例 | 杭州九旭 — GPU芯片级维修真实案例', en:'Repair Cases | Hangzhou Jiuxu — Real GPU Chip-Level Repair Cases' },
+  'casesx.h1a':     { zh:'维修', en:'Repair ' },
+  'casesx.h1b':     { zh:'案例库', en:'Case Library' },
+  'casesx.desc':    { zh:'每一个案例都是我们技术实力的见证', en:'Every case is a testament to our technical expertise' },
+  'casesx.status':  { zh:'✅ 修复成功', en:'✅ Repaired' },
+  'casesx.c1.tag':  { zh:'AI算力卡', en:'AI Compute' },
+  'casesx.c1.title':{ zh:'A100 SXM4 80GB 显存颗粒更换', en:'A100 SXM4 80GB VRAM Chip Replacement' },
+  'casesx.c1.desc': { zh:'6颗HBM2e显存颗粒全部更换，恢复完整80GB容量，算力跑分恢复到出厂标准的98.5%', en:'Replaced all 6 HBM2e VRAM chips — full 80GB capacity restored, benchmarks back to 98.5% of factory spec' },
+  'casesx.c1.time': { zh:'3个工作日', en:'3 business days' },
+  'casesx.c2.tag':  { zh:'服务器', en:'Server' },
+  'casesx.c2.title':{ zh:'H100 8卡服务器 NVSwitch故障', en:'H100 8-GPU Server NVSwitch Failure' },
+  'casesx.c2.desc': { zh:'NVSwitch链路重建 + 3张掉卡GPU底板BGA加焊，恢复8卡全互联拓扑', en:'NVSwitch link rebuild + baseboard BGA re-soldering on 3 dropped GPUs — full 8-GPU interconnect restored' },
+  'casesx.c2.time': { zh:'5个工作日', en:'5 business days' },
+  'casesx.c3.tag':  { zh:'游戏卡', en:'Gaming' },
+  'casesx.c3.title':{ zh:'RTX 4090 核心过热花屏', en:'RTX 4090 GPU Overheating & Artifacts' },
+  'casesx.c3.desc': { zh:'更换液金导热介质 + 散热模组深度清洁，烤机温度从95°C降至70°C', en:'Liquid-metal thermal repaste + deep heatsink cleaning — load temperature dropped from 95°C to 70°C' },
+  'casesx.c3.time': { zh:'2个工作日', en:'2 business days' },
+  'casesx.c4.tag':  { zh:'AI算力卡', en:'AI Compute' },
+  'casesx.c4.title':{ zh:'A40 48GB 电源模块短路修复', en:'A40 48GB VRM Short-Circuit Repair' },
+  'casesx.c4.desc': { zh:'定位短路电容，更换VRM供电模块，恢复稳定12V供电', en:'Located the shorted capacitor, replaced the VRM power module — stable 12V supply restored' },
+  'casesx.c4.time': { zh:'1个工作日', en:'1 business day' },
+  'casesx.c5.tag':  { zh:'AI算力卡', en:'AI Compute' },
+  'casesx.c5.title':{ zh:'H200 141GB SXM5 接口损坏', en:'H200 141GB SXM5 Connector Damage' },
+  'casesx.c5.desc': { zh:'SXM5接口金手指修复 + 底座更换，恢复NVLink全带宽', en:'SXM5 gold-finger repair + socket replacement — full NVLink bandwidth restored' },
+  'casesx.c5.time': { zh:'4个工作日', en:'4 business days' },
+  'casesx.c6.tag':  { zh:'游戏卡', en:'Gaming' },
+  'casesx.c6.title':{ zh:'RTX 3090 24GB 显存虚焊', en:'RTX 3090 24GB VRAM Cold Solder Joints' },
+  'casesx.c6.desc': { zh:'24颗GDDR6X显存逐一BGA加焊，修复随机花屏死机故障', en:'Re-soldered all 24 GDDR6X VRAM chips via BGA — fixed random artifacts and crashes' },
+  'casesx.c6.time': { zh:'2个工作日', en:'2 business days' },
+  'casesx.c7.tag':  { zh:'数据中心', en:'Data Center' },
+  'casesx.c7.title':{ zh:'B200 SuperPod 批量GPU掉卡', en:'B200 SuperPod Mass GPU Drop-off' },
+  'casesx.c7.desc': { zh:'SuperPod整机12张B200批量诊断，修复5张掉卡GPU，3天恢复训练', en:'Batch diagnostics across all 12 B200 GPUs in the SuperPod — repaired 5 dropped GPUs, training resumed in 3 days' },
+  'casesx.c7.time': { zh:'3个工作日', en:'3 business days' },
+  'casesx.c8.tag':  { zh:'游戏卡', en:'Gaming' },
+  'casesx.c8.title':{ zh:'RTX 4080 风扇停转 + PCB腐蚀', en:'RTX 4080 Fan Failure + PCB Corrosion' },
+  'casesx.c8.desc': { zh:'更换散热风扇模组 + PCB板超声波清洗 + 腐蚀线路飞线修复', en:'Fan module replacement + ultrasonic PCB cleaning + jumper-wire repair of corroded traces' },
+  'casesx.c8.time': { zh:'2个工作日', en:'2 business days' },
+  'casesx.c9.tag':  { zh:'AI算力卡', en:'AI Compute' },
+  'casesx.c9.title':{ zh:'A800 80GB PCIe 固件崩溃', en:'A800 80GB PCIe Firmware Crash' },
+  'casesx.c9.desc': { zh:'BIOS/UEFI固件烧录修复 + 驱动兼容性验证，恢复完整算力', en:'BIOS/UEFI firmware reflash + driver compatibility verification — full compute restored' },
+  'casesx.c9.time': { zh:'1个工作日', en:'1 business day' }
+});
+</script>
+<script src="js/config.js"></script>
+<script src="js/main.js"></script>
+<script src="js/chatbot.js"></script>
+<script src="https://lead-bot.xjhua188.workers.dev/widget.js?site=jxdoy" defer></script>
+</body>
+</html>

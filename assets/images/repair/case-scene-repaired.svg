@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" width="400" height="240">
+  <defs>
+    <linearGradient id="rb1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0a1a15"/>
+      <stop offset="100%" style="stop-color:#0d1520"/>
+    </linearGradient>
+  </defs>
+  <!-- Repaired: Clean BGA workstation with working GPU -->
+  <rect width="400" height="240" fill="url(#rb1)"/>
+  <!-- Workbench -->
+  <rect x="20" y="190" width="360" height="8" rx="2" fill="#3a3040"/>
+  <rect x="40" y="198" width="15" height="42" fill="#2a2030"/>
+  <rect x="345" y="198" width="15" height="42" fill="#2a2030"/>
+  <!-- Microscope arm -->
+  <rect x="280" y="40" width="8" height="120" rx="3" fill="#444"/>
+  <rect x="260" y="35" width="48" height="30" rx="4" fill="#3a3a4a" stroke="#555" stroke-width="1"/>
+  <circle cx="284" cy="50" r="6" fill="#10b981" opacity="0.5"/>
+  <!-- BGA Rework Station base -->
+  <rect x="60" y="145" width="180" height="45" rx="5" fill="#2a2a38" stroke="#4a4a5a" stroke-width="1.5"/>
+  <rect x="80" y="150" width="140" height="5" rx="2" fill="#10b981"/>
+  <!-- GPU on the station (repaired, green) -->
+  <rect x="110" y="100" width="80" height="48" rx="3" fill="#0a2a1a" stroke="#10b981" stroke-width="2"/>
+  <text x="150" y="128" font-family="Arial,sans-serif" font-size="9" font-weight="bold" fill="#10b981" text-anchor="middle">GPU ✓</text>
+  <!-- All clear indicators -->
+  <circle cx="130" cy="115" r="8" fill="none" stroke="#10b981" stroke-width="2"/>
+  <text x="130" y="140" font-family="Arial,sans-serif" font-size="7" fill="#10b981" text-anchor="middle">修复完成</text>
+  <!-- Temperature display -->
+  <rect x="260" y="160" width="50" height="25" rx="3" fill="#111" stroke="#10b981" stroke-width="1"/>
+  <text x="285" y="176" font-family="Arial,sans-serif" font-size="8" fill="#10b981" text-anchor="middle">PASS</text>
+  <!-- X-RAY screen -->
+  <rect x="310" y="155" width="70" height="55" rx="4" fill="#0a0a15" stroke="#10b981" stroke-width="1"/>
+  <rect x="315" y="160" width="60" height="35" rx="2" fill="#0d1520"/>
+  <text x="345" y="178" font-family="Arial,sans-serif" font-size="7" fill="#10b981" text-anchor="middle">X-RAY</text>
+  <text x="345" y="190" font-family="Arial,sans-serif" font-size="6" fill="#10b981" text-anchor="middle">BGA焊点OK</text>
+  <!-- Label -->
+  <text x="200" y="230" font-family="Arial,sans-serif" font-size="10" fill="#9ca3af" text-anchor="middle">BGA芯片级返修台 · 修复完成</text>
+</svg>

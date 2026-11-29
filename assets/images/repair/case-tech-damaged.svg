@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" width="400" height="240">
+  <defs>
+    <linearGradient id="td1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#101a20"/>
+      <stop offset="100%" style="stop-color:#0d1518"/>
+    </linearGradient>
+  </defs>
+  <!-- Damaged: Technician examining faulty GPU -->
+  <rect width="400" height="240" fill="url(#td1)"/>
+  <!-- Clean room background -->
+  <rect x="0" y="0" width="400" height="20" fill="#1a2a3a" opacity="0.5"/>
+  <text x="200" y="14" font-family="Arial,sans-serif" font-size="7" fill="#4a5a6a" text-anchor="middle">ISO 5 无尘操作间</text>
+  <!-- Workbench -->
+  <rect x="20" y="175" width="360" height="10" rx="3" fill="#2a3540"/>
+  <rect x="30" y="185" width="12" height="55" fill="#1a2530"/>
+  <rect x="358" y="185" width="12" height="55" fill="#1a2530"/>
+  <!-- Technician figure -->
+  <circle cx="180" cy="90" r="22" fill="#3a4550" stroke="#4a5565" stroke-width="1.5"/>
+  <rect x="168" y="112" width="24" height="40" rx="6" fill="#e8f0f8"/>
+  <!-- Arms reaching to GPU -->
+  <rect x="145" y="120" width="35" height="10" rx="4" fill="#e8f0f8"/>
+  <rect x="195" y="125" width="30" height="8" rx="4" fill="#e8f0f8"/>
+  <!-- Hands with tools -->
+  <circle cx="145" cy="125" r="5" fill="#d4c5a0"/>
+  <rect x="140" y="108" width="3" height="20" fill="#c0392b"/>
+  <!-- GPU being examined -->
+  <rect x="220" y="100" width="130" height="65" rx="4" fill="#0d2a0d" stroke="#c0392b" stroke-width="2"/>
+  <text x="285" y="130" font-family="Arial,sans-serif" font-size="9" font-weight="bold" fill="#c0392b" text-anchor="middle">A100 GPU</text>
+  <text x="285" y="145" font-family="Arial,sans-serif" font-size="7" fill="#e74c3c" text-anchor="middle">显存故障</text>
+  <!-- ESD mat texture -->
+  <rect x="80" y="160" width="240" height="15" rx="2" fill="#1a2a1a" stroke="#2a3a2a" stroke-width="1"/>
+  <!-- Tools on table -->
+  <rect x="90" y="150" width="30" height="10" rx="2" fill="#555"/>
+  <rect x="135" y="152" width="20" height="6" rx="1" fill="#666"/>
+  <rect x="280" y="150" width="8" height="10" rx="1" fill="#5a5050"/>
+  <!-- Diagnostic screen -->
+  <rect x="10" y="50" width="60" height="35" rx="3" fill="#0a0a15" stroke="#333" stroke-width="1"/>
+  <text x="40" y="64" font-family="Arial,sans-serif" font-size="6" fill="#e74c3c" text-anchor="middle">DIAG</text>
+  <text x="40" y="74" font-family="Arial,sans-serif" font-size="6" fill="#e74c3c" text-anchor="middle">VRAM ERR</text>
+  <!-- Label -->
+  <text x="200" y="230" font-family="Arial,sans-serif" font-size="10" fill="#9ca3af" text-anchor="middle">工程师正在对A100进行故障诊断 · 无尘操作</text>
+</svg>

@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
+  <url>
+    <loc>https://jxdoy.com/</loc>
+    <lastmod>2026-11-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+
+  <url>
+    <loc>https://jxdoy.com/product</loc>
+    <lastmod>2026-10-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://jxdoy.com/ops</loc>
+    <lastmod>2026-11-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://jxdoy.com/trade-in</loc>
+    <lastmod>2026-11-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://jxdoy.com/hosting</loc>
+    <lastmod>2026-11-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://jxdoy.com/cases</loc>
+    <lastmod>2026-10-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://jxdoy.com/blog/</loc>
+    <lastmod>2026-11-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://jxdoy.com/blog/a100-h100-repair-price</loc>
+    <lastmod>2026-11-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://jxdoy.com/blog/vram-failure-diagnosis</loc>
+    <lastmod>2026-11-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://jxdoy.com/blog/gpu-drop-detection</loc>
+    <lastmod>2026-11-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://jxdoy.com/blog/used-gpu-inspection</loc>
+    <lastmod>2026-11-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://jxdoy.com/blog/mining-card-identification</loc>
+    <lastmod>2026-11-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://jxdoy.com/blog/bga-rework-explained</loc>
+    <lastmod>2026-11-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://jxdoy.com/blog/hgx-crps-power-repair</loc>
+    <lastmod>2026-11-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://jxdoy.com/blog/gb300-hands-on-guide</loc>
+    <lastmod>2026-11-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://jxdoy.com/blog/gx10-desktop-supercomputer</loc>
+    <lastmod>2026-11-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://jxdoy.com/blog/b300-before-power-on</loc>
+    <lastmod>2026-11-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url><loc>https://jxdoy.com/product/a100</loc><lastmod>2026-11-05</lastmod></url>
+  <url><loc>https://jxdoy.com/product/h100</loc><lastmod>2026-11-05</lastmod></url>
+  <url><loc>https://jxdoy.com/product/rtx4090</loc><lastmod>2026-11-05</lastmod></url>
+  <url><loc>https://jxdoy.com/product/rtx4080s</loc><lastmod>2026-11-05</lastmod></url>
+  <url><loc>https://jxdoy.com/product/a6000</loc><lastmod>2026-11-05</lastmod></url>
+
+  <url>
+    <loc>https://jxdoy.com/training/</loc>
+    <lastmod>2026-11-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url><loc>https://jxdoy.com/training/basic</loc><lastmod>2026-11-11</lastmod></url>
+  <url><loc>https://jxdoy.com/training/intermediate</loc><lastmod>2026-11-11</lastmod></url>
+  <url><loc>https://jxdoy.com/training/advanced</loc><lastmod>2026-11-11</lastmod></url>
+  <url><loc>https://jxdoy.com/training/compare</loc><lastmod>2026-11-11</lastmod></url>
+  <url><loc>https://jxdoy.com/training/hangzhou</loc><lastmod>2026-11-11</lastmod></url>
+  <url><loc>https://jxdoy.com/training/enterprise</loc><lastmod>2026-11-11</lastmod></url>
+  <url><loc>https://jxdoy.com/b300-gpu-server</loc><lastmod>2026-11-10</lastmod></url>
+  <url><loc>https://jxdoy.com/b300-gpu-server-price</loc><lastmod>2026-11-10</lastmod></url>
+  <url><loc>https://jxdoy.com/enterprise-gpu-servers</loc><lastmod>2026-11-10</lastmod></url>
+  <url><loc>https://jxdoy.com/b300-gpu-comparison-review</loc><lastmod>2026-11-10</lastmod></url>
+  <url><loc>https://jxdoy.com/b300-gpu-server-oem-comparison</loc><lastmod>2026-11-10</lastmod></url>
+  <url><loc>https://jxdoy.com/b300-platform-form-factors-hgx-nvl8-sxm6</loc><lastmod>2026-11-10</lastmod></url>
+  <url><loc>https://jxdoy.com/b300-gpu-specs-datasheet</loc><lastmod>2026-11-10</lastmod></url>
+  <url><loc>https://jxdoy.com/b300-gpu-power-consumption-tdp</loc><lastmod>2026-11-10</lastmod></url>
+</urlset>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" width="400" height="240">
+  <defs>
+    <linearGradient id="er1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0a1515"/>
+      <stop offset="100%" style="stop-color:#0d1518"/>
+    </linearGradient>
+  </defs>
+  <!-- Repaired: X-RAY showing all clear -->
+  <rect width="400" height="240" fill="url(#er1)"/>
+  <!-- X-RAY machine body -->
+  <rect x="50" y="30" width="300" height="170" rx="8" fill="#1e1e30" stroke="#3a3a50" stroke-width="2"/>
+  <rect x="60" y="40" width="280" height="150" rx="4" fill="#252540"/>
+  <!-- X-RAY source -->
+  <rect x="160" y="45" width="80" height="20" rx="4" fill="#3a3a50" stroke="#10b981" stroke-width="1.5"/>
+  <text x="200" y="59" font-family="Arial,sans-serif" font-size="8" fill="#10b981" text-anchor="middle">X-RAY 发射源</text>
+  <!-- Sample tray -->
+  <rect x="100" y="80" width="200" height="8" rx="2" fill="#444"/>
+  <!-- GPU on tray -->
+  <rect x="140" y="60" width="120" height="22" rx="2" fill="#0a2a0a" stroke="#10b981" stroke-width="1.5"/>
+  <text x="200" y="75" font-family="Arial,sans-serif" font-size="8" fill="#10b981" text-anchor="middle">检测样本 · 全部通过</text>
+  <!-- Detector -->
+  <rect x="120" y="100" width="160" height="12" rx="3" fill="#2a2a40" stroke="#10b981" stroke-width="1"/>
+  <text x="200" y="109" font-family="Arial,sans-serif" font-size="7" fill="#10b981" text-anchor="middle">X-RAY 成像探测器 ✓</text>
+  <!-- Screen display showing clear -->
+  <rect x="70" y="125" width="260" height="60" rx="4" fill="#0a0a15" stroke="#10b981" stroke-width="1"/>
+  <rect x="80" y="132" width="100" height="45" rx="2" fill="#0d1520"/>
+  <circle cx="130" cy="150" r="15" fill="none" stroke="#10b981" stroke-width="2"/>
+  <text x="130" y="170" font-family="Arial,sans-serif" font-size="6" fill="#10b981" text-anchor="middle">焊点完整</text>
+  <text x="200" y="145" font-family="Arial,sans-serif" font-size="7" fill="#10b981" text-anchor="middle">检测结果:</text>
+  <text x="200" y="158" font-family="Arial,sans-serif" font-size="7" fill="#10b981" text-anchor="middle">128项指标全部通过</text>
+  <text x="200" y="170" font-family="Arial,sans-serif" font-size="7" fill="#10b981" text-anchor="middle">焊点质量: 优秀</text>
+  <!-- Status indicator -->
+  <circle cx="50" cy="50" r="5" fill="#10b981"/>
+  <text x="50" y="65" font-family="Arial,sans-serif" font-size="7" fill="#10b981" text-anchor="middle">通过</text>
+  <!-- Label -->
+  <text x="200" y="230" font-family="Arial,sans-serif" font-size="10" fill="#9ca3af" text-anchor="middle">X-RAY探伤检测仪 · 128项全部通过</text>
+</svg>

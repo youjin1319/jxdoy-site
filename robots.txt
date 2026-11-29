@@ -1,0 +1,77 @@
+User-agent: *
+Allow: /
+Disallow: /js/
+Disallow: /css/
+
+Sitemap: https://jxdoy.com/sitemap.xml
+
+# AI Crawlers
+User-agent: GPTBot
+Allow: /
+Disallow: /js/
+Disallow: /css/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /js/
+Disallow: /css/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /js/
+Disallow: /css/
+
+User-agent: CCBot
+Allow: /
+Disallow: /js/
+Disallow: /css/
+
+User-agent: anthropic-ai
+Allow: /
+Disallow: /js/
+Disallow: /css/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /js/
+Disallow: /css/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /js/
+Disallow: /css/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /js/
+Disallow: /css/
+
+# Chinese Search Engines
+User-agent: Baiduspider
+Allow: /
+Disallow: /js/
+Disallow: /css/
+Crawl-delay: 1
+
+User-agent: Sogou web spider
+Allow: /
+Disallow: /js/
+Disallow: /css/
+
+User-agent: 360Spider
+Allow: /
+Disallow: /js/
+Disallow: /css/
+
+
+# ===== 补充的 AI 与微软搜索引擎 =====
+User-agent: Bytespider
+Allow: /
+Disallow: /js/
+Disallow: /css/
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Bingbot
+Allow: /

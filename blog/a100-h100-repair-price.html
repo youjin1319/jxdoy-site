@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<title data-i18n="meta.title">A100/H100显卡维修价格与周期全解析 | 杭州九旭</title>
+<meta name="description" content="数据中心级GPU维修真实成本：A100显存颗粒更换约5000-15000元，H100核心重植15000-40000元。含故障类型、报价逻辑、周期说明与成本判断标准。">
+<meta name="keywords" content="A100维修价格,H100维修费用,GPU维修报价,显存更换价格,数据中心GPU维修">
+<link rel="canonical" href="https://jxdoy.com/blog/a100-h100-repair-price">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A100/H100显卡维修价格与周期全解析">
+<meta property="og:url" content="https://jxdoy.com/blog/a100-h100-repair-price">
+<meta property="og:locale" content="zh_CN">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "A100/H100显卡维修价格与周期全解析",
+  "description": "数据中心级GPU维修的真实成本结构，含A100与H100各故障类型的价格区间、周期与成本判断标准。",
+  "datePublished": "2026-10-14",
+  "dateModified": "2026-10-14",
+  "author": { "@type": "Organization", "name": "杭州九旭", "url": "https://jxdoy.com" },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://jxdoy.com/#organization",
+    "name": "杭州九旭",
+    "logo": { "@type": "ImageObject", "url": "https://jxdoy.com/assets/images/logo.svg" }
+  },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://jxdoy.com/blog/a100-h100-repair-price" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "A100维修大概要多少钱？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "按故障类型分档：单颗显存颗粒更换约5,000-8,000元；多颗显存（3颗以上）8,000-15,000元；核心重植或更换15,000-40,000元；底板/PCB线路修复3,000-8,000元。最终价格需检测后确定，杭州九旭提供免费检测，不修不收费。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "为什么H100维修比A100贵这么多？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "三个原因：一是HBM3显存颗粒本身采购成本远高于HBM2e；二是H100芯片面积更大、封装更复杂，BGA返修的温度曲线控制难度更高，对返修台精度要求更严；三是H100整卡价值高，维修责任风险与备件占用成本相应更高。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "GPU维修需要多长时间？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "消费级显卡（RTX系列）一般2-3个工作日；企业级GPU（A100/H100）根据故障复杂程度3-7个工作日。所有维修包含12小时GPU Burn满载压力测试，测试环节不压缩，这是保证故障不复发的前提。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "维修后算力会下降吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "规范维修不会。GPU算力由核心决定，只要核心未受损，更换显存或修复供电后算力应完全恢复。杭州九旭交付时附跑分对比报告，可对比维修前后的3DMark/算力实测数据。若维修商无法提供跑分对比，需谨慎。"
+      }
+    }
+  ]
+}
+</script>
+
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #0a0a0f; color: #e0e0ec; font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; line-height: 1.85; padding: 104px 20px 40px; }
+.wrap { max-width: 780px; margin: 0 auto; }
+.breadcrumb { font-size: 14px; color: #7a7a90; margin-bottom: 24px; }
+.breadcrumb a { color: #5b9dff; text-decoration: none; }
+h1 { font-size: 30px; font-weight: 700; color: #fff; margin-bottom: 14px; line-height: 1.4; }
+.meta { color: #606078; font-size: 14px; margin-bottom: 32px; padding-bottom: 20px; border-bottom: 1px solid #1e1e2e; }
+h2 { font-size: 22px; color: #fff; margin: 40px 0 16px; padding-left: 12px; border-left: 3px solid #5b9dff; }
+h3 { font-size: 18px; color: #d0d0e0; margin: 28px 0 12px; }
+p { margin-bottom: 16px; color: #c0c0d0; }
+ul, ol { margin: 0 0 20px 24px; color: #c0c0d0; }
+li { margin-bottom: 8px; }
+table { width: 100%; border-collapse: collapse; margin: 20px 0 28px; font-size: 15px; }
+th { background: #16161f; color: #fff; text-align: left; padding: 12px 14px; border: 1px solid #24243a; font-weight: 600; }
+td { padding: 12px 14px; border: 1px solid #24243a; color: #c0c0d0; }
+tr:nth-child(even) td { background: #10101a; }
+strong { color: #fff; }
+.warn { background: #1a1410; border-left: 3px solid #ff9d4d; padding: 16px 18px; margin: 24px 0; border-radius: 6px; color: #e0c0a0; font-size: 15px; }
+.cta { margin-top: 48px; padding: 28px; background: linear-gradient(135deg,#12121c,#1a1a2e); border: 1px solid #2a2a3e; border-radius: 12px; text-align: center; }
+.cta h3 { margin-top: 0; color: #fff; }
+.cta p { color: #9090a8; font-size: 15px; }
+.cta a { display: inline-block; background: #5b9dff; color: #0a0a0f; padding: 12px 32px; border-radius: 8px; text-decoration: none; font-weight: 600; }
+footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid #1e1e2e; color: #606078; font-size: 14px; text-align: center; }
+footer a { color: #5b9dff; text-decoration: none; }
+</style>
+<link rel="stylesheet" href="../css/layout.css">
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GLPMJ9Z9G1"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-GLPMJ9Z9G1', { anonymize_ip: true });
+</script>
+<!-- End Google Analytics 4 -->
+<!-- Microsoft Clarity -->
+<script type="text/javascript">
+(function(c,l,a,r,i,t,y){
+  c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+  t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+  y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(window, document, "clarity", "script", "zc05idord1");
+</script>
+<!-- End Microsoft Clarity -->
+</head>
+<body>
+<!-- 全局导航（根 Layout）：js/layout.js 注入 -->
+<script src="../js/layout.js"></script>
+<div class="wrap">
+
+<div class="breadcrumb"><a href="https://jxdoy.com/" data-i18n="art.a100h100.crumb.home">首页</a> › <a href="/blog/" data-i18n="footer.kb">技术知识库</a> › <span data-i18n="art.a100h100.crumb.leaf">维修价格</span></div>
+
+<h1 data-i18n="art.a100h100.h1">A100/H100显卡维修价格与周期全解析</h1>
+<div class="meta" data-i18n="art.a100h100.meta">杭州九旭技术团队 · 2026-10-14 · 阅读约9分钟</div>
+
+<p data-i18n-html="art.a100h100.intro">数据中心级GPU的维修报价，是很多企业客户最困惑的环节——同样一句"显存坏了"，不同商家报价可能从三千到三万。这份文章把A100/H100维修的<strong>成本结构拆开讲清楚</strong>，让你在收到报价单时知道每一项钱花在哪。</p>
+
+<h2 data-i18n="art.a100h100.h2a">一、先明确：GPU维修价格的三个决定因素</h2>
+
+<p data-i18n="art.a100h100.p1">维修价格不由"卡多少钱"决定，而由这三件事决定：</p>
+
+<table>
+<tr><th data-i18n="art.a100h100.t1.h1">因素</th><th data-i18n="art.a100h100.t1.h2">说明</th><th data-i18n="art.a100h100.t1.h3">对价格影响</th></tr>
+<tr><td><strong data-i18n="art.a100h100.t1.r1c1">故障层级</strong></td><td data-i18n="art.a100h100.t1.r1c2">是显存、核心、供电还是底板问题</td><td data-i18n="art.a100h100.t1.r1c3">最大，跨档可达10倍</td></tr>
+<tr><td><strong data-i18n="art.a100h100.t1.r2c1">备件成本</strong></td><td data-i18n="art.a100h100.t1.r2c2">HBM颗粒需原厂规格匹配，非通用件</td><td data-i18n="art.a100h100.t1.r2c3">大，H100是A100的数倍</td></tr>
+<tr><td><strong data-i18n="art.a100h100.t1.r3c1">工艺难度</strong></td><td data-i18n="art.a100h100.t1.r3c2">BGA返修的温度曲线与精度要求</td><td data-i18n="art.a100h100.t1.r3c3">中等</td></tr>
+</table>
+
+<div class="warn" data-i18n-html="art.a100h100.warn1">
+<strong>关键认知：</strong>凡是"一口价收卡、不检测就报价"的，基本可以判定不靠谱。正规流程必须先做128项指标检测，出具报告后再报价。
+</div>
+
+<h2 data-i18n="art.a100h100.h2b">二、按故障类型的价格区间</h2>
+
+<h3 data-i18n="art.a100h100.h3a">A100 80GB（SXM4 / PCIe）</h3>
+
+<table>
+<tr><th data-i18n="art.a100h100.t2.h1">故障类型</th><th data-i18n="art.a100h100.t2.h2">价格区间</th><th data-i18n="art.a100h100.t2.h3">周期</th></tr>
+<tr><td data-i18n="art.a100h100.t2.r1c1">单颗显存颗粒更换</td><td>¥5,000 - 8,000</td><td data-i18n="art.a100h100.d23">2-3个工作日</td></tr>
+<tr><td data-i18n="art.a100h100.multi3">多颗显存（3颗以上）</td><td>¥8,000 - 15,000</td><td data-i18n="art.a100h100.d35">3-5个工作日</td></tr>
+<tr><td data-i18n="art.a100h100.t2.r3c1">核心重植（BGA加焊）</td><td>¥15,000 - 25,000</td><td data-i18n="art.a100h100.d57">5-7个工作日</td></tr>
+<tr><td data-i18n="art.a100h100.t2.r4c1">底板/PCB线路修复</td><td>¥3,000 - 8,000</td><td data-i18n="art.a100h100.d24">2-4个工作日</td></tr>
+<tr><td data-i18n="art.a100h100.t2.r5c1">供电模组（VRM）修复</td><td>¥4,000 - 10,000</td><td data-i18n="art.a100h100.d35">3-5个工作日</td></tr>
+</table>
+
+<h3 data-i18n="art.a100h100.h3b">H100 80GB（SXM5 / PCIe）</h3>
+
+<table>
+<tr><th data-i18n="art.a100h100.t2.h1">故障类型</th><th data-i18n="art.a100h100.t2.h2">价格区间</th><th data-i18n="art.a100h100.t2.h3">周期</th></tr>
+<tr><td data-i18n="art.a100h100.t3.r1c1">单颗HBM3显存更换</td><td>¥9,000 - 15,000</td><td data-i18n="art.a100h100.d34">3-4个工作日</td></tr>
+<tr><td data-i18n="art.a100h100.multi3">多颗显存（3颗以上）</td><td>¥15,000 - 30,000</td><td data-i18n="art.a100h100.d46">4-6个工作日</td></tr>
+<tr><td data-i18n="art.a100h100.t3.r3c1">核心重植或更换</td><td>¥25,000 - 50,000</td><td data-i18n="art.a100h100.d712">7-12个工作日</td></tr>
+<tr><td data-i18n="art.a100h100.t3.r4c1">NVSwitch链路修复</td><td>¥5,000 - 12,000</td><td data-i18n="art.a100h100.d35">3-5个工作日</td></tr>
+<tr><td data-i18n="art.a100h100.t3.r5c1">底板BGA加焊</td><td>¥4,000 - 10,000</td><td data-i18n="art.a100h100.d35">3-5个工作日</td></tr>
+</table>
+
+<p data-i18n-html="art.a100h100.p2">以上为参考区间，实际以检测报告为准。<strong>不修不收费</strong>是行业应有的基本承诺。</p>
+
+<h2 data-i18n="art.a100h100.h2c">三、为什么H100维修明显更贵</h2>
+
+<p data-i18n="art.a100h100.p3">三个实打实的原因，不是"因为卡贵所以敢要价"：</p>
+
+<ol>
+<li data-i18n-html="art.a100h100.li1"><strong>HBM3颗粒成本高。</strong>H100用的是HBM3，单颗颗粒的采购价显著高于A100的HBM2e，且必须原厂规格匹配，无法用其他批次替代。</li>
+<li data-i18n-html="art.a100h100.li2"><strong>封装更复杂。</strong>H100芯片面积更大、焊点密度更高，BGA返修时的温度曲线窗口更窄。温度低一度焊不透，高一度可能损伤芯片，对返修台的控温精度要求更高。</li>
+<li data-i18n-html="art.a100h100.li3"><strong>责任风险更高。</strong>一张H100整卡价值近二十万，维修商承担的损坏风险与备件资金占用成本都相应放大。</li>
+</ol>
+
+<h2 data-i18n="art.a100h100.h2d">四、GPU维修需要多长时间</h2>
+
+<p data-i18n="art.a100h100.p4">很多人只盯着"修多久"，忽略了压力测试环节：</p>
+
+<table>
+<tr><th data-i18n="art.a100h100.t4.h1">环节</th><th data-i18n="art.a100h100.t4.h2">耗时</th><th data-i18n="art.a100h100.t4.h3">能否压缩</th></tr>
+<tr><td data-i18n="art.a100h100.t4.r1c1">免费检测 + 出报告</td><td data-i18n="art.a100h100.t4.r1c2">1个工作日</td><td data-i18n="art.a100h100.t4.norec">不建议</td></tr>
+<tr><td data-i18n="art.a100h100.t4.r2c1">芯片级维修</td><td data-i18n="art.a100h100.t4.r2c2">1-5个工作日</td><td data-i18n="art.a100h100.t4.r2c3">视故障</td></tr>
+<tr><td><strong data-i18n="art.a100h100.t4.r3c1">12小时压力测试</strong></td><td><strong data-i18n="art.a100h100.t4.r3c2">12小时（不可压缩）</strong></td><td><strong data-i18n="art.a100h100.t4.r3c3">绝不能</strong></td></tr>
+<tr><td data-i18n="art.a100h100.t4.r4c1">复检 + 交付</td><td data-i18n="art.a100h100.t4.r4c2">半天</td><td data-i18n="art.a100h100.t4.norec">不建议</td></tr>
+</table>
+
+<div class="warn" data-i18n-html="art.a100h100.warn2">
+<strong>识别不靠谱维修商的一个方法：</strong>问对方"修完做多久压力测试"。回答"很快""跑个十分钟看看"的，基本可以排除。故障复发往往在满载数小时后才出现——这正是12小时烤机的意义。
+</div>
+
+<h2 data-i18n="art.a100h100.h2e">五、什么时候该修、什么时候该换</h2>
+
+<p data-i18n-html="art.a100h100.p5">一个简单的判断基准：<strong>维修报价超过同类二手整卡市价的 40%，就要重新权衡。</strong></p>
+
+<table>
+<tr><th data-i18n="art.a100h100.t5.h1">卡型</th><th data-i18n="art.a100h100.t5.h2">二手市价参考</th><th data-i18n="art.a100h100.t5.h3">维修临界点</th></tr>
+<tr><td>A100 80GB</td><td data-i18n="art.a100h100.t5.r1c2">约 ¥68,000</td><td data-i18n="art.a100h100.t5.r1c3">超过 ¥27,000 需权衡</td></tr>
+<tr><td>H100 80GB</td><td data-i18n="art.a100h100.t5.r2c2">约 ¥185,000</td><td data-i18n="art.a100h100.t5.r2c3">超过 ¥74,000 需权衡</td></tr>
+<tr><td>RTX 4090</td><td data-i18n="art.a100h100.t5.r3c2">约 ¥11,800</td><td data-i18n="art.a100h100.t5.r3c3">超过 ¥4,700 需权衡</td></tr>
+</table>
+
+<p data-i18n="art.a100h100.p6">但如果卡上有重要数据、或集群中该卡承担特定角色（如NVSwitch拓扑位置固定），换卡的时间成本可能高于维修成本，这时维修更划算。</p>
+
+<h2 data-i18n="art.a100h100.h2f">六、维修后算力会不会下降</h2>
+
+<p data-i18n-html="art.a100h100.p7"><strong>规范维修不会。</strong>GPU算力由核心决定，只要核心未受损，更换显存或修复供电模组后，算力应完全恢复。</p>
+
+<p data-i18n-html="art.a100h100.p8">判断标准很简单：要求维修商提供<strong>维修前后的跑分对比报告</strong>。拿不出来的，说明要么没测，要么测了不敢给。</p>
+
+<div class="cta">
+<h3 data-i18n="art.a100h100.cta.title">需要 A100 / H100 检测报价？</h3>
+<p data-i18n="art.a100h100.cta.desc">全国顺丰包邮寄修 · 128项指标免费检测 · 不修不收费 · 60天质保</p>
+<a href="https://jxdoy.com/#contact" data-i18n="btn.contact">立即咨询</a>
+</div>
+
+<footer>
+<span data-i18n="art.a100h100.footer.line">杭州九旭 · 英伟达GPU二手交易与芯片级维修</span><br>
+<a href="https://jxdoy.com/" data-i18n="footer.backHome">返回首页</a> · <a href="/blog/" data-i18n="footer.kb">技术知识库</a><br><span class="blog-contact-line"><span data-i18n="contact.phone">电话</span> +86 13325714313 · <span data-i18n="contact.wechat">微信</span> 13325714313 <button type="button" class="copy-btn" data-copy="13325714313" data-done-zh="已复制" data-done-en="Copied" data-i18n="contact.copy" onclick="jxCopy(this)">复制</button> · <span data-i18n="contact.whatsapp">WhatsApp</span> <a href="https://wa.me/8613325714313" target="_blank" rel="noopener">+86 13325714313</a> · <span data-i18n="contact.email">邮箱</span> <a href="mailto:xjhua188@gmail.com">xjhua188@gmail.com</a></span>
+</footer>
+
+</div>
+<script src="../js/i18n.js"></script>
+<script>
+i18n.register({
+  'meta.title': { zh:'A100/H100显卡维修价格与周期全解析 | 杭州九旭', en:'A100/H100 GPU Repair Pricing & Turnaround, Fully Explained | Hangzhou Jiuxu' },
+
+  'art.a100h100.crumb.home': { zh:'首页', en:'Home' },
+  'art.a100h100.crumb.leaf': { zh:'维修价格', en:'Repair Pricing' },
+  'art.a100h100.h1': { zh:'A100/H100显卡维修价格与周期全解析', en:'A100/H100 GPU Repair Pricing & Turnaround, Fully Explained' },
+  'art.a100h100.meta': { zh:'杭州九旭技术团队 · 2026-10-14 · 阅读约9分钟', en:'Hangzhou Jiuxu Engineering Team · 2026-10-14 · 9 min read' },
+  'art.a100h100.intro': { zh:'数据中心级GPU的维修报价，是很多企业客户最困惑的环节——同样一句"显存坏了"，不同商家报价可能从三千到三万。这份文章把A100/H100维修的<strong>成本结构拆开讲清楚</strong>，让你在收到报价单时知道每一项钱花在哪。', en:'Repair quotes for data center GPUs are one of the most confusing parts for enterprise customers — the same "the VRAM is dead" diagnosis can draw quotes anywhere from ¥3,000 to ¥30,000. This article breaks down the <strong>cost structure of A100/H100 repair</strong>, so when the quote arrives you know exactly where every yuan goes.' },
+
+  'art.a100h100.h2a': { zh:'一、先明确：GPU维修价格的三个决定因素', en:'1. First: The Three Factors Behind GPU Repair Pricing' },
+  'art.a100h100.p1': { zh:'维修价格不由"卡多少钱"决定，而由这三件事决定：', en:'Repair pricing is not set by "how much the card cost"; it is set by three things:' },
+  'art.a100h100.t1.h1': { zh:'因素', en:'Factor' },
+  'art.a100h100.t1.h2': { zh:'说明', en:'What It Means' },
+  'art.a100h100.t1.h3': { zh:'对价格影响', en:'Impact on Price' },
+  'art.a100h100.t1.r1c1': { zh:'故障层级', en:'Fault Level' },
+  'art.a100h100.t1.r1c2': { zh:'是显存、核心、供电还是底板问题', en:'Whether it is VRAM, core, power delivery or baseboard' },
+  'art.a100h100.t1.r1c3': { zh:'最大，跨档可达10倍', en:'Largest — up to 10x across tiers' },
+  'art.a100h100.t1.r2c1': { zh:'备件成本', en:'Parts Cost' },
+  'art.a100h100.t1.r2c2': { zh:'HBM颗粒需原厂规格匹配，非通用件', en:'HBM chips must match OEM spec — no off-the-shelf substitutes' },
+  'art.a100h100.t1.r2c3': { zh:'大，H100是A100的数倍', en:'High — several times higher on H100 than A100' },
+  'art.a100h100.t1.r3c1': { zh:'工艺难度', en:'Process Complexity' },
+  'art.a100h100.t1.r3c2': { zh:'BGA返修的温度曲线与精度要求', en:'Temperature profile and precision demands of BGA rework' },
+  'art.a100h100.t1.r3c3': { zh:'中等', en:'Moderate' },
+  'art.a100h100.warn1': { zh:'<strong>关键认知：</strong>凡是"一口价收卡、不检测就报价"的，基本可以判定不靠谱。正规流程必须先做128项指标检测，出具报告后再报价。', en:'<strong>Key takeaway:</strong> Anyone who offers a flat buyout price and quotes without inspection can basically be written off. A proper process runs a 128-point inspection first and issues the quote only after the report.' },
+
+  'art.a100h100.h2b': { zh:'二、按故障类型的价格区间', en:'2. Price Ranges by Fault Type' },
+  'art.a100h100.h3a': { zh:'A100 80GB（SXM4 / PCIe）', en:'A100 80GB (SXM4 / PCIe)' },
+  'art.a100h100.h3b': { zh:'H100 80GB（SXM5 / PCIe）', en:'H100 80GB (SXM5 / PCIe)' },
+  'art.a100h100.t2.h1': { zh:'故障类型', en:'Fault Type' },
+  'art.a100h100.t2.h2': { zh:'价格区间', en:'Price Range' },
+  'art.a100h100.t2.h3': { zh:'周期', en:'Turnaround' },
+  'art.a100h100.t2.r1c1': { zh:'单颗显存颗粒更换', en:'Single VRAM chip replacement' },
+  'art.a100h100.multi3': { zh:'多颗显存（3颗以上）', en:'Multiple VRAM chips (3+)' },
+  'art.a100h100.t2.r3c1': { zh:'核心重植（BGA加焊）', en:'Core reballing (BGA re-soldering)' },
+  'art.a100h100.t2.r4c1': { zh:'底板/PCB线路修复', en:'Baseboard / PCB trace repair' },
+  'art.a100h100.t2.r5c1': { zh:'供电模组（VRM）修复', en:'Power module (VRM) repair' },
+  'art.a100h100.t3.r1c1': { zh:'单颗HBM3显存更换', en:'Single HBM3 chip replacement' },
+  'art.a100h100.t3.r3c1': { zh:'核心重植或更换', en:'Core reballing or replacement' },
+  'art.a100h100.t3.r4c1': { zh:'NVSwitch链路修复', en:'NVSwitch link repair' },
+  'art.a100h100.t3.r5c1': { zh:'底板BGA加焊', en:'Baseboard BGA re-soldering' },
+  'art.a100h100.d23': { zh:'2-3个工作日', en:'2-3 business days' },
+  'art.a100h100.d35': { zh:'3-5个工作日', en:'3-5 business days' },
+  'art.a100h100.d57': { zh:'5-7个工作日', en:'5-7 business days' },
+  'art.a100h100.d24': { zh:'2-4个工作日', en:'2-4 business days' },
+  'art.a100h100.d34': { zh:'3-4个工作日', en:'3-4 business days' },
+  'art.a100h100.d46': { zh:'4-6个工作日', en:'4-6 business days' },
+  'art.a100h100.d712': { zh:'7-12个工作日', en:'7-12 business days' },
+  'art.a100h100.p2': { zh:'以上为参考区间，实际以检测报告为准。<strong>不修不收费</strong>是行业应有的基本承诺。', en:'These are reference ranges; the actual quote follows the inspection report. <strong>No fix, no fee</strong> is a basic commitment the industry should make.' },
+
+  'art.a100h100.h2c': { zh:'三、为什么H100维修明显更贵', en:'3. Why H100 Repair Is So Much More Expensive' },
+  'art.a100h100.p3': { zh:'三个实打实的原因，不是"因为卡贵所以敢要价"：', en:'Three concrete reasons — not "they dare to charge more because the card is expensive":' },
+  'art.a100h100.li1': { zh:'<strong>HBM3颗粒成本高。</strong>H100用的是HBM3，单颗颗粒的采购价显著高于A100的HBM2e，且必须原厂规格匹配，无法用其他批次替代。', en:'<strong>HBM3 chips cost more.</strong> H100 uses HBM3, whose per-chip purchase price is far above A100\'s HBM2e — and it must match OEM spec, with no substitution from other batches.' },
+  'art.a100h100.li2': { zh:'<strong>封装更复杂。</strong>H100芯片面积更大、焊点密度更高，BGA返修时的温度曲线窗口更窄。温度低一度焊不透，高一度可能损伤芯片，对返修台的控温精度要求更高。', en:'<strong>The package is more complex.</strong> The H100 die is larger and the solder-joint density is higher, so the temperature-profile window during BGA rework is narrower. One degree too low and the solder will not flow through; one degree too high can damage the chip — demanding tighter temperature control from the rework station.' },
+  'art.a100h100.li3': { zh:'<strong>责任风险更高。</strong>一张H100整卡价值近二十万，维修商承担的损坏风险与备件资金占用成本都相应放大。', en:'<strong>Liability risk is higher.</strong> A single H100 is worth nearly ¥200,000, so the shop\'s exposure to damage claims and the capital tied up in spare parts both scale up accordingly.' },
+
+  'art.a100h100.h2d': { zh:'四、GPU维修需要多长时间', en:'4. How Long Does GPU Repair Take?' },
+  'art.a100h100.p4': { zh:'很多人只盯着"修多久"，忽略了压力测试环节：', en:'Most people fixate on "how long the repair takes" and overlook the stress-test stage:' },
+  'art.a100h100.t4.h1': { zh:'环节', en:'Stage' },
+  'art.a100h100.t4.h2': { zh:'耗时', en:'Time' },
+  'art.a100h100.t4.h3': { zh:'能否压缩', en:'Can It Be Shortened?' },
+  'art.a100h100.t4.r1c1': { zh:'免费检测 + 出报告', en:'Free inspection + report' },
+  'art.a100h100.t4.r1c2': { zh:'1个工作日', en:'1 business day' },
+  'art.a100h100.t4.norec': { zh:'不建议', en:'Not recommended' },
+  'art.a100h100.t4.r2c1': { zh:'芯片级维修', en:'Chip-level repair' },
+  'art.a100h100.t4.r2c2': { zh:'1-5个工作日', en:'1-5 business days' },
+  'art.a100h100.t4.r2c3': { zh:'视故障', en:'Depends on the fault' },
+  'art.a100h100.t4.r3c1': { zh:'12小时压力测试', en:'12-hour stress test' },
+  'art.a100h100.t4.r3c2': { zh:'12小时（不可压缩）', en:'12 h (cannot be shortened)' },
+  'art.a100h100.t4.r3c3': { zh:'绝不能', en:'Never' },
+  'art.a100h100.t4.r4c1': { zh:'复检 + 交付', en:'Final check + delivery' },
+  'art.a100h100.t4.r4c2': { zh:'半天', en:'Half a day' },
+  'art.a100h100.warn2': { zh:'<strong>识别不靠谱维修商的一个方法：</strong>问对方"修完做多久压力测试"。回答"很快""跑个十分钟看看"的，基本可以排除。故障复发往往在满载数小时后才出现——这正是12小时烤机的意义。', en:'<strong>One way to weed out unreliable shops:</strong> ask them "how long do you stress-test after a repair?" If the answer is "quickly" or "we run it for ten minutes", rule them out. Recurrences typically appear only after hours at full load — which is exactly what the 12-hour burn-in is for.' },
+
+  'art.a100h100.h2e': { zh:'五、什么时候该修、什么时候该换', en:'5. When to Repair and When to Replace' },
+  'art.a100h100.p5': { zh:'一个简单的判断基准：<strong>维修报价超过同类二手整卡市价的 40%，就要重新权衡。</strong>', en:'A simple rule of thumb: <strong>if the repair quote exceeds 40% of the used-market price of an equivalent card, think twice.</strong>' },
+  'art.a100h100.t5.h1': { zh:'卡型', en:'Card' },
+  'art.a100h100.t5.h2': { zh:'二手市价参考', en:'Used Market Reference' },
+  'art.a100h100.t5.h3': { zh:'维修临界点', en:'Repair Tipping Point' },
+  'art.a100h100.t5.r1c2': { zh:'约 ¥68,000', en:'~¥68,000' },
+  'art.a100h100.t5.r1c3': { zh:'超过 ¥27,000 需权衡', en:'Reconsider above ¥27,000' },
+  'art.a100h100.t5.r2c2': { zh:'约 ¥185,000', en:'~¥185,000' },
+  'art.a100h100.t5.r2c3': { zh:'超过 ¥74,000 需权衡', en:'Reconsider above ¥74,000' },
+  'art.a100h100.t5.r3c2': { zh:'约 ¥11,800', en:'~¥11,800' },
+  'art.a100h100.t5.r3c3': { zh:'超过 ¥4,700 需权衡', en:'Reconsider above ¥4,700' },
+  'art.a100h100.p6': { zh:'但如果卡上有重要数据、或集群中该卡承担特定角色（如NVSwitch拓扑位置固定），换卡的时间成本可能高于维修成本，这时维修更划算。', en:'But if the card holds critical data or fills a specific role in the cluster (e.g. a fixed position in the NVSwitch topology), the time cost of replacing it may exceed the repair cost — in that case repair is the better deal.' },
+
+  'art.a100h100.h2f': { zh:'六、维修后算力会不会下降', en:'6. Will Compute Performance Drop After Repair?' },
+  'art.a100h100.p7': { zh:'<strong>规范维修不会。</strong>GPU算力由核心决定，只要核心未受损，更换显存或修复供电模组后，算力应完全恢复。', en:'<strong>A proper repair will not cause any drop.</strong> GPU compute power is determined by the core; as long as the core is undamaged, performance should fully recover after VRAM replacement or power-module repair.' },
+  'art.a100h100.p8': { zh:'判断标准很简单：要求维修商提供<strong>维修前后的跑分对比报告</strong>。拿不出来的，说明要么没测，要么测了不敢给。', en:'The test is simple: require the shop to provide a <strong>before/after benchmark comparison report</strong>. If they cannot produce one, either they never ran the test, or they did and dare not show you.' },
+
+  'art.a100h100.cta.title': { zh:'需要 A100 / H100 检测报价？', en:'Need an A100 / H100 Inspection Quote?' },
+  'art.a100h100.cta.desc': { zh:'全国顺丰包邮寄修 · 128项指标免费检测 · 不修不收费 · 60天质保', en:'Free SF Express mail-in nationwide · Free 128-point inspection · No fix, no fee · 60-day warranty' },
+  'art.a100h100.footer.line': { zh:'杭州九旭 · 英伟达GPU二手交易与芯片级维修', en:'Hangzhou Jiuxu · Pre-Owned NVIDIA GPU Trading & Chip-Level Repair' }
+});
+</script>
+<script src="https://lead-bot.xjhua188.workers.dev/widget.js?site=jxdoy" defer></script>
+</body>
+</html>

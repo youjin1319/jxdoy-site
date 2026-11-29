@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" width="400" height="240">
+  <defs>
+    <linearGradient id="ed1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#10101a"/>
+      <stop offset="100%" style="stop-color:#0a0a15"/>
+    </linearGradient>
+  </defs>
+  <!-- Damaged: X-RAY inspection equipment -->
+  <rect width="400" height="240" fill="url(#ed1)"/>
+  <!-- X-RAY machine body -->
+  <rect x="50" y="30" width="300" height="170" rx="8" fill="#1e1e30" stroke="#3a3a50" stroke-width="2"/>
+  <rect x="60" y="40" width="280" height="150" rx="4" fill="#252540"/>
+  <!-- X-RAY source (top) -->
+  <rect x="160" y="45" width="80" height="20" rx="4" fill="#3a3a50" stroke="#555" stroke-width="1.5"/>
+  <text x="200" y="59" font-family="Arial,sans-serif" font-size="8" fill="#a855f7" text-anchor="middle">X-RAY 发射源</text>
+  <!-- Sample tray (center) -->
+  <rect x="100" y="80" width="200" height="8" rx="2" fill="#444"/>
+  <!-- GPU on tray -->
+  <rect x="140" y="60" width="120" height="22" rx="2" fill="#0d2a0d" stroke="#c0392b" stroke-width="1.5"/>
+  <text x="200" y="75" font-family="Arial,sans-serif" font-size="8" fill="#c0392b" text-anchor="middle">检测样本 · BGA焊点异常</text>
+  <!-- Detector panel (bottom) -->
+  <rect x="120" y="100" width="160" height="12" rx="3" fill="#2a2a40" stroke="#444" stroke-width="1"/>
+  <text x="200" y="109" font-family="Arial,sans-serif" font-size="7" fill="#666" text-anchor="middle">X-RAY 成像探测器</text>
+  <!-- Screen display showing defect -->
+  <rect x="70" y="125" width="260" height="60" rx="4" fill="#0a0a15" stroke="#333" stroke-width="1"/>
+  <rect x="80" y="132" width="100" height="45" rx="2" fill="#0d1520"/>
+  <circle cx="130" cy="150" r="15" fill="none" stroke="#e74c3c" stroke-width="2" stroke-dasharray="3,2"/>
+  <text x="130" y="170" font-family="Arial,sans-serif" font-size="6" fill="#e74c3c" text-anchor="middle">焊点断裂</text>
+  <text x="200" y="145" font-family="Arial,sans-serif" font-size="7" fill="#777" text-anchor="middle">扫描结果:</text>
+  <text x="200" y="158" font-family="Arial,sans-serif" font-size="7" fill="#e74c3c" text-anchor="middle">BGA 3处焊点异常</text>
+  <text x="200" y="170" font-family="Arial,sans-serif" font-size="7" fill="#e74c3c" text-anchor="middle">需要重新植球</text>
+  <!-- Status indicator -->
+  <circle cx="50" cy="50" r="5" fill="#e74c3c"/>
+  <text x="50" y="65" font-family="Arial,sans-serif" font-size="7" fill="#e74c3c" text-anchor="middle">检测中</text>
+  <!-- Label -->
+  <text x="200" y="230" font-family="Arial,sans-serif" font-size="10" fill="#9ca3af" text-anchor="middle">X-RAY探伤检测仪 · 发现BGA焊点缺陷</text>
+</svg>

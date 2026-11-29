@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <defs>
+    <linearGradient id="rbody" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1a1a1a"/>
+      <stop offset="50%" style="stop-color:#222"/>
+      <stop offset="100%" style="stop-color:#0a0a0a"/>
+    </linearGradient>
+    <linearGradient id="rg" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#10b981"/>
+      <stop offset="100%" style="stop-color:#34d399"/>
+    </linearGradient>
+  </defs>
+  <rect x="30" y="30" width="340" height="230" rx="10" fill="url(#rbody)" stroke="#444" stroke-width="2"/>
+  <!-- Triple fan design -->
+  <circle cx="90" cy="120" r="40" fill="#1a1a1a" stroke="#333" stroke-width="2"/>
+  <circle cx="90" cy="120" r="30" fill="#111" stroke="#2a2a2a" stroke-width="1"/>
+  <g opacity="0.3">
+    <line x1="90" y1="95" x2="90" y2="145" stroke="#666" stroke-width="1.5"/>
+    <line x1="65" y1="120" x2="115" y2="120" stroke="#666" stroke-width="1.5"/>
+    <line x1="76" y1="106" x2="104" y2="134" stroke="#666" stroke-width="1.5"/>
+    <line x1="104" y1="106" x2="76" y2="134" stroke="#666" stroke-width="1.5"/>
+  </g>
+  <circle cx="195" cy="120" r="40" fill="#1a1a1a" stroke="#333" stroke-width="2"/>
+  <circle cx="195" cy="120" r="30" fill="#111" stroke="#2a2a2a" stroke-width="1"/>
+  <g opacity="0.3">
+    <line x1="195" y1="95" x2="195" y2="145" stroke="#666" stroke-width="1.5"/>
+    <line x1="170" y1="120" x2="220" y2="120" stroke="#666" stroke-width="1.5"/>
+  </g>
+  <circle cx="300" cy="120" r="40" fill="#1a1a1a" stroke="#333" stroke-width="2"/>
+  <circle cx="300" cy="120" r="30" fill="#111" stroke="#2a2a2a" stroke-width="1"/>
+  <g opacity="0.3">
+    <line x1="300" y1="95" x2="300" y2="145" stroke="#666" stroke-width="1.5"/>
+    <line x1="275" y1="120" x2="325" y2="120" stroke="#666" stroke-width="1.5"/>
+  </g>
+  <!-- NVIDIA logo -->
+  <rect x="310" y="55" width="50" height="22" rx="4" fill="#000"/>
+  <text x="335" y="70" font-family="Arial,sans-serif" font-size="8" font-weight="bold" fill="#76b900" text-anchor="middle">NVIDIA</text>
+  <!-- RTX 4090 badge -->
+  <rect x="310" y="83" width="50" height="20" rx="4" fill="url(#rg)"/>
+  <text x="335" y="97" font-family="Arial,sans-serif" font-size="8" font-weight="bold" fill="#000" text-anchor="middle">RTX 4090</text>
+  <!-- 24GB -->
+  <text x="310" y="175" font-family="Arial,sans-serif" font-size="9" fill="#10b981" text-anchor="end">24GB GDDR6X</text>
+  <!-- PCIe -->
+  <rect x="140" y="242" width="120" height="18" rx="2" fill="#d4a336" stroke="#b8860b" stroke-width="1"/>
+  <!-- Power connector (12VHPWR) -->
+  <rect x="50" y="220" width="25" height="14" rx="2" fill="#333" stroke="#666" stroke-width="1"/>
+  <rect x="50" y="222" width="25" height="3" fill="#f59e0b"/>
+  <text x="200" y="280" font-family="Arial,sans-serif" font-size="10" fill="#e5e7eb" text-anchor="middle">杭州九旭 · 95新</text>
+</svg>

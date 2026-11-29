@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="index, follow">
+<meta name="description" content="杭州九旭算力中心全栈运维 — GPU集群规划设计/交付实施/性能调优/7×24监控/故障响应。覆盖全国28城，30分钟备件直达，三级维保方案。">
+<title data-i18n="meta.title">算力中心运维 | 杭州九旭 — GPU集群全生命周期运维</title>
+<link rel="canonical" href="https://jxdoy.com/ops">
+<meta property="og:type" content="website">
+<meta property="og:title" content="算力中心运维 | 杭州九旭 — GPU集群全生命周期运维">
+<meta property="og:description" content="GPU集群规划设计到利旧回收，三级维保方案（基础/Pro/MAX），7×24×4 SLA，全国28城覆盖。">
+<meta property="og:url" content="https://jxdoy.com/ops">
+<meta property="og:image" content="https://jxdoy.com/assets/images/products/h100.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="算力中心运维 | 杭州九旭">
+<meta name="twitter:description" content="GPU集群全生命周期运维，三级维保方案，7×24×4 SLA。">
+<meta name="twitter:image" content="https://jxdoy.com/assets/images/products/h100.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "首页", "item": "https://jxdoy.com/" },
+    { "@type": "ListItem", "position": 2, "name": "算力中心运维", "item": "https://jxdoy.com/ops" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "算力中心全栈运维",
+  "provider": { "@type": "Organization", "name": "杭州九旭", "url": "https://jxdoy.com" },
+  "description": "GPU集群全生命周期运维服务：规划设计、交付实施、性能调优、智能监控、故障响应、利旧焕新",
+  "areaServed": { "@type": "Country", "name": "China" },
+  "termsOfService": "https://jxdoy.com/ops"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "算力运维服务覆盖哪些内容？",
+      "acceptedAnswer": {"@type":"Answer","text":"覆盖GPU集群全生命周期：规划设计（架构/网络/电力散热评估）、交付实施（上架组网验收）、性能调优（驱动/CUDA/NCCL/并行策略）、7×24智能监控、故障响应、利旧焕新。10卡小团队到万卡级集群均可承接。"}
+    },
+    {
+      "@type": "Question",
+      "name": "算力运维多少钱？有几档方案？",
+      "acceptedAnswer": {"@type":"Answer","text":"三级维保方案：基础版¥2,999/卡/年（48h响应）、Pro版¥7,999/卡/年（4h响应+月度巡检+全国上门）、MAX版¥15,999/卡/年（30min响应+周巡检预警+驻场工程师）。按卡数/机柜数核算。"}
+    },
+    {
+      "@type": "Question",
+      "name": "故障响应有多快？备件怎么保障？",
+      "acceptedAnswer": {"@type":"Answer","text":"按方案级别48h/4h/30min响应，备件30分钟直达现场。全国28城服务网络、5个备件中心，服务半径200-300公里，核心城市4小时到场。"}
+    },
+    {
+      "@type": "Question",
+      "name": "小规模集群（10卡左右）也能托管运维吗？",
+      "acceptedAnswer": {"@type":"Answer","text":"可以。无论10卡小团队还是万卡级集群，都提供量身定制的运维方案；中小规模可选基础版维保起步，按需升级。"}
+    },
+    {
+      "@type": "Question",
+      "name": "运维包含芯片级维修吗？",
+      "acceptedAnswer": {"@type":"Answer","text":"包含。依托自有芯片级维修能力（BGA返修、X-RAY探伤、显存/核心更换），坏卡可直接进入寄修流程，消费级2-3个工作日、企业级3-7个工作日修复，60天质保。"}
+    },
+    {
+      "@type": "Question",
+      "name": "驻场工程师怎么安排？",
+      "acceptedAnswer": {"@type":"Answer","text":"MAX版含驻场工程师；也可按项目单独派驻。驻场负责日常巡检、故障处理、变更实施与月度健康报告，配合远程7×24监控。"}
+    }
+  ]
+}
+</script>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={theme:{extend:{colors:{bg:'#0a0a0f',card:'#111118',border:'#1e1e2e',accent:'#00d4ff',accent2:'#2563eb',green:'#10b981',warn:'#f59e0b',text:'#e5e7eb',muted:'#9ca3af'},fontFamily:{sans:['"PingFang SC"','"Microsoft YaHei"','"Helvetica Neue"','Arial','sans-serif']}}}}</script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/chatbot.css">
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GLPMJ9Z9G1"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-GLPMJ9Z9G1', { anonymize_ip: true });
+</script>
+<!-- End Google Analytics 4 -->
+<!-- Microsoft Clarity -->
+<script type="text/javascript">
+(function(c,l,a,r,i,t,y){
+  c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+  t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+  y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(window, document, "clarity", "script", "zc05idord1");
+</script>
+<!-- End Microsoft Clarity -->
+</head>
+<body class="bg-bg text-text font-sans">
+
+<!-- 全局导航（根 Layout）：js/layout.js 注入 -->
+<script src="js/layout.js"></script>
+
+<!-- Section 1: HERO -->
+<section class="relative pt-40 pb-24 overflow-hidden">
+  <div class="absolute inset-0 bg-gradient-to-b from-bg via-[#0d1117] to-bg"></div>
+  <div class="absolute inset-0 opacity-15" style="background-image:radial-gradient(circle at 1px 1px,#00d4ff 1px,transparent 0);background-size:40px 40px;"></div>
+  <div class="absolute top-1/3 right-1/4 w-80 h-80 bg-accent/8 rounded-full blur-3xl"></div>
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-card border border-border mb-8 reveal">
+      <span class="w-2 h-2 rounded-full bg-green animate-pulse"></span>
+      <span data-i18n="ops.heroBadge" class="text-sm text-muted">GPU集群全生命周期运维 · 7×24×4响应 · 全球50+网点</span>
+    </div>
+    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-6 reveal">
+      <span data-i18n="ops.heroTitle">算力中心</span><span data-i18n="ops.heroTitle2" class="bg-gradient-to-r from-accent to-accent2 bg-clip-text text-transparent">全栈运维</span>
+    </h1>
+    <p data-i18n="ops.heroDesc" class="text-lg sm:text-xl text-muted max-w-3xl mx-auto mb-10 reveal">从规划设计到交付实施，从7×24运维到芯片级维修，覆盖GPU集群全生命周期的一站式运维解决方案</p>
+    <div class="flex flex-col sm:flex-row gap-4 justify-center reveal">
+      <a href="#services" class="px-8 py-4 bg-gradient-to-r from-accent to-accent2 rounded-full text-white font-semibold text-lg hover:shadow-xl hover:shadow-accent2/30 transition-all"><i class="fa-solid fa-list-check mr-2"></i><span data-i18n="btn.serviceDetails">服务详情</span></a>
+      <a href="#contact-ops" class="px-8 py-4 border border-accent/50 rounded-full text-accent font-semibold text-lg hover:bg-accent/10 transition-all"><i class="fa-solid fa-headset mr-2"></i><span data-i18n="btn.getSolution">获取方案</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- Section 2: STATS -->
+<section class="relative -mt-1 z-20 pb-20">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 p-8 rounded-2xl bg-card border border-border shadow-2xl">
+      <div class="text-center reveal"><div class="text-3xl sm:text-4xl font-bold bg-gradient-to-r from-accent to-accent2 bg-clip-text text-transparent">70,000<span class="text-base">+</span></div><div data-i18n="ops.stats1" class="text-muted text-sm mt-1">在保GPU服务器</div></div>
+      <div class="text-center reveal"><div class="text-3xl sm:text-4xl font-bold text-green">250<span class="text-base">+</span></div><div data-i18n="ops.stats2" class="text-muted text-sm mt-1">运维工程师团队</div></div>
+      <div class="text-center reveal"><div class="text-3xl sm:text-4xl font-bold bg-gradient-to-r from-accent to-accent2 bg-clip-text text-transparent">98.7<span class="text-base">%</span></div><div data-i18n="ops.stats3" class="text-muted text-sm mt-1">故障预警准确率</div></div>
+      <div class="text-center reveal"><div class="text-3xl sm:text-4xl font-bold text-green">30<span class="text-base">min</span></div><div data-i18n="ops.stats4" class="text-muted text-sm mt-1">备件直达现场</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 3: 全生命周期服务 -->
+<section id="services" class="py-20">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-14 reveal">
+      <h2 class="text-3xl sm:text-4xl font-bold mb-4"><span data-i18n="ops.lifecycle">全生命周期</span><span data-i18n="ops.lifecycle2" class="bg-gradient-to-r from-accent to-accent2 bg-clip-text text-transparent">运维闭环</span></h2>
+      <div class="w-20 h-1 bg-gradient-to-r from-accent to-accent2 mx-auto rounded-full mb-4"></div>
+      <p data-i18n="ops.lifecycleDesc" class="text-muted max-w-2xl mx-auto">从规划设计到设备利旧回收，六大环节形成完整闭环</p>
+    </div>
+    <!-- Lifecycle ring -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
+      <div class="p-6 rounded-xl bg-card border border-border hover:border-accent/30 transition-all">
+        <div class="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center text-2xl text-accent mb-4"><i class="fa-solid fa-drafting-compass"></i></div>
+        <h3 class="font-semibold text-lg mb-3" data-i18n="ops.design">规划设计</h3>
+        <ul class="space-y-2 text-sm text-muted">
+          <li class="flex items-start gap-2"><i class="fa-solid fa-check text-green text-xs mt-1"></i> <span data-i18n="opsx.design.i1">GPU集群架构设计（计算节点/网络/存储）</span></li>
+          <li class="flex items-start gap-2"><i class="fa-solid fa-check text-green text-xs mt-1"></i> <span data-i18n="opsx.design.i2">InfiniBand/RoCE高速网络拓扑规划</span></li>
+          <li class="flex items-start gap-2"><i class="fa-solid fa-check text-green text-xs mt-1"></i> <span data-i18n="opsx.design.i3">NVLink/NVSwitch互联方案</span></li>
+          <li class="flex items-start gap-2"><i class="fa-solid fa-check text-green text-xs mt-1"></i> <span data-i18n="opsx.design.i4">机房电力/散热/空间评估</span></li>
+        </ul>
+      </div>
+      <div class="p-6 rounded-xl bg-card border border-border hover:border-accent/30 transition-all">
+        <div class="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center text-2xl text-accent mb-4"><i class="fa-solid fa-truck-ramp-box"></i></div>
+        <h3 class="font-semibold text-lg mb-3" data-i18n="ops.deploy">交付实施</h3>
+        <ul class="space-y-2 text-sm text-muted">
+          <li class="flex items-start gap-2"><i class="fa-solid fa-check text-green text-xs mt-1"></i> <span data-i18n="opsx.deploy.i1">服务器上架/改配/搬迁一站式服务</span></li>
+          <li class="flex items-start gap-2"><i class="fa-solid fa-check text-green text-xs mt-1"></i> <span data-i18n="opsx.deploy.i2">InfiniBand线缆部署与验证</span></li>
+          <li class="flex items-start gap-2"><i class="fa-solid fa-check text-green text-xs mt-1"></i> <span data-i18n="opsx.deploy.i3">GPU集群组网配置与调试</span></li>
+          <li class="flex items-start gap-2"><i class="fa-solid fa-check text-green text-xs mt-1"></i> <span data-i18n="opsx.deploy.i4">验收测试（GPU/网络/存储全链路）</span></li>
+        </ul>
+      </div>
+      <div class="p-6 rounded-xl bg-card border border-border hover:border-accent/30 transition-all">
+        <div class="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center text-2xl text-accent mb-4"><i class="fa-solid fa-gauge-high"></i></div>
+        <h3 class="font-semibold text-lg mb-3" data-i18n="ops.tuning">性能调优</h3>
+        <ul class="space-y-2 text-sm text-muted">
+          <li class="flex items-start gap-2"><i class="fa-solid fa-check text-green text-xs mt-1"></i> <span data-i18n="opsx.tuning.i1">GPU驱动/CUDA库/深度学习框架深度调优</span></li>
+          <li class="flex items-start gap-2"><i class="fa-solid fa-check text-green text-xs mt-1"></i> <span data-i18n="opsx.tuning.i2">NCCL通信优化 · 网络延迟优化</span></li>
+          <li class="flex items-start gap-2"><i class="fa-solid fa-check text-green text-xs mt-1"></i> <span data-i18n="opsx.tuning.i3">分布式训练并行策略调优</span></li>
+          <li class="flex items-start gap-2"><i class="fa-solid fa-check text-green text-xs mt-1"></i> <span data-i18n="opsx.tuning.i4">集群管理软件部署（Slurm/K8s）</span></li>
+        </ul>
+      </div>
+      <div class="p-6 rounded-xl bg-card border border-border hover:border-accent/30 transition-all">
+        <div class="w-12 h-12 rounded-xl bg-green/10 flex items-center justify-center text-2xl text-green mb-4"><i class="fa-solid fa-binoculars"></i></div>
+        <h3 class="font-semibold text-lg mb-3" data-i18n="ops.monitor">智能监控</h3>
+        <ul class="space-y-2 text-sm text-muted">
+          <li class="flex items-start gap-2"><i class="fa-solid fa-check text-green text-xs mt-1"></i> <span data-i18n="opsx.monitor.i1">GPU温度/利用率/PUE实时探针监测</span></li>
+          <li class="flex items-start gap-2"><i class="fa-solid fa-check text-green text-xs mt-1"></i> <span data-i18n="opsx.monitor.i2">AI算法故障预警 · 准确率98.7%</span></li>
+          <li class="flex items-start gap-2"><i class="fa-solid fa-check text-green text-xs mt-1"></i> <span data-i18n="opsx.monitor.i3">自动化告警 · 多渠道通知（钉钉/企微/短信）</span></li>
+          <li class="flex items-start gap-2"><i class="fa-solid fa-check text-green text-xs mt-1"></i> <span data-i18n="opsx.monitor.i4">数字孪生 · 容量规划与故障模拟</span></li>
+        </ul>
+      </div>
+      <div class="p-6 rounded-xl bg-card border border-border hover:border-accent/30 transition-all">
+        <div class="w-12 h-12 rounded-xl bg-warn/10 flex items-center justify-center text-2xl text-warn mb-4"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+        <h3 class="font-semibold text-lg mb-3" data-i18n="ops.fault">故障响应</h3>
+        <ul class="space-y-2 text-sm text-muted">
+          <li class="flex items-start gap-2"><i class="fa-solid fa-check text-green text-xs mt-1"></i> <span data-i18n="opsx.fault.i1">7×24×4小时紧急响应（SLA保障）</span></li>
+          <li class="flex items-start gap-2"><i class="fa-solid fa-check text-green text-xs mt-1"></i> <span data-i18n="opsx.fault.i2">30分钟备件专车直达现场</span></li>
+          <li class="flex items-start gap-2"><i class="fa-solid fa-check text-green text-xs mt-1"></i> <span data-i18n="opsx.fault.i3">芯片级GPU维修 · 95%+修复率</span></li>
+          <li class="flex items-start gap-2"><i class="fa-solid fa-check text-green text-xs mt-1"></i> <span data-i18n="opsx.fault.i4">远程诊断+驻场工程师双保险</span></li>
+        </ul>
+      </div>
+      <div class="p-6 rounded-xl bg-card border border-border hover:border-accent/30 transition-all">
+        <div class="w-12 h-12 rounded-xl bg-accent2/10 flex items-center justify-center text-2xl text-accent2 mb-4"><i class="fa-solid fa-rotate"></i></div>
+        <h3 class="font-semibold text-lg mb-3" data-i18n="ops.refresh">利旧焕新</h3>
+        <ul class="space-y-2 text-sm text-muted">
+          <li class="flex items-start gap-2"><i class="fa-solid fa-check text-green text-xs mt-1"></i> <span data-i18n="opsx.refresh.i1">设备渐进升级 · 残值精准评估</span></li>
+          <li class="flex items-start gap-2"><i class="fa-solid fa-check text-green text-xs mt-1"></i> <span data-i18n="opsx.refresh.i2">GPU改配/置换/回收一站式</span></li>
+          <li class="flex items-start gap-2"><i class="fa-solid fa-check text-green text-xs mt-1"></i> <span data-i18n="opsx.refresh.i3">设备健康报告 · 退役建议</span></li>
+          <li class="flex items-start gap-2"><i class="fa-solid fa-check text-green text-xs mt-1"></i> <span data-i18n="opsx.refresh.i4">数据安全擦除 · 合规处置</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 4: 运维架构 -->
+<section class="py-20 bg-card/50">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-14 reveal">
+      <h2 class="text-3xl sm:text-4xl font-bold mb-4"><span data-i18n="opsx.tier.title">三级运维</span><span data-i18n="opsx.tier.title2" class="bg-gradient-to-r from-accent to-accent2 bg-clip-text text-transparent">保障体系</span></h2>
+      <div class="w-20 h-1 bg-gradient-to-r from-accent to-accent2 mx-auto rounded-full mb-4"></div>
+      <p data-i18n="opsx.tier.desc" class="text-muted">分层响应 · 逐级升级 · 全链路覆盖</p>
+    </div>
+    <div class="grid md:grid-cols-3 gap-8 reveal">
+      <div class="rounded-xl bg-card border border-border p-8 hover:border-accent/30 transition-all">
+        <div class="text-3xl mb-4">🔵</div>
+        <h3 class="text-xl font-semibold mb-4" data-i18n="opsx.tier.l1.title">L1 · 智能监控层</h3>
+        <div class="space-y-3 text-sm text-muted">
+          <p data-i18n="opsx.tier.l1.p1">AI探针7×24实时监测GPU温度、利用率、显存、功耗、NVLink状态</p>
+          <p data-i18n="opsx.tier.l1.p2">智能算法预判故障，98.7%准确率，自动触发告警工单</p>
+          <p data-i18n="opsx.tier.l1.p3">自动化巡检报告，每日/周/月推送</p>
+        </div>
+      </div>
+      <div class="rounded-xl bg-card border-2 border-accent/50 p-8 relative transform md:-translate-y-2">
+        <span data-i18n="opsx.tier.core" class="absolute top-4 right-4 px-3 py-1 rounded-full bg-accent text-black text-xs font-bold">核心</span>
+        <div class="text-3xl mb-4">🟢</div>
+        <h3 class="text-xl font-semibold mb-4" data-i18n="opsx.tier.l2.title">L2 · 驻场+远程运维层</h3>
+        <div class="space-y-3 text-sm text-muted">
+          <p data-i18n="opsx.tier.l2.p1">核心区域驻场工程师，非核心区域远程诊断+定期巡检</p>
+          <p data-i18n="opsx.tier.l2.p2">4小时SLA现场响应，30分钟备件专车直达</p>
+          <p data-i18n="opsx.tier.l2.p3">GPU/网络/存储全栈故障定位与修复</p>
+        </div>
+      </div>
+      <div class="rounded-xl bg-card border border-border p-8 hover:border-accent/30 transition-all">
+        <div class="text-3xl mb-4">🟣</div>
+        <h3 class="text-xl font-semibold mb-4" data-i18n="opsx.tier.l3.title">L3 · 芯片级维修层</h3>
+        <div class="space-y-3 text-sm text-muted">
+          <p data-i18n="opsx.tier.l3.p1">独立GPU维修车间 · BGA返修台 · X-ray检测仪 · OSV测试治具</p>
+          <p data-i18n="opsx.tier.l3.p2">SXM/PCIe全系列芯片级修复，修复率95%+</p>
+          <p data-i18n="opsx.tier.l3.p3">180天超长质保 · 最长5年延保 · "先修后付"</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 5: 维保方案 -->
+<section id="plans" class="py-20">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-14 reveal">
+      <h2 class="text-3xl sm:text-4xl font-bold mb-4"><span data-i18n="opsx.plans.title">运维</span><span data-i18n="opsx.plans.title2" class="bg-gradient-to-r from-accent to-accent2 bg-clip-text text-transparent">维保方案</span></h2>
+      <div class="w-20 h-1 bg-gradient-to-r from-accent to-accent2 mx-auto rounded-full mb-4"></div>
+      <p data-i18n="opsx.plans.desc" class="text-muted">灵活选择，按需定制</p>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6 reveal">
+      <div class="rounded-xl bg-card border border-border p-8 hover:border-accent/30 transition-all">
+        <h3 class="text-xl font-semibold mb-2" data-i18n="opsx.mplan1.name">基础运维</h3>
+        <div class="text-4xl font-bold text-text mb-1"><span data-i18n="opsx.mplan1.price">体验</span><span data-i18n="opsx.mplan1.priceSub" class="text-base text-muted font-normal">/起步</span></div>
+        <p data-i18n="opsx.mplan1.desc" class="text-muted text-sm mb-6">适合10卡以下小型AI团队</p>
+        <ul class="space-y-3 text-sm">
+          <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green"></i> <span data-i18n="opsx.mplan1.f1">远程监控+告警</span></li>
+          <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green"></i> <span data-i18n="opsx.mplan1.f2">48h故障响应</span></li>
+          <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green"></i> <span data-i18n="opsx.mplan1.f3">季度健康巡检</span></li>
+          <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green"></i> <span data-i18n="opsx.mplan1.f4">GPU标准维修服务</span></li>
+          <li class="flex items-center gap-2 text-muted"><i class="fa-solid fa-minus"></i> <span data-i18n="opsx.mplan1.f5">无驻场工程师</span></li>
+        </ul>
+        <a href="#contact-ops" data-i18n="opsx.mplan1.cta" class="block text-center mt-8 px-6 py-3 border border-accent/50 rounded-full text-accent hover:bg-accent/10 transition-all font-medium">咨询方案</a>
+      </div>
+      <div class="rounded-xl bg-gradient-to-b from-accent/10 to-card border-2 border-accent/50 p-8 relative transform md:-translate-y-2">
+        <span data-i18n="plans.pro.badge" class="absolute top-4 right-4 px-3 py-1 rounded-full bg-accent text-black text-xs font-bold">推荐</span>
+        <h3 class="text-xl font-semibold mb-2" data-i18n="opsx.mplan2.name">专业运维</h3>
+        <div class="text-4xl font-bold text-accent mb-1"><span data-i18n="opsx.mplan2.price">定制</span><span data-i18n="opsx.mplan2.priceSub" class="text-base text-muted font-normal">/报价</span></div>
+        <p data-i18n="opsx.mplan2.desc" class="text-muted text-sm mb-6">适合10-1000卡中大型集群</p>
+        <ul class="space-y-3 text-sm">
+          <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green"></i> <span data-i18n="opsx.mplan2.f1">AI智能监控平台</span></li>
+          <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green"></i> <span data-i18n="opsx.mplan2.f2">4h SLA现场响应</span></li>
+          <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green"></i> <span data-i18n="opsx.mplan2.f3">月度深度巡检+调优</span></li>
+          <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green"></i> <span data-i18n="opsx.mplan2.f4">GPU芯片级维修·95%+</span></li>
+          <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green"></i> <span data-i18n="opsx.mplan2.f5">驻场工程师（可选）</span></li>
+        </ul>
+        <a href="#contact-ops" data-i18n="btn.getSolution" class="block text-center mt-8 px-6 py-3 bg-gradient-to-r from-accent to-accent2 rounded-full text-white font-semibold hover:shadow-lg hover:shadow-accent2/25 transition-all">获取方案</a>
+      </div>
+      <div class="rounded-xl bg-card border border-border p-8 hover:border-accent2/30 transition-all">
+        <h3 class="text-xl font-semibold mb-2" data-i18n="opsx.mplan3.name">全托管运维</h3>
+        <div class="text-4xl font-bold text-text mb-1"><span data-i18n="opsx.mplan3.price">专属</span><span data-i18n="opsx.mplan3.priceSub" class="text-base text-muted font-normal">/报价</span></div>
+        <p data-i18n="opsx.mplan3.desc" class="text-muted text-sm mb-6">适合1000+卡万卡级集群</p>
+        <ul class="space-y-3 text-sm">
+          <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green"></i> <span data-i18n="opsx.mplan3.f1">定制化监控+数字孪生</span></li>
+          <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green"></i> <span data-i18n="opsx.mplan3.f2">30min响应+专属备件仓</span></li>
+          <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green"></i> <span data-i18n="opsx.mplan3.f3">周级巡检+预测性维护</span></li>
+          <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green"></i> <span data-i18n="opsx.mplan3.f4">芯片级维修+备机租赁</span></li>
+          <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green"></i> <span data-i18n="opsx.mplan3.f5">专属运维团队驻场</span></li>
+        </ul>
+        <a href="#contact-ops" data-i18n="opsx.mplan3.cta" class="block text-center mt-8 px-6 py-3 border border-accent2/50 rounded-full text-accent2 hover:bg-accent2/10 transition-all font-medium">专属定制</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 6: 典型案例 -->
+<section class="py-20 bg-card/50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-14 reveal">
+      <h2 class="text-3xl sm:text-4xl font-bold mb-4"><span data-i18n="opsx.cases.title">典型</span><span data-i18n="opsx.cases.title2" class="bg-gradient-to-r from-accent to-accent2 bg-clip-text text-transparent">案例</span></h2>
+      <div class="w-20 h-1 bg-gradient-to-r from-accent to-accent2 mx-auto rounded-full mb-4"></div>
+      <p data-i18n="opsx.cases.desc" class="text-muted">用数据说话，以结果立信</p>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
+      <div class="rounded-xl bg-card border border-border p-6 hover:border-accent/30 transition-all">
+        <span data-i18n="opsx.case1.tag" class="text-xs px-2 py-1 rounded bg-accent/10 text-accent font-medium mb-3 inline-block">万卡集群</span>
+        <h3 class="font-semibold text-lg mb-3" data-i18n="opsx.case1.title">某头部大模型公司 · 万卡GPU集群运维</h3>
+        <div class="space-y-2 text-sm text-muted">
+          <p data-i18n="opsx.case1.b1">• 12,800张H100/B200 GPU全托管运维</p>
+          <p data-i18n="opsx.case1.b2">• 驻场团队26人，7×24×4响应</p>
+          <p data-i18n="opsx.case1.b3">• GPU可用率从92%提升至99.2%</p>
+          <p data-i18n="opsx.case1.b4">• 年均故障处理1,200+单，MTTR<4h</p>
+        </div>
+      </div>
+      <div class="rounded-xl bg-card border border-border p-6 hover:border-accent/30 transition-all">
+        <span data-i18n="opsx.case2.tag" class="text-xs px-2 py-1 rounded bg-accent2/10 text-accent2 font-medium mb-3 inline-block">跨境交付</span>
+        <h3 class="font-semibold text-lg mb-3" data-i18n="opsx.case2.title">某互联网大厂 · 海外集群交付运维</h3>
+        <div class="space-y-2 text-sm text-muted">
+          <p data-i18n="opsx.case2.b1">• 挪威1,282台整机柜48小时内上架交付</p>
+          <p data-i18n="opsx.case2.b2">• 新加坡/法兰克福/圣保罗三地7×24运维</p>
+          <p data-i18n="opsx.case2.b3">• 全球备件库支持，30分钟极速响应</p>
+        </div>
+      </div>
+      <div class="rounded-xl bg-card border border-border p-6 hover:border-accent/30 transition-all">
+        <span data-i18n="opsx.case3.tag" class="text-xs px-2 py-1 rounded bg-green/10 text-green font-medium mb-3 inline-block">智能运维</span>
+        <h3 class="font-semibold text-lg mb-3" data-i18n="opsx.case3.title">某金融AI平台 · 智能预测性运维</h3>
+        <div class="space-y-2 text-sm text-muted">
+          <p data-i18n="opsx.case3.b1">• 部署AI故障预测系统，预警准确率98.7%</p>
+          <p data-i18n="opsx.case3.b2">• 提前发现37%潜在GPU故障，避免训练中断</p>
+          <p data-i18n="opsx.case3.b3">• 运维人力成本降低45%，设备寿命延长30%</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 7: 合作客户 -->
+<section class="py-16">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-10 reveal">
+      <h2 class="text-2xl sm:text-3xl font-bold"><span data-i18n="opsx.partners.title">合作</span><span data-i18n="opsx.partners.title2" class="bg-gradient-to-r from-accent to-accent2 bg-clip-text text-transparent">生态</span></h2>
+    </div>
+    <div class="flex flex-wrap justify-center items-center gap-8 opacity-50 reveal">
+      <span data-i18n="opsx.partners.p1" class="text-xl font-bold text-muted">万国数据</span>
+      <span data-i18n="opsx.partners.p2" class="text-xl font-bold text-muted">奥飞数据</span>
+      <span data-i18n="opsx.partners.p3" class="text-xl font-bold text-muted">中国联通</span>
+      <span data-i18n="opsx.partners.p4" class="text-xl font-bold text-muted">世纪互联</span>
+      <span data-i18n="opsx.partners.p5" class="text-xl font-bold text-muted">中国移动</span>
+      <span data-i18n="opsx.partners.p6" class="text-xl font-bold text-muted">中国电信</span>
+      <span data-i18n="opsx.partners.p7" class="text-xl font-bold text-muted">Equinix</span>
+      <span data-i18n="opsx.partners.p8" class="text-xl font-bold text-muted">NVIDIA</span>
+    </div>
+  </div>
+</section>
+
+<!-- Section 8: CTA / Contact -->
+<section id="contact-ops" class="py-20">
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <div class="p-12 rounded-2xl bg-card border border-border reveal">
+      <h2 class="text-2xl sm:text-3xl font-bold mb-4"><span data-i18n="opsx.cta.title">让您的算力集群</span><span data-i18n="opsx.cta.title2" class="bg-gradient-to-r from-accent to-accent2 bg-clip-text text-transparent">无忧运行</span></h2>
+      <p data-i18n="opsx.cta.desc" class="text-muted mb-8 max-w-lg mx-auto">无论您是10卡小团队还是万卡级集群，我们都能提供量身定制的运维方案</p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="tel:+8613325714313" class="px-8 py-4 bg-gradient-to-r from-accent to-accent2 rounded-full text-white font-semibold text-lg hover:shadow-xl hover:shadow-accent2/30 transition-all"><i class="fa-solid fa-phone mr-2"></i>+86 13325714313</a>
+        <a href="mailto:xjhua188@gmail.com" class="px-8 py-4 border border-accent/50 rounded-full text-accent font-semibold text-lg hover:bg-accent/10 transition-all"><i class="fa-solid fa-envelope mr-2"></i><span data-i18n="opsx.email">xjhua188@gmail.com</span></a>
+        <a href="https://wa.me/8613325714313" target="_blank" rel="noopener" class="px-8 py-4 border border-green/50 rounded-full text-green font-semibold text-lg hover:bg-green/10 transition-all"><i class="fa-brands fa-whatsapp mr-2"></i>WhatsApp</a>
+      </div>
+      <p class="mt-6"><a href="/training/enterprise" class="text-accent hover:underline text-sm" data-i18n="opsx.cta.train">运维团队想系统学 GPU 维修？看企业定制内训 →</a></p>
+      <p class="text-xs text-muted mt-6" data-i18n-html="opsx.ctaNote">或在 <a href="index.html#contact" class="text-accent hover:underline">index.html#contact</a> 查看完整联系方式</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="pt-16 pb-8 bg-card">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid md:grid-cols-3 gap-12 pb-12 border-b border-border">
+      <div>
+        <img src="assets/images/logo.svg" alt="杭州九旭" class="h-8 mb-6">
+        <div class="space-y-3 text-sm text-muted">
+          <div class="flex items-center gap-3"><i class="fa-solid fa-phone text-accent w-4"></i> <span data-i18n="contact.phone">电话</span> +86 13325714313</div>
+          <div class="flex items-center gap-3"><i class="fa-brands fa-weixin text-accent w-4"></i> <span data-i18n="contact.wechat">微信</span> 13325714313 <button type="button" class="copy-btn" data-copy="13325714313" data-done-zh="已复制" data-done-en="Copied" data-i18n="contact.copy" onclick="jxCopy(this)">复制</button></div>
+          <div class="flex items-center gap-3"><i class="fa-brands fa-whatsapp text-accent w-4"></i> <span data-i18n="contact.whatsapp">WhatsApp</span> <a href="https://wa.me/8613325714313" target="_blank" rel="noopener" class="hover:text-accent">+86 13325714313</a></div>
+          <div class="flex items-center gap-3"><i class="fa-solid fa-envelope text-accent w-4"></i> <span data-i18n="contact.email">邮箱</span> <span data-i18n="opsx.email">xjhua188@gmail.com</span></div>
+          <div class="flex items-start gap-3"><i class="fa-solid fa-location-dot text-accent w-4 mt-1"></i> <span data-i18n="footer.address">杭州市紫金港科创园</span></div>
+        </div>
+      </div>
+      <div>
+        <h4 class="font-semibold mb-4" data-i18n="footer.quick">快速链接</h4>
+        <div class="grid grid-cols-2 gap-2 text-sm">
+          <a href="index.html#trade" data-i18n="footer.gpu" class="text-muted hover:text-accent">GPU产品交易</a>
+          <a href="index.html#repair" data-i18n="footer.repair" class="text-muted hover:text-accent">芯片级维修</a>
+          <a href="ops.html" data-i18n="footer.ops" class="text-accent">算力中心运维</a>
+          <a href="cases.html" data-i18n="footer.cases" class="text-muted hover:text-accent">维修案例</a>
+          <a href="index.html#about" data-i18n="footer.about" class="text-muted hover:text-accent">关于我们</a>
+          <a href="training.html" data-i18n="footer.training" class="text-muted hover:text-accent">维修培训</a>
+          <a href="index.html#contact" data-i18n="footer.contact" class="text-muted hover:text-accent">联系方式</a>
+        </div>
+      </div>
+      <div class="text-center md:text-right">
+        <h4 class="font-semibold mb-4" data-i18n="footer.wechat">扫码联系客服</h4>
+        <img src="/assets/images/qr/wechat-qr.jpg" alt="微信二维码，扫码添加杭州九旭" width="180" loading="lazy" decoding="async" style="background:#fff;border-radius:8px">
+        <p data-i18n="footer.wechatSub" class="text-xs text-muted mt-3">微信扫码，在线咨询</p>
+      </div>
+    </div>
+    <div class="pt-8 text-center text-sm text-muted"><p data-i18n="footer.copyright">&copy; 2026 杭州九旭 Hangzhou Jiuxu. All rights reserved.</p></div>
+  </div>
+</footer>
+
+<script src="js/i18n.js"></script>
+<script src="js/config.js"></script>
+<script src="js/main.js"></script>
+<script src="js/chatbot.js"></script>
+<script src="https://lead-bot.xjhua188.workers.dev/widget.js?site=jxdoy" defer></script>
+<script>
+i18n.register({
+  // 页面标题（规范 2f 固定 key）
+  'meta.title': { zh:'算力中心运维 | 杭州九旭 — GPU集群全生命周期运维', en:'Data Center O&M | Hangzhou Jiuxu — GPU Cluster Full Lifecycle Operations' },
+
+  // 全生命周期 6 卡列表项
+  'opsx.design.i1': { zh:'GPU集群架构设计（计算节点/网络/存储）', en:'GPU cluster architecture design (compute nodes / network / storage)' },
+  'opsx.design.i2': { zh:'InfiniBand/RoCE高速网络拓扑规划', en:'InfiniBand/RoCE high-speed network topology planning' },
+  'opsx.design.i3': { zh:'NVLink/NVSwitch互联方案', en:'NVLink/NVSwitch interconnect solutions' },
+  'opsx.design.i4': { zh:'机房电力/散热/空间评估', en:'Data center power / cooling / space assessment' },
+  'opsx.deploy.i1': { zh:'服务器上架/改配/搬迁一站式服务', en:'One-stop server racking / reconfiguration / relocation' },
+  'opsx.deploy.i2': { zh:'InfiniBand线缆部署与验证', en:'InfiniBand cabling deployment and validation' },
+  'opsx.deploy.i3': { zh:'GPU集群组网配置与调试', en:'GPU cluster networking configuration and debugging' },
+  'opsx.deploy.i4': { zh:'验收测试（GPU/网络/存储全链路）', en:'Acceptance testing (full GPU / network / storage chain)' },
+  'opsx.tuning.i1': { zh:'GPU驱动/CUDA库/深度学习框架深度调优', en:'Deep tuning of GPU drivers / CUDA libraries / deep learning frameworks' },
+  'opsx.tuning.i2': { zh:'NCCL通信优化 · 网络延迟优化', en:'NCCL communication tuning · network latency optimization' },
+  'opsx.tuning.i3': { zh:'分布式训练并行策略调优', en:'Distributed training parallelism strategy tuning' },
+  'opsx.tuning.i4': { zh:'集群管理软件部署（Slurm/K8s）', en:'Cluster manager deployment (Slurm/K8s)' },
+  'opsx.monitor.i1': { zh:'GPU温度/利用率/PUE实时探针监测', en:'Real-time probes for GPU temperature / utilization / PUE' },
+  'opsx.monitor.i2': { zh:'AI算法故障预警 · 准确率98.7%', en:'AI fault prediction · 98.7% accuracy' },
+  'opsx.monitor.i3': { zh:'自动化告警 · 多渠道通知（钉钉/企微/短信）', en:'Automated alerts · multi-channel notifications (DingTalk / WeCom / SMS)' },
+  'opsx.monitor.i4': { zh:'数字孪生 · 容量规划与故障模拟', en:'Digital twin · capacity planning & fault simulation' },
+  'opsx.fault.i1': { zh:'7×24×4小时紧急响应（SLA保障）', en:'7×24×4 emergency response (SLA-backed)' },
+  'opsx.fault.i2': { zh:'30分钟备件专车直达现场', en:'Spare parts delivered by dedicated vehicle in 30 min' },
+  'opsx.fault.i3': { zh:'芯片级GPU维修 · 95%+修复率', en:'Chip-level GPU repair · 95%+ success rate' },
+  'opsx.fault.i4': { zh:'远程诊断+驻场工程师双保险', en:'Remote diagnostics + on-site engineers, double assurance' },
+  'opsx.refresh.i1': { zh:'设备渐进升级 · 残值精准评估', en:'Progressive upgrades · precise residual-value assessment' },
+  'opsx.refresh.i2': { zh:'GPU改配/置换/回收一站式', en:'One-stop GPU reconfiguration / swap / buyback' },
+  'opsx.refresh.i3': { zh:'设备健康报告 · 退役建议', en:'Equipment health reports · retirement advisory' },
+  'opsx.refresh.i4': { zh:'数据安全擦除 · 合规处置', en:'Secure data erasure · compliant disposal' },
+
+  // 三级运维保障体系
+  'opsx.tier.title':  { zh:'三级运维', en:'Three-Tier' },
+  'opsx.tier.title2': { zh:'保障体系', en:'Support System' },
+  'opsx.tier.desc':   { zh:'分层响应 · 逐级升级 · 全链路覆盖', en:'Layered response · tiered escalation · full-chain coverage' },
+  'opsx.tier.core':   { zh:'核心', en:'Core' },
+  'opsx.tier.l1.title': { zh:'L1 · 智能监控层', en:'L1 · Smart Monitoring Tier' },
+  'opsx.tier.l1.p1':  { zh:'AI探针7×24实时监测GPU温度、利用率、显存、功耗、NVLink状态', en:'AI probes monitor GPU temperature, utilization, VRAM, power and NVLink status around the clock' },
+  'opsx.tier.l1.p2':  { zh:'智能算法预判故障，98.7%准确率，自动触发告警工单', en:'Smart algorithms predict faults with 98.7% accuracy and auto-trigger alert tickets' },
+  'opsx.tier.l1.p3':  { zh:'自动化巡检报告，每日/周/月推送', en:'Automated inspection reports pushed daily / weekly / monthly' },
+  'opsx.tier.l2.title': { zh:'L2 · 驻场+远程运维层', en:'L2 · On-Site + Remote Tier' },
+  'opsx.tier.l2.p1':  { zh:'核心区域驻场工程师，非核心区域远程诊断+定期巡检', en:'On-site engineers in core regions; remote diagnostics + scheduled inspections elsewhere' },
+  'opsx.tier.l2.p2':  { zh:'4小时SLA现场响应，30分钟备件专车直达', en:'4h SLA on-site response, spare parts on site in 30 min' },
+  'opsx.tier.l2.p3':  { zh:'GPU/网络/存储全栈故障定位与修复', en:'Full-stack fault isolation & repair across GPU / network / storage' },
+  'opsx.tier.l3.title': { zh:'L3 · 芯片级维修层', en:'L3 · Chip-Level Repair Tier' },
+  'opsx.tier.l3.p1':  { zh:'独立GPU维修车间 · BGA返修台 · X-ray检测仪 · OSV测试治具', en:'Dedicated GPU repair lab · BGA rework station · X-ray inspection · OSV test fixtures' },
+  'opsx.tier.l3.p2':  { zh:'SXM/PCIe全系列芯片级修复，修复率95%+', en:'Chip-level repair across the SXM/PCIe lineup, 95%+ success rate' },
+  'opsx.tier.l3.p3':  { zh:'180天超长质保 · 最长5年延保 · "先修后付"', en:'180-day extended warranty · up to 5-year extension · "repair first, pay later"' },
+
+  // 运维维保方案
+  'opsx.plans.title':  { zh:'运维', en:'O&M' },
+  'opsx.plans.title2': { zh:'维保方案', en:'Maintenance Plans' },
+  'opsx.plans.desc':   { zh:'灵活选择，按需定制', en:'Flexible options, tailored to your needs' },
+  'opsx.mplan1.name':  { zh:'基础运维', en:'Basic O&M' },
+  'opsx.mplan1.price': { zh:'体验', en:'Trial' },
+  'opsx.mplan1.priceSub': { zh:'/起步', en:'/Starter' },
+  'opsx.mplan1.desc':  { zh:'适合10卡以下小型AI团队', en:'For small AI teams with under 10 GPUs' },
+  'opsx.mplan1.f1':    { zh:'远程监控+告警', en:'Remote monitoring + alerts' },
+  'opsx.mplan1.f2':    { zh:'48h故障响应', en:'48h fault response' },
+  'opsx.mplan1.f3':    { zh:'季度健康巡检', en:'Quarterly health inspection' },
+  'opsx.mplan1.f4':    { zh:'GPU标准维修服务', en:'Standard GPU repair service' },
+  'opsx.mplan1.f5':    { zh:'无驻场工程师', en:'No on-site engineer' },
+  'opsx.mplan1.cta':   { zh:'咨询方案', en:'Consult Plan' },
+  'opsx.mplan2.name':  { zh:'专业运维', en:'Pro O&M' },
+  'opsx.mplan2.price': { zh:'定制', en:'Custom' },
+  'opsx.mplan2.priceSub': { zh:'/报价', en:'/Quoted' },
+  'opsx.mplan2.desc':  { zh:'适合10-1000卡中大型集群', en:'For mid-to-large clusters of 10-1,000 GPUs' },
+  'opsx.mplan2.f1':    { zh:'AI智能监控平台', en:'AI-powered monitoring platform' },
+  'opsx.mplan2.f2':    { zh:'4h SLA现场响应', en:'4h SLA on-site response' },
+  'opsx.mplan2.f3':    { zh:'月度深度巡检+调优', en:'Monthly deep inspection + tuning' },
+  'opsx.mplan2.f4':    { zh:'GPU芯片级维修·95%+', en:'GPU chip-level repair · 95%+' },
+  'opsx.mplan2.f5':    { zh:'驻场工程师（可选）', en:'On-site engineer (optional)' },
+  'opsx.mplan3.name':  { zh:'全托管运维', en:'Fully Managed O&M' },
+  'opsx.mplan3.price': { zh:'专属', en:'Dedicated' },
+  'opsx.mplan3.priceSub': { zh:'/报价', en:'/Quoted' },
+  'opsx.mplan3.desc':  { zh:'适合1000+卡万卡级集群', en:'For 1,000+ GPU mega-clusters' },
+  'opsx.mplan3.f1':    { zh:'定制化监控+数字孪生', en:'Custom monitoring + digital twin' },
+  'opsx.mplan3.f2':    { zh:'30min响应+专属备件仓', en:'30min response + dedicated parts depot' },
+  'opsx.mplan3.f3':    { zh:'周级巡检+预测性维护', en:'Weekly inspections + predictive maintenance' },
+  'opsx.mplan3.f4':    { zh:'芯片级维修+备机租赁', en:'Chip-level repair + spare GPU rental' },
+  'opsx.mplan3.f5':    { zh:'专属运维团队驻场', en:'Dedicated on-site O&M team' },
+  'opsx.mplan3.cta':   { zh:'专属定制', en:'Custom Plan' },
+
+  // 典型案例
+  'opsx.cases.title':  { zh:'典型', en:'Featured' },
+  'opsx.cases.title2': { zh:'案例', en:'Cases' },
+  'opsx.cases.desc':   { zh:'用数据说话，以结果立信', en:'The numbers speak; the results build trust' },
+  'opsx.case1.tag':    { zh:'万卡集群', en:'10K-GPU Cluster' },
+  'opsx.case1.title':  { zh:'某头部大模型公司 · 万卡GPU集群运维', en:'Leading LLM Company · 10K-GPU Cluster O&M' },
+  'opsx.case1.b1':     { zh:'• 12,800张H100/B200 GPU全托管运维', en:'• 12,800 H100/B200 GPUs under fully managed O&M' },
+  'opsx.case1.b2':     { zh:'• 驻场团队26人，7×24×4响应', en:'• 26 on-site engineers, 7×24×4 response' },
+  'opsx.case1.b3':     { zh:'• GPU可用率从92%提升至99.2%', en:'• GPU availability raised from 92% to 99.2%' },
+  'opsx.case1.b4':     { zh:'• 年均故障处理1,200+单，MTTR<4h', en:'• 1,200+ tickets handled per year, MTTR < 4h' },
+  'opsx.case2.tag':    { zh:'跨境交付', en:'Cross-Border Delivery' },
+  'opsx.case2.title':  { zh:'某互联网大厂 · 海外集群交付运维', en:'Major Internet Company · Overseas Cluster Delivery & O&M' },
+  'opsx.case2.b1':     { zh:'• 挪威1,282台整机柜48小时内上架交付', en:'• 1,282 full racks deployed in Norway within 48 hours' },
+  'opsx.case2.b2':     { zh:'• 新加坡/法兰克福/圣保罗三地7×24运维', en:'• 7×24 O&M across Singapore / Frankfurt / São Paulo' },
+  'opsx.case2.b3':     { zh:'• 全球备件库支持，30分钟极速响应', en:'• Global spare-parts network, 30-min rapid response' },
+  'opsx.case3.tag':    { zh:'智能运维', en:'AIOps' },
+  'opsx.case3.title':  { zh:'某金融AI平台 · 智能预测性运维', en:'Financial AI Platform · Predictive AIOps' },
+  'opsx.case3.b1':     { zh:'• 部署AI故障预测系统，预警准确率98.7%', en:'• AI fault prediction deployed with 98.7% warning accuracy' },
+  'opsx.case3.b2':     { zh:'• 提前发现37%潜在GPU故障，避免训练中断', en:'• 37% of potential GPU faults caught early, avoiding training downtime' },
+  'opsx.case3.b3':     { zh:'• 运维人力成本降低45%，设备寿命延长30%', en:'• O&M labor costs cut 45%, equipment lifespan extended 30%' },
+
+  // 合作生态（企业译名按规范）
+  'opsx.partners.title':  { zh:'合作', en:'Partners' },
+  'opsx.partners.title2': { zh:'生态', en:'Ecosystem' },
+  'opsx.partners.p1': { zh:'万国数据', en:'GDS' },
+  'opsx.partners.p2': { zh:'奥飞数据', en:'VNET' },
+  'opsx.partners.p3': { zh:'中国联通', en:'China Unicom' },
+  'opsx.partners.p4': { zh:'世纪互联', en:'21Vianet' },
+  'opsx.partners.p5': { zh:'中国移动', en:'China Mobile' },
+  'opsx.partners.p6': { zh:'中国电信', en:'China Telecom' },
+  'opsx.partners.p7': { zh:'Equinix', en:'Equinix' },
+  'opsx.partners.p8': { zh:'NVIDIA', en:'NVIDIA' },
+
+  // CTA 区
+  'opsx.cta.title':  { zh:'让您的算力集群', en:'Keep Your Compute Cluster' },
+  'opsx.cta.title2': { zh:'无忧运行', en:'Running Worry-Free' },
+  'opsx.cta.desc':   { zh:'无论您是10卡小团队还是万卡级集群，我们都能提供量身定制的运维方案', en:'Whether you run a 10-GPU team or a 10,000-GPU cluster, we provide an O&M plan tailored to you' },
+  'opsx.ctaNote':    { zh:'或在 <a href="index.html#contact" class="text-accent hover:underline">index.html#contact</a> 查看完整联系方式', en:'Or view full contact details at <a href="index.html#contact" class="text-accent hover:underline">index.html#contact</a>' },
+  'opsx.cta.train':  { zh:'运维团队想系统学 GPU 维修？看企业定制内训 →', en:'Want your ops team to learn GPU repair? See Enterprise Custom Training →' },
+
+  // 邮箱（修复坏 mailto 后的显示文本，CTA 与页脚共用）
+  'opsx.email':      { zh:'xjhua188@gmail.com', en:'xjhua188@gmail.com' }
+});
+</script>
+</body>
+</html>

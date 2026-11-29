@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<title data-i18n="meta.title">GPU显存损坏怎么判断？显存故障诊断完全指南 | 杭州九旭</title>
+<meta name="description" content="花屏、黑屏、跑分异常哪个是显存坏？教你用MATS、GPU-Z、FurMark免费工具初步定位显存故障，附显存故障与核心故障的区分方法。">
+<meta name="keywords" content="GPU显存损坏,显存故障,花屏原因,显存维修,MATS测试,显卡花屏怎么办">
+<link rel="canonical" href="https://jxdoy.com/blog/vram-failure-diagnosis">
+<meta property="og:type" content="article">
+<meta property="og:title" content="GPU显存损坏怎么判断？显存故障诊断完全指南">
+<meta property="og:url" content="https://jxdoy.com/blog/vram-failure-diagnosis">
+<meta property="og:locale" content="zh_CN">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "GPU显存损坏怎么判断？显存故障诊断完全指南",
+  "description": "显存故障与核心故障的区分方法，含MATS、GPU-Z、FurMark等免费诊断工具的使用步骤与判读标准。",
+  "datePublished": "2026-10-14",
+  "dateModified": "2026-10-14",
+  "author": { "@type": "Organization", "name": "杭州九旭", "url": "https://jxdoy.com" },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://jxdoy.com/#organization",
+    "name": "杭州九旭",
+    "logo": { "@type": "ImageObject", "url": "https://jxdoy.com/assets/images/logo.svg" }
+  },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://jxdoy.com/blog/vram-failure-diagnosis" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "显卡花屏一定是显存坏了吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不一定。花屏的常见原因有三类：显存颗粒故障、核心虚焊、散热失效导致核心过热。三者概率大致为显存约50%、核心约30%、散热约20%。区分方法：显存故障通常在特定负载或特定分辨率下规律性出现；核心虚焊多为随机性花屏且伴随系统不稳；散热问题的花屏往往在降温后暂时消失。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "自己怎么初步检测显存有没有坏？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "三步：第一步用GPU-Z查看显存品牌、型号、容量与带宽是否符合标称；第二步用FurMark做满载烤机，观察是否出现花屏、掉驱动或温度异常；第三步（进阶）在Linux下用MATS工具跑显存测试，它会直接报出具体是哪颗显存颗粒出错。MATS需要一定操作基础，家用Windows环境可用OCCT的显存测试替代。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "显存维修需要换整块显存还是单颗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "通常单颗更换。显存颗粒之间是独立数据通道，只有报错的那颗需要更换。但需注意：同型号不同批次的显存颗粒可能存在时序差异，规范做法是更换同规格同批次颗粒，并在更换后重新跑测试验证所有颗粒。若已有多颗报错，说明模组整体老化，可能建议整体更换。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "显存故障会不会越来越严重？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "会。单颗显存故障后，其他颗粒与核心需要承担额外的重传与纠错压力，长期运行会加速相邻颗粒损耗。同时故障颗粒可能引发局部过热。因此发现显存故障应尽快处理，不建议带病运行。"
+      }
+    }
+  ]
+}
+</script>
+
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #0a0a0f; color: #e0e0ec; font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; line-height: 1.85; padding: 104px 20px 40px; }
+.wrap { max-width: 780px; margin: 0 auto; }
+.breadcrumb { font-size: 14px; color: #7a7a90; margin-bottom: 24px; }
+.breadcrumb a { color: #5b9dff; text-decoration: none; }
+h1 { font-size: 30px; font-weight: 700; color: #fff; margin-bottom: 14px; line-height: 1.4; }
+.meta { color: #606078; font-size: 14px; margin-bottom: 32px; padding-bottom: 20px; border-bottom: 1px solid #1e1e2e; }
+h2 { font-size: 22px; color: #fff; margin: 40px 0 16px; padding-left: 12px; border-left: 3px solid #5b9dff; }
+h3 { font-size: 18px; color: #d0d0e0; margin: 28px 0 12px; }
+p { margin-bottom: 16px; color: #c0c0d0; }
+ul, ol { margin: 0 0 20px 24px; color: #c0c0d0; }
+li { margin-bottom: 8px; }
+table { width: 100%; border-collapse: collapse; margin: 20px 0 28px; font-size: 15px; }
+th { background: #16161f; color: #fff; text-align: left; padding: 12px 14px; border: 1px solid #24243a; font-weight: 600; }
+td { padding: 12px 14px; border: 1px solid #24243a; color: #c0c0d0; }
+tr:nth-child(even) td { background: #10101a; }
+strong { color: #fff; }
+.warn { background: #1a1410; border-left: 3px solid #ff9d4d; padding: 16px 18px; margin: 24px 0; border-radius: 6px; color: #e0c0a0; font-size: 15px; }
+.cta { margin-top: 48px; padding: 28px; background: linear-gradient(135deg,#12121c,#1a1a2e); border: 1px solid #2a2a3e; border-radius: 12px; text-align: center; }
+.cta h3 { margin-top: 0; color: #fff; }
+.cta p { color: #9090a8; font-size: 15px; }
+.cta a { display: inline-block; background: #5b9dff; color: #0a0a0f; padding: 12px 32px; border-radius: 8px; text-decoration: none; font-weight: 600; }
+footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid #1e1e2e; color: #606078; font-size: 14px; text-align: center; }
+footer a { color: #5b9dff; text-decoration: none; }
+</style>
+<link rel="stylesheet" href="../css/layout.css">
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GLPMJ9Z9G1"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-GLPMJ9Z9G1', { anonymize_ip: true });
+</script>
+<!-- End Google Analytics 4 -->
+<!-- Microsoft Clarity -->
+<script type="text/javascript">
+(function(c,l,a,r,i,t,y){
+  c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+  t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+  y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(window, document, "clarity", "script", "zc05idord1");
+</script>
+<!-- End Microsoft Clarity -->
+</head>
+<body>
+<!-- 全局导航（根 Layout）：js/layout.js 注入 -->
+<script src="../js/layout.js"></script>
+<div class="wrap">
+
+<div class="breadcrumb"><a href="https://jxdoy.com/" data-i18n="art.vram.crumb.home">首页</a> › <a href="/blog/" data-i18n="footer.kb">技术知识库</a> › <span data-i18n="art.vram.crumb.leaf">故障诊断</span></div>
+
+<h1 data-i18n="art.vram.h1">GPU显存损坏怎么判断？显存故障诊断完全指南</h1>
+<div class="meta" data-i18n="art.vram.meta">杭州九旭技术团队 · 2026-10-14 · 阅读约8分钟</div>
+
+<p data-i18n-html="art.vram.intro">"显卡花屏了，是不是显存坏了？"——这是我们接到咨询里出现频率最高的问题。答案往往不是。花屏的原因至少有三种可能，而<strong>误判会让你多花几倍的钱</strong>。这篇文章教你用免费工具把范围缩小。</p>
+
+<h2 data-i18n="art.vram.h2a">一、先搞清楚：花屏不等于显存坏</h2>
+
+<p data-i18n="art.vram.p1">统计我们过去处理的案例，花屏类故障的成因分布大致如下：</p>
+
+<table>
+<tr><th data-i18n="art.vram.t1.h1">成因</th><th data-i18n="art.vram.t1.h2">占比</th><th data-i18n="art.vram.t1.h3">典型特征</th></tr>
+<tr><td><strong data-i18n="art.vram.t1.r1c1">显存颗粒故障</strong></td><td data-i18n="art.vram.t1.r1c2">约 50%</td><td data-i18n="art.vram.t1.r1c3">规律性出现，特定负载/分辨率下必现</td></tr>
+<tr><td><strong data-i18n="art.vram.t1.r2c1">核心虚焊</strong></td><td data-i18n="art.vram.t1.r2c2">约 30%</td><td data-i18n="art.vram.t1.r2c3">随机性花屏，常伴随系统不稳、掉驱动</td></tr>
+<tr><td><strong data-i18n="art.vram.t1.r3c1">散热失效</strong></td><td data-i18n="art.vram.t1.r3c2">约 20%</td><td data-i18n="art.vram.t1.r3c3">降温后暂时消失，温度回升即复发</td></tr>
+</table>
+
+<p data-i18n-html="art.vram.p2">三类故障的维修成本差异巨大——显存更换几千元，核心重植要到一两万。<strong>所以先定位，再谈修。</strong></p>
+
+<h2 data-i18n="art.vram.h2b">二、三步自检法（免费工具）</h2>
+
+<h3 data-i18n="art.vram.h3a">第一步：GPU-Z 看参数是否对得上</h3>
+
+<p data-i18n="art.vram.p3">打开 GPU-Z，重点看四项：</p>
+
+<table>
+<tr><th data-i18n="art.vram.t2.h1">检查项</th><th data-i18n="art.vram.t2.h2">正常表现</th><th data-i18n="art.vram.t2.h3">异常信号</th></tr>
+<tr><td data-i18n="art.vram.t2.r1c1">显存类型/容量</td><td data-i18n="art.vram.t2.r1c2">与标称一致（如HBM2e 80GB）</td><td data-i18n="art.vram.t2.r1c3">容量显示错误 → 显存识别异常</td></tr>
+<tr><td data-i18n="art.vram.t2.r2c1">显存带宽</td><td data-i18n="art.vram.t2.r2c2">符合型号标称值</td><td data-i18n="art.vram.t2.r2c3">带宽明显偏低 → 多条通道失效</td></tr>
+<tr><td data-i18n="art.vram.t2.r3c1">显存品牌</td><td data-i18n="art.vram.t2.r3c2">三星/海力士/美光，统一品牌</td><td data-i18n="art.vram.t2.r3c3">品牌混杂 → 可能被换过显存</td></tr>
+<tr><td>Bus Interface</td><td data-i18n="art.vram.t2.r4c2">正常协商速率（如PCIe 4.0 x16）</td><td data-i18n="art.vram.t2.r4c3">降速到x8/x4 → 链路或底板问题</td></tr>
+</table>
+
+<h3 data-i18n="art.vram.h3b">第二步：FurMark 满载烤机</h3>
+
+<p data-i18n="art.vram.p4">运行 FurMark 至少 15 分钟，观察三件事：</p>
+
+<ol>
+<li data-i18n-html="art.vram.li1"><strong>是否花屏</strong>：出现即为故障，记录花屏在多少分钟、什么温度下发生</li>
+<li data-i18n-html="art.vram.li2"><strong>是否掉驱动</strong>：屏幕黑一下恢复，或软件报错退出，说明稳定性有问题</li>
+<li data-i18n-html="art.vram.li3"><strong>温度曲线</strong>：核心温度是否稳定在合理区间（一般满载80-85°C以内），有无异常跳变</li>
+</ol>
+
+<div class="warn" data-i18n-html="art.vram.warn1">
+<strong>注意：</strong>如果温度在烤机中突破90°C并持续上升，立即停止。这可能是散热失效，继续跑有烧毁核心的风险。
+</div>
+
+<h3 data-i18n="art.vram.h3c">第三步（进阶）：MATS 显存专项测试</h3>
+
+<p data-i18n-html="art.vram.p5">这是<strong>唯一能精确定位到"第几颗"显存出错的工具</strong>。MATS 在 Linux 环境下运行，会输出类似这样的结果：</p>
+
+<p data-i18n-html="art.vram.code" style="font-family: monospace; background:#10101a; padding:14px; border-radius:6px; color:#7dd87d; font-size:14px;">
+Detected errors on device 0<br>
+Error distribution: Bank 3, Row 1024, Column 512<br>
+→ 指向第 3 号显存颗粒
+</p>
+
+<p data-i18n-html="art.vram.p6">拿到这个结果，维修商就无法含糊其辞。Windows 环境下没有官方 MATS，可用 <strong>OCCT</strong> 的 VRAM 测试功能替代，精度略低但足够判断"是不是显存问题"。</p>
+
+<h2 data-i18n="art.vram.h2c">三、快速对照表：症状 → 可能原因</h2>
+
+<table>
+<tr><th data-i18n="art.vram.t3.h1">症状</th><th data-i18n="art.vram.t3.h2">最可能原因</th><th data-i18n="art.vram.t3.h3">验证方法</th></tr>
+<tr><td data-i18n="art.vram.t3.r1c1">开机即花屏，BIOS界面就有</td><td data-i18n="art.vram.t3.r1c2">显存或核心硬故障</td><td data-i18n="art.vram.t3.r1c3">更换显卡测试排除主板问题</td></tr>
+<tr><td data-i18n="art.vram.t3.r2c1">进系统后不定时花屏</td><td data-i18n="art.vram.t3.r2c2">核心虚焊 / 供电不稳</td><td data-i18n="art.vram.t3.r2c3">烤机复现 + 观察是否伴随掉驱动</td></tr>
+<tr><td data-i18n="art.vram.t3.r3c1">高负载花屏，轻载正常</td><td data-i18n="art.vram.t3.r3c2">显存颗粒或供电模组</td><td data-i18n="art.vram.t3.r3c3">FurMark 阶梯加压测试</td></tr>
+<tr><td data-i18n="art.vram.t3.r4c1">花屏但降温后消失</td><td data-i18n="art.vram.t3.r4c2">散热失效为主</td><td data-i18n="art.vram.t3.r4c3">监控温度曲线，检查风扇与导热介质</td></tr>
+<tr><td data-i18n="art.vram.t3.r5c1">跑分正常但特定软件报错</td><td data-i18n="art.vram.t3.r5c2">显存软错误 / 驱动问题</td><td data-i18n="art.vram.t3.r5c3">先换驱动版本，再考虑硬件</td></tr>
+</table>
+
+<h2 data-i18n="art.vram.h2d">四、显存维修是怎么做的</h2>
+
+<p data-i18n="art.vram.p7">流程比想象中简单，但每一步都有门槛：</p>
+
+<ol>
+<li data-i18n-html="art.vram.step1"><strong>定位</strong>：MATS 报错位置 → 确定目标颗粒</li>
+<li data-i18n-html="art.vram.step2"><strong>拆焊</strong>：BGA返修台加热到焊点熔点，取下旧颗粒。温度曲线控制是关键，过高会损伤PCB焊盘</li>
+<li data-i18n-html="art.vram.step3"><strong>植球</strong>：新颗粒重新植锡球，球径和间距必须精确</li>
+<li data-i18n-html="art.vram.step4"><strong>回焊</strong>：对准焊盘位置回焊，X-RAY 检查焊点是否虚焊、连锡</li>
+<li data-i18n-html="art.vram.step5"><strong>验证</strong>：重跑 MATS，确认0错误；再跑12小时压力测试</li>
+</ol>
+
+<p data-i18n-html="art.vram.p8">这里最容易被省略的是第2步的<strong>温度曲线</strong>和第5步的<strong>压力测试</strong>。前者决定卡能不能修好，后者决定修好后能不能稳定跑。</p>
+
+<h2 data-i18n="art.vram.h2e">五、两个常见误解</h2>
+
+<h3 data-i18n="art.vram.h3d">误解一：显存坏了必须换整块显存</h3>
+<p data-i18n-html="art.vram.p9">不需要。显存颗粒是独立数据通道，只有报错的那颗要换。但要注意<strong>同型号不同批次颗粒存在时序差异</strong>，规范做法是更换同规格同批次，换完重跑全量测试。</p>
+
+<h3 data-i18n="art.vram.h3e">误解二：显存故障可以慢慢修，先用着</h3>
+<p data-i18n-html="art.vram.p10">不建议。单颗故障后，其他颗粒和核心要承担额外的重传与纠错压力，会加速相邻颗粒损耗，故障可能扩散。而且故障颗粒往往伴随局部发热。<strong>越早处理，总成本越低。</strong></p>
+
+<h2 data-i18n="art.vram.h2f">六、什么时候该找专业维修</h2>
+
+<p data-i18n="art.vram.p11">满足以下任一条，建议直接送修而不要继续自行排查：</p>
+
+<ul>
+<li data-i18n="art.vram.ul1">MATS 或 OCCT 明确报出显存错误</li>
+<li data-i18n="art.vram.ul2">烤机中核心温度持续超过90°C</li>
+<li data-i18n="art.vram.ul3">出现掉驱动但温度、功耗、显存参数全部正常（怀疑核心虚焊）</li>
+<li data-i18n="art.vram.ul4">开机BIOS界面即花屏</li>
+</ul>
+
+<div class="cta">
+<h3 data-i18n="art.vram.cta.title">需要显存检测或更换？</h3>
+<p data-i18n="art.vram.cta.desc">128项指标免费检测 · BGA返修台微米级焊接 · X-RAY探伤 · 60天质保</p>
+<a href="https://jxdoy.com/#contact" data-i18n="btn.contact">立即咨询</a>
+</div>
+
+<footer>
+<span data-i18n="art.vram.footer.line">杭州九旭 · 英伟达GPU二手交易与芯片级维修</span><br>
+<a href="https://jxdoy.com/" data-i18n="footer.backHome">返回首页</a> · <a href="/blog/" data-i18n="footer.kb">技术知识库</a><br><span class="blog-contact-line"><span data-i18n="contact.phone">电话</span> +86 13325714313 · <span data-i18n="contact.wechat">微信</span> 13325714313 <button type="button" class="copy-btn" data-copy="13325714313" data-done-zh="已复制" data-done-en="Copied" data-i18n="contact.copy" onclick="jxCopy(this)">复制</button> · <span data-i18n="contact.whatsapp">WhatsApp</span> <a href="https://wa.me/8613325714313" target="_blank" rel="noopener">+86 13325714313</a> · <span data-i18n="contact.email">邮箱</span> <a href="mailto:xjhua188@gmail.com">xjhua188@gmail.com</a></span>
+</footer>
+
+</div>
+<script src="../js/i18n.js"></script>
+<script>
+i18n.register({
+  'meta.title': { zh:'GPU显存损坏怎么判断？显存故障诊断完全指南 | 杭州九旭', en:'How to Tell If Your GPU VRAM Is Failing: Complete Diagnostic Guide | Hangzhou Jiuxu' },
+
+  'art.vram.crumb.home': { zh:'首页', en:'Home' },
+  'art.vram.crumb.leaf': { zh:'故障诊断', en:'Fault Diagnosis' },
+  'art.vram.h1': { zh:'GPU显存损坏怎么判断？显存故障诊断完全指南', en:'How to Tell If Your GPU VRAM Is Failing: A Complete Diagnostic Guide' },
+  'art.vram.meta': { zh:'杭州九旭技术团队 · 2026-10-14 · 阅读约8分钟', en:'Hangzhou Jiuxu Engineering Team · 2026-10-14 · 8 min read' },
+  'art.vram.intro': { zh:'"显卡花屏了，是不是显存坏了？"——这是我们接到咨询里出现频率最高的问题。答案往往不是。花屏的原因至少有三种可能，而<strong>误判会让你多花几倍的钱</strong>。这篇文章教你用免费工具把范围缩小。', en:'"My screen is showing artifacts — does that mean the VRAM is dead?" is the most frequent question we hear. The answer is usually no. There are at least three possible causes of artifacts, and <strong>a misdiagnosis can cost you several times more</strong>. This article shows how to narrow it down with free tools.' },
+
+  'art.vram.h2a': { zh:'一、先搞清楚：花屏不等于显存坏', en:'1. First: Artifacts Do Not Equal Dead VRAM' },
+  'art.vram.p1': { zh:'统计我们过去处理的案例，花屏类故障的成因分布大致如下：', en:'Across the cases we have handled, artifact faults break down roughly like this:' },
+  'art.vram.t1.h1': { zh:'成因', en:'Cause' },
+  'art.vram.t1.h2': { zh:'占比', en:'Share' },
+  'art.vram.t1.h3': { zh:'典型特征', en:'Typical Signature' },
+  'art.vram.t1.r1c1': { zh:'显存颗粒故障', en:'VRAM chip fault' },
+  'art.vram.t1.r1c2': { zh:'约 50%', en:'~50%' },
+  'art.vram.t1.r1c3': { zh:'规律性出现，特定负载/分辨率下必现', en:'Reproducible — always appears under a specific load or resolution' },
+  'art.vram.t1.r2c1': { zh:'核心虚焊', en:'Cold solder joint on the core' },
+  'art.vram.t1.r2c2': { zh:'约 30%', en:'~30%' },
+  'art.vram.t1.r2c3': { zh:'随机性花屏，常伴随系统不稳、掉驱动', en:'Random artifacts, often with system instability and driver crashes' },
+  'art.vram.t1.r3c1': { zh:'散热失效', en:'Cooling failure' },
+  'art.vram.t1.r3c2': { zh:'约 20%', en:'~20%' },
+  'art.vram.t1.r3c3': { zh:'降温后暂时消失，温度回升即复发', en:'Goes away temporarily once temperatures drop, returns as they climb' },
+  'art.vram.p2': { zh:'三类故障的维修成本差异巨大——显存更换几千元，核心重植要到一两万。<strong>所以先定位，再谈修。</strong>', en:'Repair costs vary enormously across the three — VRAM replacement is a few thousand yuan, while core reballing runs to ¥10,000-20,000. <strong>So locate the fault first, then talk repair.</strong>' },
+
+  'art.vram.h2b': { zh:'二、三步自检法（免费工具）', en:'2. Three-Step Self-Check (Free Tools)' },
+  'art.vram.h3a': { zh:'第一步：GPU-Z 看参数是否对得上', en:'Step 1: GPU-Z — Do the Specs Match?' },
+  'art.vram.p3': { zh:'打开 GPU-Z，重点看四项：', en:'Open GPU-Z and focus on four items:' },
+  'art.vram.t2.h1': { zh:'检查项', en:'Check Item' },
+  'art.vram.t2.h2': { zh:'正常表现', en:'Normal' },
+  'art.vram.t2.h3': { zh:'异常信号', en:'Warning Sign' },
+  'art.vram.t2.r1c1': { zh:'显存类型/容量', en:'VRAM type / capacity' },
+  'art.vram.t2.r1c2': { zh:'与标称一致（如HBM2e 80GB）', en:'Matches the spec (e.g. HBM2e 80GB)' },
+  'art.vram.t2.r1c3': { zh:'容量显示错误 → 显存识别异常', en:'Wrong capacity shown → VRAM detection issue' },
+  'art.vram.t2.r2c1': { zh:'显存带宽', en:'VRAM bandwidth' },
+  'art.vram.t2.r2c2': { zh:'符合型号标称值', en:'Matches the rated value for the model' },
+  'art.vram.t2.r2c3': { zh:'带宽明显偏低 → 多条通道失效', en:'Bandwidth noticeably low → multiple channels failed' },
+  'art.vram.t2.r3c1': { zh:'显存品牌', en:'VRAM brand' },
+  'art.vram.t2.r3c2': { zh:'三星/海力士/美光，统一品牌', en:'Samsung / SK hynix / Micron — one uniform brand' },
+  'art.vram.t2.r3c3': { zh:'品牌混杂 → 可能被换过显存', en:'Mixed brands → VRAM may have been swapped' },
+  'art.vram.t2.r4c2': { zh:'正常协商速率（如PCIe 4.0 x16）', en:'Normal negotiated speed (e.g. PCIe 4.0 x16)' },
+  'art.vram.t2.r4c3': { zh:'降速到x8/x4 → 链路或底板问题', en:'Drops to x8/x4 → link or baseboard problem' },
+
+  'art.vram.h3b': { zh:'第二步：FurMark 满载烤机', en:'Step 2: FurMark Full-Load Burn-In' },
+  'art.vram.p4': { zh:'运行 FurMark 至少 15 分钟，观察三件事：', en:'Run FurMark for at least 15 minutes and watch three things:' },
+  'art.vram.li1': { zh:'<strong>是否花屏</strong>：出现即为故障，记录花屏在多少分钟、什么温度下发生', en:'<strong>Artifacts</strong>: any appearance is a fault — record the minute and temperature at which they show up' },
+  'art.vram.li2': { zh:'<strong>是否掉驱动</strong>：屏幕黑一下恢复，或软件报错退出，说明稳定性有问题', en:'<strong>Driver crashes</strong>: the screen blacks out and recovers, or software errors out — a sign of instability' },
+  'art.vram.li3': { zh:'<strong>温度曲线</strong>：核心温度是否稳定在合理区间（一般满载80-85°C以内），有无异常跳变', en:'<strong>Temperature curve</strong>: whether the core temperature holds steady in a reasonable band (typically under 80-85°C at full load) with no abnormal jumps' },
+  'art.vram.warn1': { zh:'<strong>注意：</strong>如果温度在烤机中突破90°C并持续上升，立即停止。这可能是散热失效，继续跑有烧毁核心的风险。', en:'<strong>Warning:</strong> if the temperature breaks 90°C during the burn-in and keeps rising, stop immediately. This may be cooling failure — continuing risks burning out the core.' },
+
+  'art.vram.h3c': { zh:'第三步（进阶）：MATS 显存专项测试', en:'Step 3 (Advanced): MATS VRAM-Specific Test' },
+  'art.vram.p5': { zh:'这是<strong>唯一能精确定位到"第几颗"显存出错的工具</strong>。MATS 在 Linux 环境下运行，会输出类似这样的结果：', en:'This is <strong>the only tool that pinpoints exactly which chip is failing</strong>. MATS runs on Linux and produces output like this:' },
+  'art.vram.code': { zh:'Detected errors on device 0<br>\nError distribution: Bank 3, Row 1024, Column 512<br>\n→ 指向第 3 号显存颗粒', en:'Detected errors on device 0<br>\nError distribution: Bank 3, Row 1024, Column 512<br>\n→ points to VRAM chip #3' },
+  'art.vram.p6': { zh:'拿到这个结果，维修商就无法含糊其辞。Windows 环境下没有官方 MATS，可用 <strong>OCCT</strong> 的 VRAM 测试功能替代，精度略低但足够判断"是不是显存问题"。', en:'With this result in hand, a repair shop can no longer be evasive. There is no official MATS on Windows; the VRAM test in <strong>OCCT</strong> is a workable substitute — slightly less precise, but enough to tell whether it is a VRAM problem.' },
+
+  'art.vram.h2c': { zh:'三、快速对照表：症状 → 可能原因', en:'3. Quick Reference: Symptom → Likely Cause' },
+  'art.vram.t3.h1': { zh:'症状', en:'Symptom' },
+  'art.vram.t3.h2': { zh:'最可能原因', en:'Most Likely Cause' },
+  'art.vram.t3.h3': { zh:'验证方法', en:'How to Verify' },
+  'art.vram.t3.r1c1': { zh:'开机即花屏，BIOS界面就有', en:'Artifacts from power-on, visible in the BIOS' },
+  'art.vram.t3.r1c2': { zh:'显存或核心硬故障', en:'Hard fault in VRAM or core' },
+  'art.vram.t3.r1c3': { zh:'更换显卡测试排除主板问题', en:'Swap in another GPU to rule out the motherboard' },
+  'art.vram.t3.r2c1': { zh:'进系统后不定时花屏', en:'Random artifacts after booting into the OS' },
+  'art.vram.t3.r2c2': { zh:'核心虚焊 / 供电不稳', en:'Core cold solder / unstable power' },
+  'art.vram.t3.r2c3': { zh:'烤机复现 + 观察是否伴随掉驱动', en:'Reproduce under burn-in + watch for driver crashes' },
+  'art.vram.t3.r3c1': { zh:'高负载花屏，轻载正常', en:'Artifacts under heavy load, fine at light load' },
+  'art.vram.t3.r3c2': { zh:'显存颗粒或供电模组', en:'VRAM chips or power module' },
+  'art.vram.t3.r3c3': { zh:'FurMark 阶梯加压测试', en:'FurMark stepped load test' },
+  'art.vram.t3.r4c1': { zh:'花屏但降温后消失', en:'Artifacts that disappear once cooled' },
+  'art.vram.t3.r4c2': { zh:'散热失效为主', en:'Primarily cooling failure' },
+  'art.vram.t3.r4c3': { zh:'监控温度曲线，检查风扇与导热介质', en:'Monitor the temperature curve; check fans and thermal interface material' },
+  'art.vram.t3.r5c1': { zh:'跑分正常但特定软件报错', en:'Benchmarks normal but specific apps error out' },
+  'art.vram.t3.r5c2': { zh:'显存软错误 / 驱动问题', en:'VRAM soft errors / driver issues' },
+  'art.vram.t3.r5c3': { zh:'先换驱动版本，再考虑硬件', en:'Try a different driver version first, then consider hardware' },
+
+  'art.vram.h2d': { zh:'四、显存维修是怎么做的', en:'4. How VRAM Repair Is Done' },
+  'art.vram.p7': { zh:'流程比想象中简单，但每一步都有门槛：', en:'The process is simpler than you might expect, but every step has its threshold:' },
+  'art.vram.step1': { zh:'<strong>定位</strong>：MATS 报错位置 → 确定目标颗粒', en:'<strong>Locate</strong>: MATS error position → identify the target chip' },
+  'art.vram.step2': { zh:'<strong>拆焊</strong>：BGA返修台加热到焊点熔点，取下旧颗粒。温度曲线控制是关键，过高会损伤PCB焊盘', en:'<strong>Desolder</strong>: the BGA rework station heats the joints to melting point and the old chip is lifted off. Temperature-profile control is critical — too hot damages the PCB pads' },
+  'art.vram.step3': { zh:'<strong>植球</strong>：新颗粒重新植锡球，球径和间距必须精确', en:'<strong>Reball</strong>: solder balls are re-applied to the new chip; ball diameter and pitch must be exact' },
+  'art.vram.step4': { zh:'<strong>回焊</strong>：对准焊盘位置回焊，X-RAY 检查焊点是否虚焊、连锡', en:'<strong>Reflow</strong>: aligned to the pads and reflowed, then X-RAY checks for cold joints or solder bridging' },
+  'art.vram.step5': { zh:'<strong>验证</strong>：重跑 MATS，确认0错误；再跑12小时压力测试', en:'<strong>Verify</strong>: re-run MATS to confirm zero errors, then a 12-hour stress test' },
+  'art.vram.p8': { zh:'这里最容易被省略的是第2步的<strong>温度曲线</strong>和第5步的<strong>压力测试</strong>。前者决定卡能不能修好，后者决定修好后能不能稳定跑。', en:'The steps most often skipped are the <strong>temperature profile</strong> in step 2 and the <strong>stress test</strong> in step 5. The former decides whether the card can be fixed at all; the latter decides whether it will run stably afterwards.' },
+
+  'art.vram.h2e': { zh:'五、两个常见误解', en:'5. Two Common Misconceptions' },
+  'art.vram.h3d': { zh:'误解一：显存坏了必须换整块显存', en:'Misconception 1: Dead VRAM means replacing every chip' },
+  'art.vram.p9': { zh:'不需要。显存颗粒是独立数据通道，只有报错的那颗要换。但要注意<strong>同型号不同批次颗粒存在时序差异</strong>，规范做法是更换同规格同批次，换完重跑全量测试。', en:'No. VRAM chips sit on independent data channels, so only the failing chip needs replacing. But note that <strong>chips of the same model from different batches can have timing differences</strong>; the proper practice is to fit the same spec and batch, then re-run the full test suite.' },
+  'art.vram.h3e': { zh:'误解二：显存故障可以慢慢修，先用着', en:'Misconception 2: You can keep using the card and fix the VRAM later' },
+  'art.vram.p10': { zh:'不建议。单颗故障后，其他颗粒和核心要承担额外的重传与纠错压力，会加速相邻颗粒损耗，故障可能扩散。而且故障颗粒往往伴随局部发热。<strong>越早处理，总成本越低。</strong>', en:'Not advisable. Once a single chip fails, the remaining chips and the core take on extra retransmission and error-correction load, accelerating wear on neighboring chips and letting the fault spread. The failing chip also tends to run hot locally. <strong>The sooner it is handled, the lower the total cost.</strong>' },
+
+  'art.vram.h2f': { zh:'六、什么时候该找专业维修', en:'6. When to Call in a Professional' },
+  'art.vram.p11': { zh:'满足以下任一条，建议直接送修而不要继续自行排查：', en:'If any of the following applies, send it in for repair instead of troubleshooting further yourself:' },
+  'art.vram.ul1': { zh:'MATS 或 OCCT 明确报出显存错误', en:'MATS or OCCT explicitly reports VRAM errors' },
+  'art.vram.ul2': { zh:'烤机中核心温度持续超过90°C', en:'Core temperature stays above 90°C during burn-in' },
+  'art.vram.ul3': { zh:'出现掉驱动但温度、功耗、显存参数全部正常（怀疑核心虚焊）', en:'Driver crashes while temperature, power draw and VRAM specs all read normal (suspected core cold solder)' },
+  'art.vram.ul4': { zh:'开机BIOS界面即花屏', en:'Artifacts appear in the BIOS right after power-on' },
+
+  'art.vram.cta.title': { zh:'需要显存检测或更换？', en:'Need VRAM Testing or Replacement?' },
+  'art.vram.cta.desc': { zh:'128项指标免费检测 · BGA返修台微米级焊接 · X-RAY探伤 · 60天质保', en:'Free 128-point inspection · Micron-level BGA rework soldering · X-RAY inspection · 60-day warranty' },
+  'art.vram.footer.line': { zh:'杭州九旭 · 英伟达GPU二手交易与芯片级维修', en:'Hangzhou Jiuxu · Pre-Owned NVIDIA GPU Trading & Chip-Level Repair' }
+});
+</script>
+<script src="https://lead-bot.xjhua188.workers.dev/widget.js?site=jxdoy" defer></script>
+</body>
+</html>

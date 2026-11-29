@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="yandex-verification" content="24c87bd1b59ef7a8">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<title>HGX B300 Platform Guide: NVL8, SXM6 &amp; B300 Server Slots</title>
+<meta name="description" content="Compare HGX B300 form factors — GB300 server, NVIDIA B300 NVL8 and SXM6, and the GPU B300 slot interface bus. Get specs, lead times and a quote.">
+<meta name="keywords" content="hgx b300,gb300 server,nvidia b300 nvl8,nvidia b300 sxm6,gpu b300 slot interface bus">
+<link rel="canonical" href="https://jxdoy.com/b300-platform-form-factors-hgx-nvl8-sxm6">
+<meta property="og:type" content="website">
+<meta property="og:title" content="HGX B300 Platform Form Factors: NVL8, SXM6 and the B300 Slot Interface Explained">
+<meta property="og:url" content="https://jxdoy.com/b300-platform-form-factors-hgx-nvl8-sxm6">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "HGX B300 Platform Form Factors: NVL8, SXM6 and the B300 Slot Interface Explained",
+  "description": "Compare HGX B300 form factors — GB300 server, NVIDIA B300 NVL8 and SXM6, and the GPU B300 slot interface bus. Get specs, lead times and a quote.",
+  "datePublished": "2026-11-10",
+  "dateModified": "2026-11-10",
+  "author": {
+    "@type": "Organization",
+    "name": "杭州九旭",
+    "url": "https://jxdoy.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://jxdoy.com/#organization",
+    "name": "杭州九旭"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://jxdoy.com/b300-platform-form-factors-hgx-nvl8-sxm6"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the difference between an HGX B300 and a GB300 server?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "An HGX B300 system is built around an eight-GPU NVL8 baseboard inside a single server node. A GB300 server is a rack-scale platform that combines 72 B300 GPUs with Grace CPUs over a rack-wide NVLink fabric. Most buyers start with NVL8 nodes and scale out; the rack-scale option suits the largest training and inference deployments."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I buy a B300 as a standard PCIe card?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. B300 GPUs are delivered as SXM6 modules that mate to a purpose-built baseboard through a high-density mezzanine socket, not a PCIe edge connector. The GPU B300 slot interface bus carries NVLink, power and management signals, so the module must be paired with a compatible chassis and cooling design from the same platform family."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What power and cooling should I plan for?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Blackwell Ultra parts draw substantially more power per GPU than the previous generation, and dense NVL8 or rack-scale deployments generally require liquid cooling at the rack level. Facility planning should cover per-rack power density, coolant distribution, and airflow for air-cooled nodes. We include cooling and power considerations in every configuration review before quoting."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Hangzhou Jiuxu supply, rent, buy back and maintain B300 systems?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. We supply new and factory-refurbished GPU systems, offer project-based rental, buy back decommissioned accelerator fleets, and provide module-level maintenance and spares coverage. All transactions are subject to applicable export control and end-use review, and we support global delivery with documented testing before dispatch."
+      }
+    }
+  ]
+}
+</script>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #0a0a0f; color: #e0e0ec; font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; line-height: 1.85; padding: 40px 20px; }
+.wrap { max-width: 780px; margin: 0 auto; }
+.breadcrumb { font-size: 14px; color: #7a7a90; margin-bottom: 24px; }
+.breadcrumb a { color: #5b9dff; text-decoration: none; }
+h1 { font-size: 30px; font-weight: 700; color: #fff; margin-bottom: 14px; line-height: 1.4; }
+.meta { color: #606078; font-size: 14px; margin-bottom: 32px; padding-bottom: 20px; border-bottom: 1px solid #1e1e2e; }
+h2 { font-size: 22px; color: #fff; margin: 40px 0 16px; padding-left: 12px; border-left: 3px solid #5b9dff; }
+h3 { font-size: 18px; color: #d0d0e0; margin: 28px 0 12px; }
+p { margin-bottom: 16px; color: #c0c0d0; }
+ul, ol { margin: 0 0 20px 24px; color: #c0c0d0; }
+li { margin-bottom: 8px; }
+table { width: 100%; border-collapse: collapse; margin: 20px 0 28px; font-size: 15px; }
+th { background: #16161f; color: #fff; text-align: left; padding: 12px 14px; border: 1px solid #24243a; font-weight: 600; }
+td { padding: 12px 14px; border: 1px solid #24243a; color: #c0c0d0; }
+tr:nth-child(even) td { background: #10101a; }
+strong { color: #fff; }
+.cta { margin-top: 48px; padding: 28px; background: linear-gradient(135deg,#12121c,#1a1a2e); border: 1px solid #2a2a3e; border-radius: 12px; text-align: center; }
+.cta h3 { margin-top: 0; color: #fff; }
+.cta p { color: #9090a8; font-size: 15px; }
+.cta a { display: inline-block; background: #5b9dff; color: #0a0a0f; padding: 12px 32px; border-radius: 8px; text-decoration: none; font-weight: 600; }
+footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid #1e1e2e; color: #606078; font-size: 14px; text-align: center; }
+footer a { color: #5b9dff; text-decoration: none; }
+</style>
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GLPMJ9Z9G1"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-GLPMJ9Z9G1', { anonymize_ip: true });
+</script>
+<!-- End Google Analytics 4 -->
+<!-- Microsoft Clarity -->
+<script type="text/javascript">
+(function(c,l,a,r,i,t,y){
+  c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+  t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+  y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(window, document, "clarity", "script", "zc05idord1");
+</script>
+<!-- End Microsoft Clarity -->
+</head>
+<body>
+<div class="wrap">
+
+<div class="breadcrumb"><a href="https://jxdoy.com/">Home</a> › B300 GPU Server</div>
+
+<h1>HGX B300 Platform Form Factors: NVL8, SXM6 and the B300 Slot Interface Explained</h1>
+<div class="meta">Hangzhou Jiuxu GPU Infrastructure Team · 2026-11-10 · B300 Supply · Global Delivery · 60-Day Warranty</div>
+
+<h2>What the HGX B300 Platform Actually Is</h2>
+<p>The <strong>hgx b300</strong> platform is NVIDIA's Blackwell Ultra generation of data centre GPU compute, delivered as an eight-GPU baseboard that server builders integrate into rack-scale systems. Each B300 GPU carries 288 GB of HBM3e memory and is linked through fifth-generation NVLink, so a single board presents itself as one shared memory domain rather than eight isolated accelerators. That architectural choice is the reason the form factor conversation matters: you are not simply buying a card, you are buying a baseboard, a chassis, a cooling design and a supply path.</p>
+<p>Buyers evaluating the platform usually arrive from one of three directions: scaling existing AI training capacity, consolidating inference fleets, or replacing end-of-life accelerators through refurbished or buy-back channels. Each route implies different lead times, warranty structures and integration work, which is why we separate specification questions from procurement questions below.</p>
+
+<h2>GB300 Server, NVIDIA B300 NVL8 and B300 SXM6 Compared</h2>
+<p>The three names that cause the most confusion in RFQs are the <strong>gb300 server</strong> (a complete rack-scale system with Grace CPUs and 72 GPUs), the <strong>nvidia b300 nvl8</strong> baseboard (eight GPUs on one integrated board for 8-GPU servers), and the <strong>nvidia b300 sxm6</strong> module (the individual GPU package that mates to a baseboard socket). They are layers of the same stack, not competing products.</p>
+<table><tr><th>Form factor</th><th>Typical configuration</th><th>GPU interconnect</th><th>Best suited to</th><th>Cooling</th></tr><tr><td>B300 SXM6 module</td><td>Single GPU package with mezzanine socket</td><td>NVLink via baseboard</td><td>OEM/builder integration, spares, module-level replacement</td><td>Per chassis design</td></tr><tr><td>HGX B300 NVL8 baseboard</td><td>8 GPUs, 8-GPU server node</td><td>NVLink domain across 8 GPUs</td><td>Training and inference nodes, cluster building blocks</td><td>Air or liquid, chassis dependent</td></tr><tr><td>GB300 server (NVL72 class)</td><td>Rack-scale, 72 GPUs with Grace CPUs</td><td>Rack-wide NVLink fabric</td><td>Frontier training, large-scale inference serving</td><td>Liquid cooling, rack-level</td></tr></table>
+<p>In practice, most enterprises buy at the NVL8 server node level and scale out, while the largest deployments move to a GB300 server rack to keep the NVLink domain wide. Module-level SXM6 purchases are usually driven by spares strategy or by system builders assembling their own chassis.</p>
+
+<h2>The GPU B300 Slot Interface Bus and Integration Reality</h2>
+<p>The <strong>gpu b300 slot interface bus</strong> is not a PCIe edge connector. It is a high-density board-to-board mezzanine interface that carries NVLink lanes, power delivery and management signalling between the SXM6 module and its baseboard. That has three practical consequences for buyers.</p>
+<ul><li>There is no drop-in PCIe add-in-card version of B300; it cannot be inserted into a standard PCIe x16 slot.</li><li>Module and baseboard must be mechanically and thermally matched, so mixing vendors or generations usually voids support.</li><li>Service is module-level: a failed GPU is replaced on the socket by qualified technicians, which is why maintenance contracts and spares availability matter as much as the purchase price.</li></ul>
+<p>Because the interface is proprietary to the baseboard design, we always confirm the exact system SKU, firmware baseline and cooling specification before quoting a replacement module or a full node.</p>
+
+<h2>Cost Drivers and the Procurement Path</h2>
+<p>We do not publish list prices for the hgx b300 platform because configuration and delivery terms move the number substantially. The factors that matter most in a quotation are:</p>
+<ul><li>Configuration: NVL8 node versus rack-scale GB300 server, CPU pairing, memory and local storage.</li><li>Cooling and power: liquid-cooled rack integration raises facility-side scope and cost.</li><li>Condition: new, factory-refurbished or fully tested pre-owned units, each with a different warranty envelope.</li><li>Commercial model: outright purchase, rental for project peaks, or buy-back of existing fleets.</li><li>Compliance and logistics: end-use review, export classification review, destination, and delivery lead time.</li><li>Service level: on-site maintenance response, spares stock, and end-of-life recycling terms.</li></ul>
+<p>A typical engagement runs through requirement scoping, configuration and compliance review, formal quotation, supply or rental agreement, burn-in and validation testing, delivery and deployment, then optional maintenance or buy-back at end of life.</p>
+
+<h2>Why Teams Source B300 Systems Through Hangzhou Jiuxu</h2>
+<p>Hangzhou Jiuxu is an enterprise GPU infrastructure supplier serving buyers who need more than a shipment confirmation. We supply, rent, buy back and maintain data centre GPU systems, and we support global delivery with documented configuration and testing records for every unit that leaves our facility.</p>
+<ul><li>Supply, rental and buy-back under one contract structure, so capacity can flex with project demand.</li><li>Burn-in, diagnostics and firmware validation before dispatch, with test reports included.</li><li>Maintenance and spares coverage for SXM6 module-level replacement.</li><li>End-of-life recovery and responsible recycling for decommissioned accelerators.</li><li>Clear documentation on compliance obligations; all supply is subject to applicable export control and end-use regulations, which we do not and cannot circumvent.</li></ul>
+<p>If you are specifying an NVL8 node, planning a rack-scale rollout, or looking to recover value from existing hardware, send us your configuration and destination and we will return a scoped response.</p>
+
+<h2>Frequently Asked Questions</h2>
+<h3>What is the difference between an HGX B300 and a GB300 server?</h3><p>An HGX B300 system is built around an eight-GPU NVL8 baseboard inside a single server node. A GB300 server is a rack-scale platform that combines 72 B300 GPUs with Grace CPUs over a rack-wide NVLink fabric. Most buyers start with NVL8 nodes and scale out; the rack-scale option suits the largest training and inference deployments.</p>
+<h3>Can I buy a B300 as a standard PCIe card?</h3><p>No. B300 GPUs are delivered as SXM6 modules that mate to a purpose-built baseboard through a high-density mezzanine socket, not a PCIe edge connector. The GPU B300 slot interface bus carries NVLink, power and management signals, so the module must be paired with a compatible chassis and cooling design from the same platform family.</p>
+<h3>What power and cooling should I plan for?</h3><p>Blackwell Ultra parts draw substantially more power per GPU than the previous generation, and dense NVL8 or rack-scale deployments generally require liquid cooling at the rack level. Facility planning should cover per-rack power density, coolant distribution, and airflow for air-cooled nodes. We include cooling and power considerations in every configuration review before quoting.</p>
+<h3>Does Hangzhou Jiuxu supply, rent, buy back and maintain B300 systems?</h3><p>Yes. We supply new and factory-refurbished GPU systems, offer project-based rental, buy back decommissioned accelerator fleets, and provide module-level maintenance and spares coverage. All transactions are subject to applicable export control and end-use review, and we support global delivery with documented testing before dispatch.</p>
+
+<div class="cta">
+<h3>Need B300 GPU servers? Get a quote today.</h3>
+<p>Supply · Rental · Trade-in · Chip-level repair &amp; maintenance. Global shipping, 60-day warranty, 24/7 support.</p>
+<a href="https://jxdoy.com/#contact">Contact Us</a>
+</div>
+
+<footer>
+© 2026 杭州九旭 · <a href="https://jxdoy.com/">jxdoy.com</a> · <a href="https://jxdoy.com/sitemap.xml">Sitemap</a>
+</footer>
+
+</div>
+</body>
+</html>

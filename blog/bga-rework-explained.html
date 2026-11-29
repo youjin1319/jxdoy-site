@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<title data-i18n="meta.title">BGA芯片级返修究竟是什么？GPU维修工艺科普 | 杭州九旭</title>
+<meta name="description" content="为什么GPU维修必须上BGA返修台而不是普通烙铁？微米级焊接、温度曲线、X-RAY探伤各在做什么，没有这些设备会有什么后果。">
+<meta name="keywords" content="BGA返修,芯片级维修,GPU焊接,温度曲线,X-RAY探伤,显卡维修工艺">
+<link rel="canonical" href="https://jxdoy.com/blog/bga-rework-explained">
+<meta property="og:type" content="article">
+<meta property="og:title" content="BGA芯片级返修究竟是什么？GPU维修工艺科普">
+<meta property="og:url" content="https://jxdoy.com/blog/bga-rework-explained">
+<meta property="og:locale" content="zh_CN">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "BGA芯片级返修究竟是什么？GPU维修工艺科普",
+  "description": "BGA返修的工艺原理、设备要求与判断维修商专业度的方法。",
+  "datePublished": "2026-10-14",
+  "dateModified": "2026-10-14",
+  "author": { "@type": "Organization", "name": "杭州九旭", "url": "https://jxdoy.com" },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://jxdoy.com/#organization",
+    "name": "杭州九旭",
+    "logo": { "@type": "ImageObject", "url": "https://jxdoy.com/assets/images/logo.svg" }
+  },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://jxdoy.com/blog/bga-rework-explained" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "为什么GPU维修不能用普通电烙铁？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "因为GPU芯片和显存都采用BGA封装，焊点是隐藏在芯片底部的球状阵列，不在边缘，烙铁根本接触不到。此外BGA焊点数量可达数千个，密度极高，必须整体加热到焊料熔点使所有焊球同时熔融，这需要专用返修台配合精确的温度曲线控制，而不是点状加热的工具能完成的。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "BGA返修时温度控制有多重要？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "至关重要，通常在±5°C以内。温度过低焊料未完全熔化，会导致虚焊，返修后短期内再次故障；温度过高会损伤芯片内部结构或导致PCB焊盘脱落，一旦焊盘脱落，芯片可能无法再修复。无铅焊料熔点约217°C，但实际工艺需按预热、浸润、回流、冷却四段曲线分段控温，每一段的升温速率都有严格要求。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "X-RAY探伤在GPU维修中起什么作用？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "X-RAY用于无损检查BGA焊点的内部状态。BGA焊点在芯片底部肉眼不可见，X-RAY可以穿透芯片看到焊球是否出现虚焊、空洞、连锡桥接、偏移。这些缺陷在通电测试中往往表现为间歇性故障，很难复现，但X-RAY一次就能看出来。没有X-RAY的维修相当于盲修，只能靠反复通电试验碰运气。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "BGA返修后GPU还能恢复原有性能吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "可以。BGA返修的本质是恢复电气连接的物理完整性，不改变芯片本身的逻辑与算力。只要核心未受损、焊盘未被破坏，返修后算力应与维修前一致。判断标准是要求提供维修前后的跑分对比数据，规范维修商应能提供这项数据。"
+      }
+    }
+  ]
+}
+</script>
+
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #0a0a0f; color: #e0e0ec; font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; line-height: 1.85; padding: 104px 20px 40px; }
+.wrap { max-width: 780px; margin: 0 auto; }
+.breadcrumb { font-size: 14px; color: #7a7a90; margin-bottom: 24px; }
+.breadcrumb a { color: #5b9dff; text-decoration: none; }
+h1 { font-size: 30px; font-weight: 700; color: #fff; margin-bottom: 14px; line-height: 1.4; }
+.meta { color: #606078; font-size: 14px; margin-bottom: 32px; padding-bottom: 20px; border-bottom: 1px solid #1e1e2e; }
+h2 { font-size: 22px; color: #fff; margin: 40px 0 16px; padding-left: 12px; border-left: 3px solid #5b9dff; }
+h3 { font-size: 18px; color: #d0d0e0; margin: 28px 0 12px; }
+p { margin-bottom: 16px; color: #c0c0d0; }
+ul, ol { margin: 0 0 20px 24px; color: #c0c0d0; }
+li { margin-bottom: 8px; }
+table { width: 100%; border-collapse: collapse; margin: 20px 0 28px; font-size: 15px; }
+th { background: #16161f; color: #fff; text-align: left; padding: 12px 14px; border: 1px solid #24243a; font-weight: 600; }
+td { padding: 12px 14px; border: 1px solid #24243a; color: #c0c0d0; }
+tr:nth-child(even) td { background: #10101a; }
+strong { color: #fff; }
+.warn { background: #1a1410; border-left: 3px solid #ff9d4d; padding: 16px 18px; margin: 24px 0; border-radius: 6px; color: #e0c0a0; font-size: 15px; }
+.cta { margin-top: 48px; padding: 28px; background: linear-gradient(135deg,#12121c,#1a1a2e); border: 1px solid #2a2a3e; border-radius: 12px; text-align: center; }
+.cta h3 { margin-top: 0; color: #fff; }
+.cta p { color: #9090a8; font-size: 15px; }
+.cta a { display: inline-block; background: #5b9dff; color: #0a0a0f; padding: 12px 32px; border-radius: 8px; text-decoration: none; font-weight: 600; }
+footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid #1e1e2e; color: #606078; font-size: 14px; text-align: center; }
+footer a { color: #5b9dff; text-decoration: none; }
+</style>
+<link rel="stylesheet" href="../css/layout.css">
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GLPMJ9Z9G1"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-GLPMJ9Z9G1', { anonymize_ip: true });
+</script>
+<!-- End Google Analytics 4 -->
+<!-- Microsoft Clarity -->
+<script type="text/javascript">
+(function(c,l,a,r,i,t,y){
+  c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+  t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+  y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(window, document, "clarity", "script", "zc05idord1");
+</script>
+<!-- End Microsoft Clarity -->
+</head>
+<body>
+<!-- 全局导航（根 Layout）：js/layout.js 注入 -->
+<script src="../js/layout.js"></script>
+<div class="wrap">
+
+<div class="breadcrumb"><a href="https://jxdoy.com/" data-i18n="art.bga.bc.home">首页</a> › <a href="/blog/" data-i18n="footer.kb">技术知识库</a> › <span data-i18n="art.bga.bc.tag">维修技术</span></div>
+
+<h1 data-i18n="art.bga.h1">BGA芯片级返修究竟是什么？</h1>
+<div class="meta" data-i18n="art.bga.meta">杭州九旭技术团队 · 2026-10-14 · 阅读约6分钟</div>
+
+<p data-i18n-html="art.bga.lead">"芯片级维修"这个词被用滥了。很多商家挂着这个招牌，实际做的还是换散热器、清灰、重刷BIOS。<strong>这篇文章讲清楚真正的BGA芯片级返修在做什么</strong>，以及你作为客户该怎么辨别。</p>
+
+<h2 data-i18n="art.bga.h2.1">一、先理解 BGA 封装</h2>
+
+<p data-i18n="art.bga.p1">BGA 全称 Ball Grid Array（球栅阵列封装）。它和传统芯片封装的根本区别在于：</p>
+
+<table>
+<tr><th data-i18n="art.bga.t1.th1">封装类型</th><th data-i18n="art.bga.t1.th2">焊点位置</th><th data-i18n="art.bga.t1.th3">能否用烙铁</th></tr>
+<tr><td data-i18n="art.bga.t1.r1c1">传统引脚封装</td><td data-i18n="art.bga.t1.r1c2">芯片四周露出的引脚</td><td data-i18n="art.bga.t1.r1c3">可以</td></tr>
+<tr><td><strong data-i18n="art.bga.t1.r2c1">BGA 封装</strong></td><td><strong data-i18n="art.bga.t1.r2c2">芯片底部的球形焊点阵列</strong></td><td><strong data-i18n="art.bga.t1.r2c3">不可以</strong></td></tr>
+</table>
+
+<p data-i18n-html="art.bga.p2">GPU核心和显存颗粒都采用BGA封装。焊球藏在芯片正下方，<strong>从边缘完全接触不到</strong>。而且一颗GPU核心的焊球数量可达数千个，密度极高。</p>
+
+<div class="warn" data-i18n-html="art.bga.warn1">
+<strong>这就解释了为什么电烙铁修不了GPU。</strong>烙铁只能做点状加热，无法让数千个焊球同时熔融。必须把整颗芯片均匀加热到焊料熔点——这正是返修台的用途。
+</div>
+
+<h2 data-i18n="art.bga.h2.2">二、BGA 返修的四个核心环节</h2>
+
+<h3 data-i18n="art.bga.h3.1">环节1：拆焊（取下故障芯片）</h3>
+
+<p data-i18n-html="art.bga.p3">返修台上方加热器 + 下方预热台同时工作，让整块PCB与芯片均匀升温。关键在于<strong>上下温差不能过大</strong>——单面加热会导致PCB受热不均而翘曲变形，一旦变形，后续所有焊点位置都会偏移。</p>
+
+<h3 data-i18n="art.bga.h3.2">环节2：温度曲线控制（最见功力的部分）</h3>
+
+<p data-i18n="art.bga.p4">这不是"加热到某个温度"那么简单，而是分四段控温：</p>
+
+<table>
+<tr><th data-i18n="art.bga.t2.th1">阶段</th><th data-i18n="art.bga.t2.th2">目的</th><th data-i18n="art.bga.t2.th3">要求</th></tr>
+<tr><td><strong data-i18n="art.bga.t2.r1c1">预热段</strong></td><td data-i18n="art.bga.t2.r1c2">缓慢去除PCB内水分，避免爆板</td><td data-i18n="art.bga.t2.r1c3">升温速率通常控制在1-3°C/秒</td></tr>
+<tr><td><strong data-i18n="art.bga.t2.r2c1">浸润段</strong></td><td data-i18n="art.bga.t2.r2c2">助焊剂活化，焊料开始软化</td><td data-i18n="art.bga.t2.r2c3">恒温保持，让温度均匀渗透</td></tr>
+<tr><td><strong data-i18n="art.bga.t2.r3c1">回流段</strong></td><td data-i18n="art.bga.t2.r3c2">焊料完全熔融</td><td data-i18n="art.bga.t2.r3c3">无铅焊料约217°C，停留时间需精确</td></tr>
+<tr><td><strong data-i18n="art.bga.t2.r4c1">冷却段</strong></td><td data-i18n="art.bga.t2.r4c2">焊点凝固成型</td><td data-i18n="art.bga.t2.r4c3">冷却速率影响焊点晶粒结构</td></tr>
+</table>
+
+<p data-i18n-html="art.bga.p5">每一段的温度偏差通常要求控制在 <strong>±5°C 以内</strong>。偏低会虚焊，偏高会损伤芯片或撕裂焊盘。</p>
+
+<div class="warn" data-i18n-html="art.bga.warn2">
+<strong>焊盘脱落是不可逆损伤。</strong>PCB上的焊盘如果被撕掉，芯片就基本无法在原位重新焊接，除非做飞线补救，而飞线在数千焊点的密度下几乎不可行。
+</div>
+
+<h3 data-i18n="art.bga.h3.3">环节3：植球与回焊</h3>
+
+<p data-i18n="art.bga.p6">更换的芯片需要重新植锡球：</p>
+
+<ol>
+<li data-i18n="art.bga.ol1.li1">用模板对准芯片底部焊盘，铺上锡膏或锡球</li>
+<li data-i18n="art.bga.ol1.li2">加热使锡球成型，球径与间距必须精确匹配</li>
+<li data-i18n="art.bga.ol1.li3">对准PCB焊盘位置放置，重新走一次温度曲线回焊</li>
+</ol>
+
+<p data-i18n="art.bga.p7">球径偏差过大或位置偏移，都会造成虚焊或短路。</p>
+
+<h3 data-i18n="art.bga.h3.4">环节4：X-RAY 探伤</h3>
+
+<p data-i18n="art.bga.p8">这是判断返修质量的关键，也是很多维修商省略的一步：</p>
+
+<table>
+<tr><th data-i18n="art.bga.t3.th1">缺陷类型</th><th data-i18n="art.bga.t3.th2">表现</th><th data-i18n="art.bga.t3.th3">后果</th></tr>
+<tr><td data-i18n="art.bga.t3.r1c1">虚焊</td><td data-i18n="art.bga.t3.r1c2">焊球未完全熔合</td><td data-i18n="art.bga.t3.r1c3">通电时通时不通，间歇性故障</td></tr>
+<tr><td data-i18n="art.bga.t3.r2c1">空洞</td><td data-i18n="art.bga.t3.r2c2">焊球内部气泡</td><td data-i18n="art.bga.t3.r2c3">长期运行后裂纹扩展</td></tr>
+<tr><td data-i18n="art.bga.t3.r3c1">连锡桥接</td><td data-i18n="art.bga.t3.r3c2">相邻焊球粘连</td><td data-i18n="art.bga.t3.r3c3">短路，可能烧毁芯片</td></tr>
+<tr><td data-i18n="art.bga.t3.r4c1">偏移</td><td data-i18n="art.bga.t3.r4c2">焊球未对准焊盘</td><td data-i18n="art.bga.t3.r4c3">接触面积不足</td></tr>
+</table>
+
+<p data-i18n-html="art.bga.p9"><strong>这些缺陷在通电测试中往往表现为间歇性故障，很难复现。</strong>X-RAY 能一次穿透芯片看清内部，这是唯一可靠的无损检查手段。</p>
+
+<h2 data-i18n="art.bga.h2.3">三、怎么判断维修商是否专业</h2>
+
+<p data-i18n="art.bga.p10">直接问这几个问题，答案能说明很多：</p>
+
+<table>
+<tr><th data-i18n="art.bga.t4.th1">问什么</th><th data-i18n="art.bga.t4.th2">专业回答</th><th data-i18n="art.bga.t4.th3">不专业的信号</th></tr>
+<tr><td data-i18n="art.bga.t4.r1c1">用什么设备拆焊？</td><td data-i18n="art.bga.t4.r1c2">说明返修台型号、上下加热配置</td><td data-i18n="art.bga.t4.r1c3">"我们有专业设备"（含糊）</td></tr>
+<tr><td data-i18n="art.bga.t4.r2c1">温度曲线怎么设定？</td><td data-i18n="art.bga.t4.r2c2">能说出预热/浸润/回流/冷却的温控范围</td><td data-i18n="art.bga.t4.r2c3">"按经验调"</td></tr>
+<tr><td data-i18n="art.bga.t4.r3c1">有没有X-RAY？</td><td data-i18n="art.bga.t4.r3c2">有，且返修后必做探伤</td><td data-i18n="art.bga.t4.r3c3">回避或说"不需要"</td></tr>
+<tr><td data-i18n="art.bga.t4.r4c1">修完怎么验证？</td><td data-i18n="art.bga.t4.r4c2">说明压力测试时长与项目</td><td data-i18n="art.bga.t4.r4c3">"跑一下看看好没好"</td></tr>
+<tr><td data-i18n="art.bga.t4.r5c1">能提供跑分对比吗？</td><td data-i18n="art.bga.t4.r5c2">可以，交付时附数据</td><td data-i18n="art.bga.t4.r5c3">无法提供</td></tr>
+</table>
+
+<h2 data-i18n="art.bga.h2.4">四、为什么必须做12小时压力测试</h2>
+
+<p data-i18n-html="art.bga.p11">虚焊类缺陷的特点就是<strong>温升后才暴露</strong>：</p>
+
+<ul>
+<li data-i18n="art.bga.ul1.li1">冷机状态下接触电阻可能正常，一测就"好"</li>
+<li data-i18n="art.bga.ul1.li2">运行数小时后，热膨胀让虚焊点产生微隙，故障出现</li>
+<li data-i18n="art.bga.ul1.li3">这种故障在短期测试中根本跑不出来</li>
+</ul>
+
+<p data-i18n-html="art.bga.p12">所以行业规范要求 <strong>GPU Burn 满载连续运行12小时</strong>。做不到这一步的返修，本质上是把风险转嫁给客户。</p>
+
+<h2 data-i18n="art.bga.h2.5">五、我们配备的设备</h2>
+
+<table>
+<tr><th data-i18n="art.bga.t5.th1">设备</th><th data-i18n="art.bga.t5.th2">作用</th></tr>
+<tr><td><strong data-i18n="art.bga.t5.r1c1">BGA芯片级返修台</strong></td><td data-i18n="art.bga.t5.r1c2">上下双面加热，微米级精准焊接，全自动温控曲线</td></tr>
+<tr><td><strong data-i18n="art.bga.t5.r2c1">X-RAY检测仪</strong></td><td data-i18n="art.bga.t5.r2c2">无损探伤，BGA焊点逐点扫描，检查虚焊/空洞/连锡</td></tr>
+<tr><td data-i18n="art.bga.t5.r3c1">128项指标检测系统</td><td data-i18n="art.bga.t5.r3c2">电阻、电压、算力逐项对标</td></tr>
+<tr><td data-i18n="art.bga.t5.r4c1">GPU Burn 压力测试平台</td><td data-i18n="art.bga.t5.r4c2">满载12小时连续运行验证</td></tr>
+</table>
+
+<p data-i18n-html="art.bga.p13">每张卡交付时附<strong>完整检测报告与跑分对比</strong>，60天免费质保。</p>
+
+<div class="cta">
+<h3 data-i18n="art.bga.cta.h3">GPU 需要芯片级维修？</h3>
+<p data-i18n="art.bga.cta.p">BGA返修台微米级焊接 · X-RAY探伤 · 12小时压力测试 · 修复率99.2%</p>
+<a href="https://jxdoy.com/#contact" data-i18n="btn.contact">立即咨询</a>
+</div>
+
+<footer>
+<span data-i18n="art.bga.footer.brand">杭州九旭 · 英伟达GPU二手交易与芯片级维修</span><br>
+<a href="https://jxdoy.com/" data-i18n="footer.backHome">返回首页</a> · <a href="/blog/" data-i18n="footer.kb">技术知识库</a><br><span class="blog-contact-line"><span data-i18n="contact.phone">电话</span> +86 13325714313 · <span data-i18n="contact.wechat">微信</span> 13325714313 <button type="button" class="copy-btn" data-copy="13325714313" data-done-zh="已复制" data-done-en="Copied" data-i18n="contact.copy" onclick="jxCopy(this)">复制</button> · <span data-i18n="contact.whatsapp">WhatsApp</span> <a href="https://wa.me/8613325714313" target="_blank" rel="noopener">+86 13325714313</a> · <span data-i18n="contact.email">邮箱</span> <a href="mailto:xjhua188@gmail.com">xjhua188@gmail.com</a></span>
+</footer>
+
+</div>
+<script src="../js/i18n.js"></script>
+<script>
+i18n.register({
+  'meta.title': { zh:'BGA芯片级返修究竟是什么？GPU维修工艺科普 | 杭州九旭', en:'What Is BGA Chip-Level Rework? GPU Repair Process Explained | Hangzhou Jiuxu' },
+  'art.bga.bc.home': { zh:'首页', en:'Home' },
+  'art.bga.bc.tag': { zh:'维修技术', en:'Repair Techniques' },
+  'art.bga.h1': { zh:'BGA芯片级返修究竟是什么？', en:'What Exactly Is BGA Chip-Level Rework?' },
+  'art.bga.meta': { zh:'杭州九旭技术团队 · 2026-10-14 · 阅读约6分钟', en:'Hangzhou Jiuxu Tech Team · 2026-10-14 · 6 min read' },
+  'art.bga.lead': { zh:'"芯片级维修"这个词被用滥了。很多商家挂着这个招牌，实际做的还是换散热器、清灰、重刷BIOS。<strong>这篇文章讲清楚真正的BGA芯片级返修在做什么</strong>，以及你作为客户该怎么辨别。', en:'The term "chip-level repair" is overused. Many shops hang the sign while really just swapping heatsinks, cleaning dust, and re-flashing BIOS. <strong>This article lays out what real BGA chip-level rework actually does</strong>, and how you can tell the difference as a customer.' },
+  'art.bga.h2.1': { zh:'一、先理解 BGA 封装', en:'1. First, Understand BGA Packaging' },
+  'art.bga.p1': { zh:'BGA 全称 Ball Grid Array（球栅阵列封装）。它和传统芯片封装的根本区别在于：', en:'BGA stands for Ball Grid Array. The fundamental difference from traditional chip packages is:' },
+  'art.bga.t1.th1': { zh:'封装类型', en:'Package Type' },
+  'art.bga.t1.th2': { zh:'焊点位置', en:'Solder Joint Location' },
+  'art.bga.t1.th3': { zh:'能否用烙铁', en:'Iron-Solderable?' },
+  'art.bga.t1.r1c1': { zh:'传统引脚封装', en:'Traditional leaded package' },
+  'art.bga.t1.r1c2': { zh:'芯片四周露出的引脚', en:'Leads exposed around the chip' },
+  'art.bga.t1.r1c3': { zh:'可以', en:'Yes' },
+  'art.bga.t1.r2c1': { zh:'BGA 封装', en:'BGA package' },
+  'art.bga.t1.r2c2': { zh:'芯片底部的球形焊点阵列', en:'Array of spherical solder balls under the chip' },
+  'art.bga.t1.r2c3': { zh:'不可以', en:'No' },
+  'art.bga.p2': { zh:'GPU核心和显存颗粒都采用BGA封装。焊球藏在芯片正下方，<strong>从边缘完全接触不到</strong>。而且一颗GPU核心的焊球数量可达数千个，密度极高。', en:'Both the GPU die and the VRAM chips use BGA packaging. The solder balls hide directly beneath the chip and <strong>cannot be reached from the edges at all</strong>. A single GPU die can have thousands of solder balls at extremely high density.' },
+  'art.bga.warn1': { zh:'<strong>这就解释了为什么电烙铁修不了GPU。</strong>烙铁只能做点状加热，无法让数千个焊球同时熔融。必须把整颗芯片均匀加热到焊料熔点——这正是返修台的用途。', en:'<strong>That explains why a soldering iron cannot repair a GPU.</strong> An iron only heats a single spot and cannot melt thousands of solder balls simultaneously. The entire chip must be heated uniformly to the solder melting point — which is exactly what a rework station is for.' },
+  'art.bga.h2.2': { zh:'二、BGA 返修的四个核心环节', en:'2. The Four Core Stages of BGA Rework' },
+  'art.bga.h3.1': { zh:'环节1：拆焊（取下故障芯片）', en:'Stage 1: Desoldering (Removing the Faulty Chip)' },
+  'art.bga.p3': { zh:'返修台上方加热器 + 下方预热台同时工作，让整块PCB与芯片均匀升温。关键在于<strong>上下温差不能过大</strong>——单面加热会导致PCB受热不均而翘曲变形，一旦变形，后续所有焊点位置都会偏移。', en:'The rework station\'s top heater and bottom preheater work together to bring the entire PCB and chip up to temperature evenly. The key is <strong>keeping the top-to-bottom temperature difference small</strong> — one-sided heating warps the PCB from uneven expansion, and once warped, every subsequent solder joint lands misaligned.' },
+  'art.bga.h3.2': { zh:'环节2：温度曲线控制（最见功力的部分）', en:'Stage 2: Thermal Profile Control (Where Skill Matters Most)' },
+  'art.bga.p4': { zh:'这不是"加热到某个温度"那么简单，而是分四段控温：', en:'It is not as simple as "heat to a certain temperature" — temperature is controlled in four stages:' },
+  'art.bga.t2.th1': { zh:'阶段', en:'Stage' },
+  'art.bga.t2.th2': { zh:'目的', en:'Purpose' },
+  'art.bga.t2.th3': { zh:'要求', en:'Requirement' },
+  'art.bga.t2.r1c1': { zh:'预热段', en:'Preheat' },
+  'art.bga.t2.r1c2': { zh:'缓慢去除PCB内水分，避免爆板', en:'Slowly drives moisture out of the PCB to avoid popcorn damage' },
+  'art.bga.t2.r1c3': { zh:'升温速率通常控制在1-3°C/秒', en:'Ramp rate typically held at 1-3°C/s' },
+  'art.bga.t2.r2c1': { zh:'浸润段', en:'Soak' },
+  'art.bga.t2.r2c2': { zh:'助焊剂活化，焊料开始软化', en:'Flux activates; solder begins to soften' },
+  'art.bga.t2.r2c3': { zh:'恒温保持，让温度均匀渗透', en:'Held at constant temperature for even heat penetration' },
+  'art.bga.t2.r3c1': { zh:'回流段', en:'Reflow' },
+  'art.bga.t2.r3c2': { zh:'焊料完全熔融', en:'Solder fully melts' },
+  'art.bga.t2.r3c3': { zh:'无铅焊料约217°C，停留时间需精确', en:'Lead-free solder melts at ~217°C; time at temperature must be precise' },
+  'art.bga.t2.r4c1': { zh:'冷却段', en:'Cooling' },
+  'art.bga.t2.r4c2': { zh:'焊点凝固成型', en:'Solder joints solidify' },
+  'art.bga.t2.r4c3': { zh:'冷却速率影响焊点晶粒结构', en:'Cooling rate affects the joint grain structure' },
+  'art.bga.p5': { zh:'每一段的温度偏差通常要求控制在 <strong>±5°C 以内</strong>。偏低会虚焊，偏高会损伤芯片或撕裂焊盘。', en:'Temperature deviation in each stage is typically held within <strong>±5°C</strong>. Too low causes cold joints; too high damages the chip or tears pads off the board.' },
+  'art.bga.warn2': { zh:'<strong>焊盘脱落是不可逆损伤。</strong>PCB上的焊盘如果被撕掉，芯片就基本无法在原位重新焊接，除非做飞线补救，而飞线在数千焊点的密度下几乎不可行。', en:'<strong>Lifted pads are irreversible damage.</strong> If a pad is torn off the PCB, the chip basically cannot be re-soldered in place — unless you run bodge wires, which is virtually impossible at a density of thousands of joints.' },
+  'art.bga.h3.3': { zh:'环节3：植球与回焊', en:'Stage 3: Reballing & Reflow' },
+  'art.bga.p6': { zh:'更换的芯片需要重新植锡球：', en:'The replacement chip must be re-balled:' },
+  'art.bga.ol1.li1': { zh:'用模板对准芯片底部焊盘，铺上锡膏或锡球', en:'Align a stencil to the chip\'s bottom pads and apply solder paste or balls' },
+  'art.bga.ol1.li2': { zh:'加热使锡球成型，球径与间距必须精确匹配', en:'Heat to form the balls; ball diameter and pitch must match precisely' },
+  'art.bga.ol1.li3': { zh:'对准PCB焊盘位置放置，重新走一次温度曲线回焊', en:'Place on the PCB pads and run the thermal profile again to reflow' },
+  'art.bga.p7': { zh:'球径偏差过大或位置偏移，都会造成虚焊或短路。', en:'Excessive ball-diameter deviation or positional offset will cause cold joints or shorts.' },
+  'art.bga.h3.4': { zh:'环节4：X-RAY 探伤', en:'Stage 4: X-RAY Inspection' },
+  'art.bga.p8': { zh:'这是判断返修质量的关键，也是很多维修商省略的一步：', en:'This is the key to judging rework quality — and a step many repair shops skip:' },
+  'art.bga.t3.th1': { zh:'缺陷类型', en:'Defect' },
+  'art.bga.t3.th2': { zh:'表现', en:'Appearance' },
+  'art.bga.t3.th3': { zh:'后果', en:'Consequence' },
+  'art.bga.t3.r1c1': { zh:'虚焊', en:'Cold joint' },
+  'art.bga.t3.r1c2': { zh:'焊球未完全熔合', en:'Ball not fully fused' },
+  'art.bga.t3.r1c3': { zh:'通电时通时不通，间歇性故障', en:'Conducts intermittently — intermittent faults' },
+  'art.bga.t3.r2c1': { zh:'空洞', en:'Void' },
+  'art.bga.t3.r2c2': { zh:'焊球内部气泡', en:'Gas bubble inside the ball' },
+  'art.bga.t3.r2c3': { zh:'长期运行后裂纹扩展', en:'Cracks propagate after long-term use' },
+  'art.bga.t3.r3c1': { zh:'连锡桥接', en:'Solder bridge' },
+  'art.bga.t3.r3c2': { zh:'相邻焊球粘连', en:'Adjacent balls fused together' },
+  'art.bga.t3.r3c3': { zh:'短路，可能烧毁芯片', en:'Short circuit; may burn out the chip' },
+  'art.bga.t3.r4c1': { zh:'偏移', en:'Misalignment' },
+  'art.bga.t3.r4c2': { zh:'焊球未对准焊盘', en:'Ball not aligned with the pad' },
+  'art.bga.t3.r4c3': { zh:'接触面积不足', en:'Insufficient contact area' },
+  'art.bga.p9': { zh:'<strong>这些缺陷在通电测试中往往表现为间歇性故障，很难复现。</strong>X-RAY 能一次穿透芯片看清内部，这是唯一可靠的无损检查手段。', en:'<strong>These defects often show up as intermittent faults in powered tests and are hard to reproduce.</strong> X-RAY penetrates the chip in a single shot and reveals the interior — the only reliable non-destructive inspection method.' },
+  'art.bga.h2.3': { zh:'三、怎么判断维修商是否专业', en:'3. How to Tell Whether a Repair Shop Is Professional' },
+  'art.bga.p10': { zh:'直接问这几个问题，答案能说明很多：', en:'Ask these questions directly — the answers reveal a lot:' },
+  'art.bga.t4.th1': { zh:'问什么', en:'Question' },
+  'art.bga.t4.th2': { zh:'专业回答', en:'Professional Answer' },
+  'art.bga.t4.th3': { zh:'不专业的信号', en:'Unprofessional Signal' },
+  'art.bga.t4.r1c1': { zh:'用什么设备拆焊？', en:'What equipment do you use for desoldering?' },
+  'art.bga.t4.r1c2': { zh:'说明返修台型号、上下加热配置', en:'Names the rework station model and top/bottom heating setup' },
+  'art.bga.t4.r1c3': { zh:'"我们有专业设备"（含糊）', en:'"We have professional equipment" (vague)' },
+  'art.bga.t4.r2c1': { zh:'温度曲线怎么设定？', en:'How do you set the thermal profile?' },
+  'art.bga.t4.r2c2': { zh:'能说出预热/浸润/回流/冷却的温控范围', en:'Gives the temperature ranges for preheat/soak/reflow/cooling' },
+  'art.bga.t4.r2c3': { zh:'"按经验调"', en:'"Tuned by experience"' },
+  'art.bga.t4.r3c1': { zh:'有没有X-RAY？', en:'Do you have X-RAY?' },
+  'art.bga.t4.r3c2': { zh:'有，且返修后必做探伤', en:'Yes, and inspection is mandatory after every rework' },
+  'art.bga.t4.r3c3': { zh:'回避或说"不需要"', en:'Dodges the question or says "not needed"' },
+  'art.bga.t4.r4c1': { zh:'修完怎么验证？', en:'How do you verify after repair?' },
+  'art.bga.t4.r4c2': { zh:'说明压力测试时长与项目', en:'States stress-test duration and scope' },
+  'art.bga.t4.r4c3': { zh:'"跑一下看看好没好"', en:'"We run it and see if it works"' },
+  'art.bga.t4.r5c1': { zh:'能提供跑分对比吗？', en:'Can you provide benchmark comparisons?' },
+  'art.bga.t4.r5c2': { zh:'可以，交付时附数据', en:'Yes — data supplied at delivery' },
+  'art.bga.t4.r5c3': { zh:'无法提供', en:'Cannot provide' },
+  'art.bga.h2.4': { zh:'四、为什么必须做12小时压力测试', en:'4. Why a 12-Hour Stress Test Is Mandatory' },
+  'art.bga.p11': { zh:'虚焊类缺陷的特点就是<strong>温升后才暴露</strong>：', en:'Cold-joint defects have one hallmark: <strong>they only appear once temperatures rise</strong>:' },
+  'art.bga.ul1.li1': { zh:'冷机状态下接触电阻可能正常，一测就"好"', en:'Cold, contact resistance may read normal and the card tests "fine"' },
+  'art.bga.ul1.li2': { zh:'运行数小时后，热膨胀让虚焊点产生微隙，故障出现', en:'After hours of running, thermal expansion opens micro-gaps at the bad joints and the fault appears' },
+  'art.bga.ul1.li3': { zh:'这种故障在短期测试中根本跑不出来', en:'Such faults simply cannot be caught in short test runs' },
+  'art.bga.p12': { zh:'所以行业规范要求 <strong>GPU Burn 满载连续运行12小时</strong>。做不到这一步的返修，本质上是把风险转嫁给客户。', en:'Hence the industry standard requires <strong>12 continuous hours of GPU Burn at full load</strong>. Rework that skips this step is essentially passing the risk on to the customer.' },
+  'art.bga.h2.5': { zh:'五、我们配备的设备', en:'5. The Equipment We Run' },
+  'art.bga.t5.th1': { zh:'设备', en:'Equipment' },
+  'art.bga.t5.th2': { zh:'作用', en:'Function' },
+  'art.bga.t5.r1c1': { zh:'BGA芯片级返修台', en:'BGA chip-level rework station' },
+  'art.bga.t5.r1c2': { zh:'上下双面加热，微米级精准焊接，全自动温控曲线', en:'Top-and-bottom dual-side heating, micron-level precision soldering, fully automatic thermal profiles' },
+  'art.bga.t5.r2c1': { zh:'X-RAY检测仪', en:'X-RAY inspection system' },
+  'art.bga.t5.r2c2': { zh:'无损探伤，BGA焊点逐点扫描，检查虚焊/空洞/连锡', en:'Non-destructive inspection; point-by-point BGA joint scanning for cold joints/voids/bridges' },
+  'art.bga.t5.r3c1': { zh:'128项指标检测系统', en:'128-point diagnostic system' },
+  'art.bga.t5.r3c2': { zh:'电阻、电压、算力逐项对标', en:'Resistance, voltage, and compute power benchmarked item by item' },
+  'art.bga.t5.r4c1': { zh:'GPU Burn 压力测试平台', en:'GPU Burn stress-test platform' },
+  'art.bga.t5.r4c2': { zh:'满载12小时连续运行验证', en:'12-hour continuous full-load validation' },
+  'art.bga.p13': { zh:'每张卡交付时附<strong>完整检测报告与跑分对比</strong>，60天免费质保。', en:'Every card is delivered with a <strong>full diagnostic report and benchmark comparison</strong>, plus a 60-day free warranty.' },
+  'art.bga.cta.h3': { zh:'GPU 需要芯片级维修？', en:'Does Your GPU Need Chip-Level Repair?' },
+  'art.bga.cta.p': { zh:'BGA返修台微米级焊接 · X-RAY探伤 · 12小时压力测试 · 修复率99.2%', en:'Micron-level BGA rework soldering · X-RAY inspection · 12h stress test · 99.2% repair rate' },
+  'art.bga.footer.brand': { zh:'杭州九旭 · 英伟达GPU二手交易与芯片级维修', en:'Hangzhou Jiuxu · NVIDIA GPU Pre-Owned Trading & Chip-Level Repair' }
+});
+</script>
+<script src="https://lead-bot.xjhua188.workers.dev/widget.js?site=jxdoy" defer></script>
+</body>
+</html>

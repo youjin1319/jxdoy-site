@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<title data-i18n="meta.title">GPU掉卡/不识别故障排查手册 | 杭州九旭</title>
+<meta name="description" content="服务器8卡只认7张、GPU掉卡、NVSwitch链路异常怎么排查？五个层级的排查路径与送修判断标准，含nvidia-smi命令实操。">
+<meta name="keywords" content="GPU掉卡,GPU不识别,8卡掉卡,NVSwitch故障,服务器GPU维修,nvidia-smi">
+<link rel="canonical" href="https://jxdoy.com/blog/gpu-drop-detection">
+<meta property="og:type" content="article">
+<meta property="og:title" content="GPU掉卡/不识别故障排查手册">
+<meta property="og:url" content="https://jxdoy.com/blog/gpu-drop-detection">
+<meta property="og:locale" content="zh_CN">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "GPU掉卡/不识别故障排查手册",
+  "description": "服务器GPU掉卡的五层级排查路径，从驱动到硬件逐层定位，附送修判断标准。",
+  "datePublished": "2026-10-14",
+  "dateModified": "2026-10-14",
+  "author": { "@type": "Organization", "name": "杭州九旭", "url": "https://jxdoy.com" },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://jxdoy.com/#organization",
+    "name": "杭州九旭",
+    "logo": { "@type": "ImageObject", "url": "https://jxdoy.com/assets/images/logo.svg" }
+  },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://jxdoy.com/blog/gpu-drop-detection" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "服务器8卡只识别到7张是什么原因？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "按概率排序：约40%是NVSwitch或NVLink链路问题，约30%是该卡自身硬件故障（显存/核心/供电），约20%是底板插槽接触不良或金手指氧化，约10%是驱动或BIOS配置问题。排查顺序建议从软件层开始：先看nvidia-smi报错、再dmesg查内核日志、然后重启看是否恢复、最后交换插槽位置判断是卡的问题还是槽的问题。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "GPU掉卡会自动恢复吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "重启后恢复的掉卡通常说明是链路协商或驱动层问题，但如果反复出现，多数是硬件隐患的早期信号。实测中反复掉卡但不重启不恢复的，最终60%以上确诊为底板BGA焊点虚焊或NVSwitch链路老化。建议记录掉卡频率，若一周内出现两次以上，应安排检修。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "怎么判断是GPU卡坏了还是服务器底板坏了？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "交换法最快：把疑似故障卡换到已知正常的插槽，如果仍然不识别，说明卡有问题；如果恢复正常，说明原插槽或底板有问题。对于SXM封装卡无法直接交换的，可观察报错信息：nvidia-smi显示GPU已消失但底板指示灯正常，偏向卡的问题；多张卡同时异常则更可能是底板或NVSwitch。"
+      }
+    }
+  ]
+}
+</script>
+
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #0a0a0f; color: #e0e0ec; font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; line-height: 1.85; padding: 104px 20px 40px; }
+.wrap { max-width: 780px; margin: 0 auto; }
+.breadcrumb { font-size: 14px; color: #7a7a90; margin-bottom: 24px; }
+.breadcrumb a { color: #5b9dff; text-decoration: none; }
+h1 { font-size: 30px; font-weight: 700; color: #fff; margin-bottom: 14px; line-height: 1.4; }
+.meta { color: #606078; font-size: 14px; margin-bottom: 32px; padding-bottom: 20px; border-bottom: 1px solid #1e1e2e; }
+h2 { font-size: 22px; color: #fff; margin: 40px 0 16px; padding-left: 12px; border-left: 3px solid #5b9dff; }
+h3 { font-size: 18px; color: #d0d0e0; margin: 28px 0 12px; }
+p { margin-bottom: 16px; color: #c0c0d0; }
+ul, ol { margin: 0 0 20px 24px; color: #c0c0d0; }
+li { margin-bottom: 8px; }
+table { width: 100%; border-collapse: collapse; margin: 20px 0 28px; font-size: 15px; }
+th { background: #16161f; color: #fff; text-align: left; padding: 12px 14px; border: 1px solid #24243a; font-weight: 600; }
+td { padding: 12px 14px; border: 1px solid #24243a; color: #c0c0d0; }
+tr:nth-child(even) td { background: #10101a; }
+strong { color: #fff; }
+code { background:#10101a; padding:3px 7px; border-radius:4px; color:#7dd87d; font-family: monospace; font-size:14px; }
+pre { background:#10101a; padding:16px; border-radius:8px; overflow-x:auto; margin:16px 0 24px; color:#7dd87d; font-family: monospace; font-size:14px; line-height:1.6; }
+.warn { background: #1a1410; border-left: 3px solid #ff9d4d; padding: 16px 18px; margin: 24px 0; border-radius: 6px; color: #e0c0a0; font-size: 15px; }
+.cta { margin-top: 48px; padding: 28px; background: linear-gradient(135deg,#12121c,#1a1a2e); border: 1px solid #2a2a3e; border-radius: 12px; text-align: center; }
+.cta h3 { margin-top: 0; color: #fff; }
+.cta p { color: #9090a8; font-size: 15px; }
+.cta a { display: inline-block; background: #5b9dff; color: #0a0a0f; padding: 12px 32px; border-radius: 8px; text-decoration: none; font-weight: 600; }
+footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid #1e1e2e; color: #606078; font-size: 14px; text-align: center; }
+footer a { color: #5b9dff; text-decoration: none; }
+</style>
+<link rel="stylesheet" href="../css/layout.css">
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GLPMJ9Z9G1"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-GLPMJ9Z9G1', { anonymize_ip: true });
+</script>
+<!-- End Google Analytics 4 -->
+<!-- Microsoft Clarity -->
+<script type="text/javascript">
+(function(c,l,a,r,i,t,y){
+  c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+  t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+  y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(window, document, "clarity", "script", "zc05idord1");
+</script>
+<!-- End Microsoft Clarity -->
+</head>
+<body>
+
+<!-- 全局导航（根 Layout）：js/layout.js 注入 -->
+<script src="../js/layout.js"></script>
+<div class="wrap">
+
+<div class="breadcrumb"><a href="https://jxdoy.com/" data-i18n="art.gpudrop.crumbHome">首页</a> › <a href="/blog/" data-i18n="footer.kb">技术知识库</a> › <span data-i18n="art.gpudrop.crumbCat">故障诊断</span></div>
+
+<h1 data-i18n="art.gpudrop.h1">GPU掉卡/不识别故障排查手册</h1>
+<div class="meta" data-i18n="art.gpudrop.meta">杭州九旭技术团队 · 2026-10-14 · 阅读约7分钟</div>
+
+<p data-i18n-html="art.gpudrop.lead">服务器跑着训练任务，突然8卡变7卡——这是运维最头疼的场景之一。掉卡可能只是驱动抽风，也可能是底板焊点已经开裂。<strong>这篇手册给你一条从软件到硬件的五层排查路径</strong>，帮你判断该重启还是该送修。</p>
+
+<h2 data-i18n="art.gpudrop.h2cause">一、掉卡的成因分布</h2>
+
+<p data-i18n="art.gpudrop.pstats">基于我们处理过的服务器GPU故障案例统计：</p>
+
+<table>
+<tr><th data-i18n="art.gpudrop.causeTh1">成因层级</th><th data-i18n="art.gpudrop.causeTh2">占比</th><th data-i18n="art.gpudrop.causeTh3">典型表现</th></tr>
+<tr><td data-i18n-html="art.gpudrop.causeR1c1"><strong>NVSwitch / NVLink 链路</strong></td><td data-i18n="art.gpudrop.causeR1c2">约 40%</td><td data-i18n="art.gpudrop.causeR1c3">多卡环境，伴随拓扑报错</td></tr>
+<tr><td data-i18n-html="art.gpudrop.causeR2c1"><strong>GPU卡自身硬件故障</strong></td><td data-i18n="art.gpudrop.causeR2c2">约 30%</td><td data-i18n="art.gpudrop.causeR2c3">该卡单独异常，其他卡正常</td></tr>
+<tr><td data-i18n-html="art.gpudrop.causeR3c1"><strong>底板插槽 / 金手指氧化</strong></td><td data-i18n="art.gpudrop.causeR3c2">约 20%</td><td data-i18n="art.gpudrop.causeR3c3">接触不良，重启偶发恢复</td></tr>
+<tr><td data-i18n-html="art.gpudrop.causeR4c1"><strong>驱动 / BIOS 配置</strong></td><td data-i18n="art.gpudrop.causeR4c2">约 10%</td><td data-i18n="art.gpudrop.causeR4c3">重启恢复，更新驱动可解</td></tr>
+</table>
+
+<p data-i18n-html="art.gpudrop.pnote">注意：<strong>软件层问题只占10%</strong>，所以"重启试试"能解决的比例并不高。反复重启只是拖延。</p>
+
+<h2 data-i18n="art.gpudrop.h2path">二、五层排查路径</h2>
+
+<h3 data-i18n="art.gpudrop.h3l1">第1层：确认现象与报错</h3>
+
+<pre>nvidia-smi                          <span data-i18n="art.gpudrop.pre1"># 看当前识别到几张卡</span>
+nvidia-smi -q | grep -i "error"     <span data-i18n="art.gpudrop.pre2"># 查看是否有XID错误</span>
+dmesg | grep -i "nvrm\|nvidia"      <span data-i18n="art.gpudrop.pre3"># 查内核日志</span></pre>
+
+<p data-i18n-html="art.gpudrop.pxid">重点记录<strong>XID 错误码</strong>，这是NVIDIA定义的标准故障分类，直接指向问题性质：</p>
+
+<table>
+<tr><th>XID</th><th data-i18n="art.gpudrop.xidTh2">含义</th><th data-i18n="art.gpudrop.xidTh3">倾向</th></tr>
+<tr><td>13</td><td data-i18n="art.gpudrop.xidR1c2">显存相关错误</td><td data-i18n="art.gpudrop.xidR1c3">显存颗粒故障</td></tr>
+<tr><td>31</td><td data-i18n="art.gpudrop.xidR2c2">GPU内存页错误</td><td data-i18n="art.gpudrop.xidR2c3">显存或驱动</td></tr>
+<tr><td>48</td><td data-i18n="art.gpudrop.xidR3c2">双重比特错误（ECC）</td><td data-i18n="art.gpudrop.xidR3c3">显存颗粒确认故障</td></tr>
+<tr><td>74</td><td data-i18n="art.gpudrop.xidR4c2">NVLink错误</td><td data-i18n="art.gpudrop.xidR4c3">链路或NVSwitch</td></tr>
+<tr><td>79</td><td data-i18n="art.gpudrop.xidR5c2">GPU已掉线</td><td data-i18n="art.gpudrop.xidR5c3">硬件掉卡</td></tr>
+<tr><td>119</td><td data-i18n="art.gpudrop.xidR6c2">GSP错误超时</td><td data-i18n="art.gpudrop.xidR6c3">固件或硬件</td></tr>
+</table>
+
+<h3 data-i18n="art.gpudrop.h3l2">第2层：重启与驱动验证</h3>
+
+<p data-i18n="art.gpudrop.preboot">重启后观察：</p>
+<ul>
+<li data-i18n-html="art.gpudrop.liRec1"><strong>恢复且不再复发</strong> → 链路协商或驱动问题，记录观察</li>
+<li data-i18n-html="art.gpudrop.liRec2"><strong>恢复但很快再次掉</strong> → 硬件隐患，继续往下查</li>
+<li data-i18n-html="art.gpudrop.liRec3"><strong>重启后仍不识别</strong> → 硬件故障，直接进入第4层</li>
+</ul>
+
+<h3 data-i18n="art.gpudrop.h3l3">第3层：交换法定位（最关键一步）</h3>
+
+<p data-i18n="art.gpudrop.pswap">这是判断"卡坏还是板坏"最有效的方法：</p>
+
+<ol>
+<li data-i18n="art.gpudrop.olSwap1">把疑似故障卡换到已知正常的插槽</li>
+<li data-i18n="art.gpudrop.olSwap2">把已知正常的卡换到原故障插槽</li>
+<li data-i18n="art.gpudrop.olSwap3">观察结果</li>
+</ol>
+
+<table>
+<tr><th data-i18n="art.gpudrop.swapTh1">结果</th><th data-i18n="art.gpudrop.swapTh2">结论</th></tr>
+<tr><td data-i18n="art.gpudrop.swapR1c1">卡换到哪都不认</td><td data-i18n-html="art.gpudrop.swapR1c2"><strong>卡本身故障</strong></td></tr>
+<tr><td data-i18n="art.gpudrop.swapR2c1">卡换位置正常，正常卡换到原槽异常</td><td data-i18n-html="art.gpudrop.swapR2c2"><strong>插槽或底板故障</strong></td></tr>
+<tr><td data-i18n="art.gpudrop.swapR3c1">两张卡都出现异常</td><td data-i18n-html="art.gpudrop.swapR3c2"><strong>底板 / NVSwitch 问题</strong></td></tr>
+</table>
+
+<div class="warn" data-i18n-html="art.gpudrop.warnSxm">
+<strong>SXM 封装的卡无法直接交换</strong>（如A100/H100 SXM版本），此时应观察报错特征：单卡异常偏向卡故障，多卡同时异常更可能是底板或NVSwitch。
+</div>
+
+<h3 data-i18n="art.gpudrop.h3l4">第4层：物理检查</h3>
+
+<p data-i18n="art.gpudrop.ppcie">PCIe 卡可检查：</p>
+<ul>
+<li data-i18n="art.gpudrop.liPhys1">金手指是否有氧化痕迹、划痕、烧灼点</li>
+<li data-i18n="art.gpudrop.liPhys2">插槽内是否有异物或簧片变形</li>
+<li data-i18n="art.gpudrop.liPhys3">散热器是否积尘导致局部过热降频</li>
+</ul>
+
+<p data-i18n="art.gpudrop.psxm">SXM 卡需返厂或送检，因为需要专用工装拆卸。</p>
+
+<h3 data-i18n="art.gpudrop.h3l5">第5层：送修判断</h3>
+
+<p data-i18n="art.gpudrop.psend">满足以下任一条，建议送修：</p>
+
+<ul>
+<li data-i18n="art.gpudrop.liSend1">交换法确认是卡本身故障</li>
+<li data-i18n="art.gpudrop.liSend2">XID 报 13 / 48（显存确认错误）</li>
+<li data-i18n="art.gpudrop.liSend3">XID 报 74（NVLink错误）且排除线缆</li>
+<li data-i18n="art.gpudrop.liSend4">一周内掉卡两次以上</li>
+<li data-i18n="art.gpudrop.liSend5">底板多插槽异常</li>
+</ul>
+
+<h2 data-i18n="art.gpudrop.h2why">三、为什么反复掉卡不能拖</h2>
+
+<p data-i18n="art.gpudrop.pcost">掉卡反复出现的代价常被低估：</p>
+
+<table>
+<tr><th data-i18n="art.gpudrop.impactTh1">影响</th><th data-i18n="art.gpudrop.impactTh2">说明</th></tr>
+<tr><td data-i18n-html="art.gpudrop.impactR1c1"><strong>训练任务中断</strong></td><td data-i18n="art.gpudrop.impactR1c2">分布式训练掉一卡常需整体回滚checkpoint，浪费数小时到数天算力</td></tr>
+<tr><td data-i18n-html="art.gpudrop.impactR2c1"><strong>故障扩散</strong></td><td data-i18n="art.gpudrop.impactR2c2">底板虚焊点会因电流反复冲击持续扩大，从单槽问题演变为多槽</td></tr>
+<tr><td data-i18n-html="art.gpudrop.impactR3c1"><strong>连带损伤</strong></td><td data-i18n="art.gpudrop.impactR3c2">供电异常可能连累相邻卡，一卡故障变成一批故障</td></tr>
+</table>
+
+<p data-i18n-html="art.gpudrop.pexp">实践中的经验数据：<strong>出现反复掉卡的服务器，若一个月内不处理，后续维修成本平均上升到早期处理的三倍左右</strong>——因为故障已从单点扩散。</p>
+
+<h2 data-i18n="art.gpudrop.h2prev">四、日常预防</h2>
+
+<ul>
+<li data-i18n-html="art.gpudrop.liPrev1"><strong>监控 XID</strong>：把 dmesg 里的 XID 日志接入监控告警，比等掉卡再处理主动得多</li>
+<li data-i18n-html="art.gpudrop.liPrev2"><strong>记录温度</strong>：长期高温是焊点老化的主要原因，机房温度与风道要定期检查</li>
+<li data-i18n-html="art.gpudrop.liPrev3"><strong>定期巡检</strong>：季度级别的物理检查（积尘、风扇转速、线缆松动）</li>
+<li data-i18n-html="art.gpudrop.liPrev4"><strong>ECC 统计</strong>：定期查 <code>nvidia-smi -q | grep -A5 "ECC Errors"</code>，ECC错误上升是显存老化的早期信号</li>
+</ul>
+
+<div class="cta">
+<h3 data-i18n="art.gpudrop.ctaTitle">GPU 掉卡需要检修？</h3>
+<p data-i18n="art.gpudrop.ctaSub">NVSwitch链路重建 · 底板BGA加焊 · 8卡全通验证 · 全国28城上门</p>
+<a href="https://jxdoy.com/#contact" data-i18n="btn.contact">立即咨询</a>
+</div>
+
+<footer>
+<span data-i18n="art.gpudrop.footText">杭州九旭 · 英伟达GPU二手交易与芯片级维修</span><br>
+<a href="https://jxdoy.com/" data-i18n="footer.backHome">返回首页</a> · <a href="/blog/" data-i18n="footer.kb">技术知识库</a><br><span class="blog-contact-line"><span data-i18n="contact.phone">电话</span> +86 13325714313 · <span data-i18n="contact.wechat">微信</span> 13325714313 <button type="button" class="copy-btn" data-copy="13325714313" data-done-zh="已复制" data-done-en="Copied" data-i18n="contact.copy" onclick="jxCopy(this)">复制</button> · <span data-i18n="contact.whatsapp">WhatsApp</span> <a href="https://wa.me/8613325714313" target="_blank" rel="noopener">+86 13325714313</a> · <span data-i18n="contact.email">邮箱</span> <a href="mailto:xjhua188@gmail.com">xjhua188@gmail.com</a></span>
+</footer>
+
+</div>
+<script src="../js/i18n.js"></script>
+<script>
+i18n.register({
+  'meta.title': { zh:'GPU掉卡/不识别故障排查手册 | 杭州九旭', en:'GPU Drop-off / Not Detected Troubleshooting Guide | Hangzhou Jiuxu' },
+  'art.gpudrop.crumbHome': { zh:'首页', en:'Home' },
+  'art.gpudrop.crumbCat': { zh:'故障诊断', en:'Troubleshooting' },
+  'art.gpudrop.h1': { zh:'GPU掉卡/不识别故障排查手册', en:'GPU Drop-off / Not Detected Troubleshooting Guide' },
+  'art.gpudrop.meta': { zh:'杭州九旭技术团队 · 2026-10-14 · 阅读约7分钟', en:'Hangzhou Jiuxu Tech Team · 2026-10-14 · ~7 min read' },
+  'art.gpudrop.lead': { zh:'服务器跑着训练任务，突然8卡变7卡——这是运维最头疼的场景之一。掉卡可能只是驱动抽风，也可能是底板焊点已经开裂。<strong>这篇手册给你一条从软件到硬件的五层排查路径</strong>，帮你判断该重启还是该送修。', en:'A training job is running on the server and suddenly 8 GPUs become 7 — one of the worst scenarios for an ops team. The drop-off may be just a driver glitch, or it may be a cracked solder joint on the baseboard. <strong>This guide gives you a five-level troubleshooting path, from software to hardware</strong>, to help you decide whether to reboot or send the hardware in for repair.' },
+  'art.gpudrop.h2cause': { zh:'一、掉卡的成因分布', en:'1. Root-Cause Distribution of GPU Drop-off' },
+  'art.gpudrop.pstats': { zh:'基于我们处理过的服务器GPU故障案例统计：', en:'Based on statistics from the server GPU failure cases we have handled:' },
+  'art.gpudrop.causeTh1': { zh:'成因层级', en:'Cause Category' },
+  'art.gpudrop.causeTh2': { zh:'占比', en:'Share' },
+  'art.gpudrop.causeTh3': { zh:'典型表现', en:'Typical Symptoms' },
+  'art.gpudrop.causeR1c1': { zh:'<strong>NVSwitch / NVLink 链路</strong>', en:'<strong>NVSwitch / NVLink Link</strong>' },
+  'art.gpudrop.causeR1c2': { zh:'约 40%', en:'About 40%' },
+  'art.gpudrop.causeR1c3': { zh:'多卡环境，伴随拓扑报错', en:'Multi-GPU setups, with topology errors' },
+  'art.gpudrop.causeR2c1': { zh:'<strong>GPU卡自身硬件故障</strong>', en:'<strong>GPU Hardware Failure</strong>' },
+  'art.gpudrop.causeR2c2': { zh:'约 30%', en:'About 30%' },
+  'art.gpudrop.causeR2c3': { zh:'该卡单独异常，其他卡正常', en:'Only this card fails; the others are normal' },
+  'art.gpudrop.causeR3c1': { zh:'<strong>底板插槽 / 金手指氧化</strong>', en:'<strong>Baseboard Slot / Gold-Finger Oxidation</strong>' },
+  'art.gpudrop.causeR3c2': { zh:'约 20%', en:'About 20%' },
+  'art.gpudrop.causeR3c3': { zh:'接触不良，重启偶发恢复', en:'Poor contact; occasionally recovers after reboot' },
+  'art.gpudrop.causeR4c1': { zh:'<strong>驱动 / BIOS 配置</strong>', en:'<strong>Driver / BIOS Configuration</strong>' },
+  'art.gpudrop.causeR4c2': { zh:'约 10%', en:'About 10%' },
+  'art.gpudrop.causeR4c3': { zh:'重启恢复，更新驱动可解', en:'Recovers after reboot; fixed by a driver update' },
+  'art.gpudrop.pnote': { zh:'注意：<strong>软件层问题只占10%</strong>，所以"重启试试"能解决的比例并不高。反复重启只是拖延。', en:'Note: <strong>software-level issues account for only 10%</strong>, so "just reboot and see" fixes only a small share of cases. Repeated reboots only delay the inevitable.' },
+  'art.gpudrop.h2path': { zh:'二、五层排查路径', en:'2. Five-Level Troubleshooting Path' },
+  'art.gpudrop.h3l1': { zh:'第1层：确认现象与报错', en:'Level 1: Confirm the Symptom and Errors' },
+  'art.gpudrop.pre1': { zh:'# 看当前识别到几张卡', en:'# Check how many GPUs are detected' },
+  'art.gpudrop.pre2': { zh:'# 查看是否有XID错误', en:'# Check for XID errors' },
+  'art.gpudrop.pre3': { zh:'# 查内核日志', en:'# Check kernel logs' },
+  'art.gpudrop.pxid': { zh:'重点记录<strong>XID 错误码</strong>，这是NVIDIA定义的标准故障分类，直接指向问题性质：', en:'Pay close attention to <strong>XID error codes</strong> — NVIDIA\'s standard fault classification, which points directly at the nature of the problem:' },
+  'art.gpudrop.xidTh2': { zh:'含义', en:'Meaning' },
+  'art.gpudrop.xidTh3': { zh:'倾向', en:'Likely Cause' },
+  'art.gpudrop.xidR1c2': { zh:'显存相关错误', en:'VRAM-related error' },
+  'art.gpudrop.xidR1c3': { zh:'显存颗粒故障', en:'Faulty VRAM chip' },
+  'art.gpudrop.xidR2c2': { zh:'GPU内存页错误', en:'GPU memory page fault' },
+  'art.gpudrop.xidR2c3': { zh:'显存或驱动', en:'VRAM or driver' },
+  'art.gpudrop.xidR3c2': { zh:'双重比特错误（ECC）', en:'Double-bit error (ECC)' },
+  'art.gpudrop.xidR3c3': { zh:'显存颗粒确认故障', en:'Confirmed VRAM chip failure' },
+  'art.gpudrop.xidR4c2': { zh:'NVLink错误', en:'NVLink error' },
+  'art.gpudrop.xidR4c3': { zh:'链路或NVSwitch', en:'Link or NVSwitch' },
+  'art.gpudrop.xidR5c2': { zh:'GPU已掉线', en:'GPU has fallen off the bus' },
+  'art.gpudrop.xidR5c3': { zh:'硬件掉卡', en:'Hardware drop-off' },
+  'art.gpudrop.xidR6c2': { zh:'GSP错误超时', en:'GSP error timeout' },
+  'art.gpudrop.xidR6c3': { zh:'固件或硬件', en:'Firmware or hardware' },
+  'art.gpudrop.h3l2': { zh:'第2层：重启与驱动验证', en:'Level 2: Reboot and Driver Validation' },
+  'art.gpudrop.preboot': { zh:'重启后观察：', en:'Observe after a reboot:' },
+  'art.gpudrop.liRec1': { zh:'<strong>恢复且不再复发</strong> → 链路协商或驱动问题，记录观察', en:'<strong>Recovers and does not recur</strong> → link negotiation or driver issue; log it and keep watching' },
+  'art.gpudrop.liRec2': { zh:'<strong>恢复但很快再次掉</strong> → 硬件隐患，继续往下查', en:'<strong>Recovers but drops again soon</strong> → latent hardware fault; continue below' },
+  'art.gpudrop.liRec3': { zh:'<strong>重启后仍不识别</strong> → 硬件故障，直接进入第4层', en:'<strong>Still not detected after reboot</strong> → hardware failure; jump straight to Level 4' },
+  'art.gpudrop.h3l3': { zh:'第3层：交换法定位（最关键一步）', en:'Level 3: Swap Test (The Most Critical Step)' },
+  'art.gpudrop.pswap': { zh:'这是判断"卡坏还是板坏"最有效的方法：', en:'This is the most effective way to tell a bad card from a bad board:' },
+  'art.gpudrop.olSwap1': { zh:'把疑似故障卡换到已知正常的插槽', en:'Move the suspect card to a known-good slot' },
+  'art.gpudrop.olSwap2': { zh:'把已知正常的卡换到原故障插槽', en:'Move a known-good card into the suspect slot' },
+  'art.gpudrop.olSwap3': { zh:'观察结果', en:'Observe the result' },
+  'art.gpudrop.swapTh1': { zh:'结果', en:'Result' },
+  'art.gpudrop.swapTh2': { zh:'结论', en:'Conclusion' },
+  'art.gpudrop.swapR1c1': { zh:'卡换到哪都不认', en:'Card is not detected in any slot' },
+  'art.gpudrop.swapR1c2': { zh:'<strong>卡本身故障</strong>', en:'<strong>The card itself is faulty</strong>' },
+  'art.gpudrop.swapR2c1': { zh:'卡换位置正常，正常卡换到原槽异常', en:'Card works in the new slot, but the good card fails in the old slot' },
+  'art.gpudrop.swapR2c2': { zh:'<strong>插槽或底板故障</strong>', en:'<strong>Slot or baseboard fault</strong>' },
+  'art.gpudrop.swapR3c1': { zh:'两张卡都出现异常', en:'Both cards show problems' },
+  'art.gpudrop.swapR3c2': { zh:'<strong>底板 / NVSwitch 问题</strong>', en:'<strong>Baseboard / NVSwitch issue</strong>' },
+  'art.gpudrop.warnSxm': { zh:'<strong>SXM 封装的卡无法直接交换</strong>（如A100/H100 SXM版本），此时应观察报错特征：单卡异常偏向卡故障，多卡同时异常更可能是底板或NVSwitch。', en:'<strong>SXM-module GPUs cannot be swapped directly</strong> (e.g. A100/H100 SXM versions). In that case, judge by the error pattern: a single abnormal card points to the card itself, while multiple cards failing at once points more likely to the baseboard or NVSwitch.' },
+  'art.gpudrop.h3l4': { zh:'第4层：物理检查', en:'Level 4: Physical Inspection' },
+  'art.gpudrop.ppcie': { zh:'PCIe 卡可检查：', en:'For PCIe cards, inspect:' },
+  'art.gpudrop.liPhys1': { zh:'金手指是否有氧化痕迹、划痕、烧灼点', en:'Gold fingers for oxidation marks, scratches, or burn spots' },
+  'art.gpudrop.liPhys2': { zh:'插槽内是否有异物或簧片变形', en:'Slot interior for foreign objects or deformed contact springs' },
+  'art.gpudrop.liPhys3': { zh:'散热器是否积尘导致局部过热降频', en:'Heatsink dust buildup causing local overheating and throttling' },
+  'art.gpudrop.psxm': { zh:'SXM 卡需返厂或送检，因为需要专用工装拆卸。', en:'SXM modules must go back to the factory or a lab, since specialized tooling is required to remove them.' },
+  'art.gpudrop.h3l5': { zh:'第5层：送修判断', en:'Level 5: When to Send It In' },
+  'art.gpudrop.psend': { zh:'满足以下任一条，建议送修：', en:'We recommend sending it in for repair if any of the following applies:' },
+  'art.gpudrop.liSend1': { zh:'交换法确认是卡本身故障', en:'Swap test confirms the card itself is faulty' },
+  'art.gpudrop.liSend2': { zh:'XID 报 13 / 48（显存确认错误）', en:'XID 13 / 48 reported (confirmed VRAM errors)' },
+  'art.gpudrop.liSend3': { zh:'XID 报 74（NVLink错误）且排除线缆', en:'XID 74 reported (NVLink error) with cables ruled out' },
+  'art.gpudrop.liSend4': { zh:'一周内掉卡两次以上', en:'Two or more drop-offs within a week' },
+  'art.gpudrop.liSend5': { zh:'底板多插槽异常', en:'Multiple failing slots on the baseboard' },
+  'art.gpudrop.h2why': { zh:'三、为什么反复掉卡不能拖', en:'3. Why Repeated Drop-offs Must Not Be Ignored' },
+  'art.gpudrop.pcost': { zh:'掉卡反复出现的代价常被低估：', en:'The cost of recurring drop-offs is often underestimated:' },
+  'art.gpudrop.impactTh1': { zh:'影响', en:'Impact' },
+  'art.gpudrop.impactTh2': { zh:'说明', en:'Details' },
+  'art.gpudrop.impactR1c1': { zh:'<strong>训练任务中断</strong>', en:'<strong>Training interruptions</strong>' },
+  'art.gpudrop.impactR1c2': { zh:'分布式训练掉一卡常需整体回滚checkpoint，浪费数小时到数天算力', en:'Losing one GPU in distributed training often forces a full checkpoint rollback, wasting hours to days of compute' },
+  'art.gpudrop.impactR2c1': { zh:'<strong>故障扩散</strong>', en:'<strong>Failure spread</strong>' },
+  'art.gpudrop.impactR2c2': { zh:'底板虚焊点会因电流反复冲击持续扩大，从单槽问题演变为多槽', en:'Cold solder joints on the baseboard keep growing under repeated current stress, spreading from a single slot to many' },
+  'art.gpudrop.impactR3c1': { zh:'<strong>连带损伤</strong>', en:'<strong>Collateral damage</strong>' },
+  'art.gpudrop.impactR3c2': { zh:'供电异常可能连累相邻卡，一卡故障变成一批故障', en:'Power anomalies can take neighboring cards down with them, turning one failure into a batch failure' },
+  'art.gpudrop.pexp': { zh:'实践中的经验数据：<strong>出现反复掉卡的服务器，若一个月内不处理，后续维修成本平均上升到早期处理的三倍左右</strong>——因为故障已从单点扩散。', en:'Field data: <strong>for servers with recurring drop-offs left untreated for a month, repair costs rise to about three times the early-intervention cost</strong> — because the fault has spread beyond a single point.' },
+  'art.gpudrop.h2prev': { zh:'四、日常预防', en:'4. Routine Prevention' },
+  'art.gpudrop.liPrev1': { zh:'<strong>监控 XID</strong>：把 dmesg 里的 XID 日志接入监控告警，比等掉卡再处理主动得多', en:'<strong>Monitor XID</strong>: feed XID logs from dmesg into your monitoring and alerting — far more proactive than waiting for drop-offs' },
+  'art.gpudrop.liPrev2': { zh:'<strong>记录温度</strong>：长期高温是焊点老化的主要原因，机房温度与风道要定期检查', en:'<strong>Log temperatures</strong>: sustained high heat is the main cause of solder-joint aging — check room temperature and airflow regularly' },
+  'art.gpudrop.liPrev3': { zh:'<strong>定期巡检</strong>：季度级别的物理检查（积尘、风扇转速、线缆松动）', en:'<strong>Regular inspections</strong>: quarterly physical checks (dust, fan speed, loose cables)' },
+  'art.gpudrop.liPrev4': { zh:'<strong>ECC 统计</strong>：定期查 <code>nvidia-smi -q | grep -A5 "ECC Errors"</code>，ECC错误上升是显存老化的早期信号', en:'<strong>ECC statistics</strong>: check <code>nvidia-smi -q | grep -A5 "ECC Errors"</code> regularly — rising ECC errors are an early sign of VRAM aging' },
+  'art.gpudrop.ctaTitle': { zh:'GPU 掉卡需要检修？', en:'GPU Drop-off Needing Repair?' },
+  'art.gpudrop.ctaSub': { zh:'NVSwitch链路重建 · 底板BGA加焊 · 8卡全通验证 · 全国28城上门', en:'NVSwitch link rebuild · Baseboard BGA re-soldering · 8-GPU full-pass validation · On-site service in 28 cities' },
+  'art.gpudrop.footText': { zh:'杭州九旭 · 英伟达GPU二手交易与芯片级维修', en:'Hangzhou Jiuxu · Pre-Owned NVIDIA GPU Trading & Chip-Level Repair' }
+});
+</script>
+<script src="https://lead-bot.xjhua188.workers.dev/widget.js?site=jxdoy" defer></script>
+</body>
+</html>

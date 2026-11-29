@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<title data-i18n="meta.title">矿卡识别方法与避坑指南 | 杭州九旭</title>
+<meta name="description" content="外观、BIOS、显存品牌、风扇磨损、PCB变色——五个维度识别矿卡。附具体判断标准和常见话术拆解，避开低价高配陷阱。">
+<meta name="keywords" content="矿卡识别,矿卡怎么辨别,翻新显卡,二手显卡避坑,矿卡特征">
+<link rel="canonical" href="https://jxdoy.com/blog/mining-card-identification">
+<meta property="og:type" content="article">
+<meta property="og:title" content="矿卡识别方法与避坑指南">
+<meta property="og:url" content="https://jxdoy.com/blog/mining-card-identification">
+<meta property="og:locale" content="zh_CN">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "矿卡识别方法与避坑指南",
+  "description": "五个维度识别矿卡的具体判断标准，含常见话术拆解与验机建议。",
+  "datePublished": "2026-10-14",
+  "dateModified": "2026-10-14",
+  "author": { "@type": "Organization", "name": "杭州九旭", "url": "https://jxdoy.com" },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://jxdoy.com/#organization",
+    "name": "杭州九旭",
+    "logo": { "@type": "ImageObject", "url": "https://jxdoy.com/assets/images/logo.svg" }
+  },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://jxdoy.com/blog/mining-card-identification" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "矿卡是不是不能买？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不是绝对不能买，但必须清楚两点：一是矿卡的核心与显存长期处于高负载高温状态，寿命折损明显，剩余可用年限可能只有正常卡的一半；二是矿卡的故障率显著更高，尤其是显存故障。如果价格确实足够低（低于正常二手价40%以上）且能接受风险，可以作为低价值场景的备选，但不建议用于生产环境或承载关键任务。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "怎么通过BIOS判断是不是矿卡？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "矿卡常被刷入修改过的BIOS以降低功耗、调整风扇策略或提升显存时序。判断方法：用GPU-Z的BIOS版本与官方同型号BIOS对比，版本号异常或子厂商ID不匹配即为刷过；另外矿用BIOS常见特征是风扇策略激进（低负载即满转）或功耗墙被解锁到异常值。刷过BIOS的卡一旦刷回官方BIOS可能出现兼容问题，恢复原状有风险。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "价格低多少可以怀疑是矿卡？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "参考基准是同型号正常二手卡的市场价格。如果报价低于正常二手价30%-40%以上，且卖家无法提供合理的低价理由（如无保、批量、有轻微外观瑕疵），应高度怀疑是矿卡或翻新卡。尤其注意'低价+话术催促'的组合，这是典型风险信号。"
+      }
+    }
+  ]
+}
+</script>
+
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #0a0a0f; color: #e0e0ec; font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; line-height: 1.85; padding: 104px 20px 40px; }
+.wrap { max-width: 780px; margin: 0 auto; }
+.breadcrumb { font-size: 14px; color: #7a7a90; margin-bottom: 24px; }
+.breadcrumb a { color: #5b9dff; text-decoration: none; }
+h1 { font-size: 30px; font-weight: 700; color: #fff; margin-bottom: 14px; line-height: 1.4; }
+.meta { color: #606078; font-size: 14px; margin-bottom: 32px; padding-bottom: 20px; border-bottom: 1px solid #1e1e2e; }
+h2 { font-size: 22px; color: #fff; margin: 40px 0 16px; padding-left: 12px; border-left: 3px solid #5b9dff; }
+h3 { font-size: 18px; color: #d0d0e0; margin: 28px 0 12px; }
+p { margin-bottom: 16px; color: #c0c0d0; }
+ul, ol { margin: 0 0 20px 24px; color: #c0c0d0; }
+li { margin-bottom: 8px; }
+table { width: 100%; border-collapse: collapse; margin: 20px 0 28px; font-size: 15px; }
+th { background: #16161f; color: #fff; text-align: left; padding: 12px 14px; border: 1px solid #24243a; font-weight: 600; }
+td { padding: 12px 14px; border: 1px solid #24243a; color: #c0c0d0; }
+tr:nth-child(even) td { background: #10101a; }
+strong { color: #fff; }
+.warn { background: #1a1410; border-left: 3px solid #ff9d4d; padding: 16px 18px; margin: 24px 0; border-radius: 6px; color: #e0c0a0; font-size: 15px; }
+.quote { background:#12121c; border-left:3px solid #a06dff; padding:16px 18px; margin:20px 0; border-radius:6px; color:#c8b8e8; font-size:15px; font-style:italic; }
+.cta { margin-top: 48px; padding: 28px; background: linear-gradient(135deg,#12121c,#1a1a2e); border: 1px solid #2a2a3e; border-radius: 12px; text-align: center; }
+.cta h3 { margin-top: 0; color: #fff; }
+.cta p { color: #9090a8; font-size: 15px; }
+.cta a { display: inline-block; background: #5b9dff; color: #0a0a0f; padding: 12px 32px; border-radius: 8px; text-decoration: none; font-weight: 600; }
+footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid #1e1e2e; color: #606078; font-size: 14px; text-align: center; }
+footer a { color: #5b9dff; text-decoration: none; }
+</style>
+<link rel="stylesheet" href="../css/layout.css">
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GLPMJ9Z9G1"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-GLPMJ9Z9G1', { anonymize_ip: true });
+</script>
+<!-- End Google Analytics 4 -->
+<!-- Microsoft Clarity -->
+<script type="text/javascript">
+(function(c,l,a,r,i,t,y){
+  c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+  t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+  y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(window, document, "clarity", "script", "zc05idord1");
+</script>
+<!-- End Microsoft Clarity -->
+</head>
+<body>
+<!-- 全局导航（根 Layout）：js/layout.js 注入 -->
+<script src="../js/layout.js"></script>
+<div class="wrap">
+
+<div class="breadcrumb"><a href="https://jxdoy.com/" data-i18n="art.mining.bc.home">首页</a> › <a href="/blog/" data-i18n="footer.kb">技术知识库</a> › <span data-i18n="art.mining.bc.tag">风险识别</span></div>
+
+<h1 data-i18n="art.mining.h1">矿卡识别方法与避坑指南</h1>
+<div class="meta" data-i18n="art.mining.meta">杭州九旭技术团队 · 2026-10-14 · 阅读约7分钟</div>
+
+<p data-i18n-html="art.mining.lead">矿卡不是"便宜一点"的问题，而是"寿命大概只剩一半"的问题。判断一张卡是否挖过矿<strong>没有100%确定的方法</strong>，但有五个维度可以交叉印证，把风险降到可接受的水平。</p>
+
+<h2 data-i18n="art.mining.h2.1">一、先理解矿卡为什么是问题</h2>
+
+<p data-i18n="art.mining.p1">矿卡指长期用于加密货币挖矿的显卡。挖矿的特点是：</p>
+
+<table>
+<tr><th data-i18n="art.mining.t1.th1">特征</th><th data-i18n="art.mining.t1.th2">对硬件的影响</th></tr>
+<tr><td><strong data-i18n="art.mining.t1.r1c1">24小时不间断满载</strong></td><td data-i18n="art.mining.t1.r1c2">核心与显存持续高温，电子迁移加速</td></tr>
+<tr><td><strong data-i18n="art.mining.t1.r2c1">显存负荷极重</strong></td><td data-i18n="art.mining.t1.r2c2">挖矿主要吃显存带宽，显存颗粒损耗最快</td></tr>
+<tr><td><strong data-i18n="art.mining.t1.r3c1">散热环境差</strong></td><td data-i18n="art.mining.t1.r3c2">矿场为压缩成本往往散热不足，长期高温运行</td></tr>
+<tr><td><strong data-i18n="art.mining.t1.r4c1">风扇长期满转</strong></td><td data-i18n="art.mining.t1.r4c2">风扇轴承寿命消耗殆尽</td></tr>
+</table>
+
+<p data-i18n-html="art.mining.p2">换算成实际体验：一张跑了两年矿的卡，<strong>剩余寿命可能只有正常使用一年卡的一半</strong>。而最常出问题的正是显存——这也是维修成本较高的部分。</p>
+
+<h2 data-i18n="art.mining.h2.2">二、五个维度的识别方法</h2>
+
+<h3 data-i18n="art.mining.h3.1">维度1：PCB 变色（最直观）</h3>
+
+<p data-i18n="art.mining.p3">把卡翻过来看背面，重点看核心对应的区域：</p>
+
+<table>
+<tr><th data-i18n="art.mining.t2.th1">现象</th><th data-i18n="art.mining.t2.th2">说明</th></tr>
+<tr><td data-i18n="art.mining.t2.r1c1">PCB 微微发黄</td><td data-i18n="art.mining.t2.r1c2">轻度高温痕迹，可能是长时间高负载</td></tr>
+<tr><td data-i18n="art.mining.t2.r2c1">PCB 明显发黄发褐</td><td data-i18n="art.mining.t2.r2c2">长期高温，矿卡概率高</td></tr>
+<tr><td data-i18n="art.mining.t2.r3c1">核心背面区域颜色明显深于其他区域</td><td data-i18n="art.mining.t2.r3c2">该区域长期高热，特征性强</td></tr>
+</table>
+
+<p data-i18n="art.mining.p4">注意：正常游戏卡也会有轻微发黄，但矿卡的颜色更深、范围更集中在核心区。</p>
+
+<h3 data-i18n="art.mining.h3.2">维度2：显存颗粒与焊点</h3>
+
+<p data-i18n="art.mining.p5">用放大镜或手机微距观察显存颗粒周围：</p>
+
+<ul>
+<li data-i18n-html="art.mining.ul1.li1"><strong>助焊剂残留</strong>：白色或黄色残留物，说明近期有焊接操作</li>
+<li data-i18n-html="art.mining.ul1.li2"><strong>焊点光泽不均</strong>：原厂焊点应光亮一致，二次焊接的部分会偏暗或有氧化</li>
+<li data-i18n-html="art.mining.ul1.li3"><strong>颗粒批次混杂</strong>：同卡上显存品牌或批次不一致 → 换过显存</li>
+</ul>
+
+<div class="warn" data-i18n-html="art.mining.warn1">
+<strong>需要区分两种"修过"：</strong>换过显存可能是矿卡（显存先坏），也可能是正规维修。关键看是否有维修记录、是否能提供维修报告。无记录且焊点可疑的，按矿卡对待。
+</div>
+
+<h3 data-i18n="art.mining.h3.3">维度3：BIOS 版本核对</h3>
+
+<p data-i18n="art.mining.p6">矿卡常被刷入修改过的BIOS，用于降功耗或调时序：</p>
+
+<ul>
+<li data-i18n="art.mining.ul2.li1">用 GPU-Z 的 BIOS 版本号 与 官方同型号BIOS 对比</li>
+<li data-i18n="art.mining.ul2.li2">查看子厂商ID（Subvendor ID）是否与品牌一致</li>
+<li data-i18n="art.mining.ul2.li3">观察异常特征：低负载即风扇满转（矿用风扇策略）、功耗墙被解锁到异常值</li>
+</ul>
+
+<p data-i18n-html="art.mining.p7"><strong>刷过BIOS的卡还有一个隐患</strong>：刷回官方BIOS可能不稳定，因为矿用BIOS可能配合了硬改（如调整供电反馈电阻）。</p>
+
+<h3 data-i18n="art.mining.h3.4">维度4：风扇与散热器</h3>
+
+<table>
+<tr><th data-i18n="art.mining.t3.th1">检查项</th><th data-i18n="art.mining.t3.th2">矿卡特征</th></tr>
+<tr><td data-i18n="art.mining.t3.r1c1">轴承旷量</td><td data-i18n="art.mining.t3.r1c2">用手拨动扇叶，有明显松动或异响</td></tr>
+<tr><td data-i18n="art.mining.t3.r2c1">积灰厚度</td><td data-i18n="art.mining.t3.r2c2">扇叶间积灰厚且结块（矿场环境通常潮湿多尘）</td></tr>
+<tr><td data-i18n="art.mining.t3.r3c1">导热硅脂状态</td><td data-i18n="art.mining.t3.r3c2">已干裂硬化（说明从未更换，且长期高温）</td></tr>
+<tr><td data-i18n="art.mining.t3.r4c1">散热片氧化</td><td data-i18n="art.mining.t3.r4c2">铝鳍片氧化发白</td></tr>
+</table>
+
+<h3 data-i18n="art.mining.h3.5">维度5：SN 码与生产日期</h3>
+
+<p data-i18n="art.mining.p8">这一步能验证前面所有观察：</p>
+
+<ol>
+<li data-i18n="art.mining.ol1.li1">查厂商数据库：保修状态、生产日期、是否在册</li>
+<li data-i18n="art.mining.ol1.li2">对比生产日期与外观磨损程度是否匹配</li>
+<li data-i18n="art.mining.ol1.li3">若卡是两三年前生产、外观却"崭新"，说明被清洗翻新过</li>
+</ol>
+
+<h2 data-i18n="art.mining.h2.3">三、常见话术拆解</h2>
+
+<div class="quote" data-i18n="art.mining.q1">"个人自用，只打游戏，平时很少开机"</div>
+<p data-i18n="art.mining.p9">需要印证：SN生产日期是否在矿潮期间（显卡大涨价的时期往往对应矿潮）、PCB是否发黄、风扇积灰是否厚。三个都不符合才是真的。</p>
+
+<div class="quote" data-i18n="art.mining.q2">"跑分低是因为散热不好，换个硅脂就好了"</div>
+<p data-i18n-html="art.mining.p10">这句话<strong>大概率是掩饰</strong>。散热差导致的降频，在烤机时表现为温度高、频率低；而硬件降频（如显存通道失效）表现为<strong>功耗上不去</strong>。让卖家在烤机时把功耗数据拿出来，一看便知。</p>
+
+<div class="quote" data-i18n="art.mining.q3">"急着用钱，今天定给你再便宜点"</div>
+<p data-i18n-html="art.mining.p11">典型的催促话术。正规卖家不怕验货、不怕等。<strong>越催越要慢。</strong></p>
+
+<div class="quote" data-i18n="art.mining.q4">"没有原包装和发票，所以便宜"</div>
+<p data-i18n="art.mining.p12">无票确实会降价，但这是个好借口——因为无法通过SN查询保修状态。此时必须要求现场完整验机（GPU-Z + 烤机 + 显存测试），一项都不能省。</p>
+
+<h2 data-i18n="art.mining.h2.4">四、价格判断基准</h2>
+
+<p data-i18n="art.mining.p13">低于正常二手价多少值得怀疑：</p>
+
+<table>
+<tr><th data-i18n="art.mining.t4.th1">价差幅度</th><th data-i18n="art.mining.t4.th2">判断</th></tr>
+<tr><td data-i18n="art.mining.t4.r1c1">低于 15% 以内</td><td data-i18n="art.mining.t4.r1c2">正常，正常折价</td></tr>
+<tr><td data-i18n="art.mining.t4.r2c1">低 15% - 30%</td><td data-i18n="art.mining.t4.r2c2">需要合理解释（无票、轻微瑕疵、批量）</td></tr>
+<tr><td><strong data-i18n="art.mining.t4.r3c1">低 30% - 40%</strong></td><td><strong data-i18n="art.mining.t4.r3c2">高度怀疑矿卡或翻新</strong></td></tr>
+<tr><td data-i18n="art.mining.t4.r4c1">低 40% 以上</td><td data-i18n="art.mining.t4.r4c2">基本可判断有问题，除非有充分证据</td></tr>
+</table>
+
+<h2 data-i18n="art.mining.h2.5">五、我们的做法</h2>
+
+<p data-i18n="art.mining.p14">杭州九旭在回收与销货环节执行统一标准：</p>
+
+<ul>
+<li data-i18n-html="art.mining.ul3.li1">每张卡做 <strong>128项指标检测</strong>，显存错误一票否决</li>
+<li data-i18n-html="art.mining.ul3.li2">提供 <strong>高清实拍图 + SN码</strong>，支持买家自行查询保修状态</li>
+<li data-i18n="art.mining.ul3.li3">明确标注成色等级，不隐瞒历史</li>
+<li data-i18n="art.mining.ul3.li4">矿卡与正常卡分渠道处理，不做混售</li>
+</ul>
+
+<div class="cta">
+<h3 data-i18n="art.mining.cta.h3">想买有检测报告的二手GPU？</h3>
+<p data-i18n="art.mining.cta.p">GPU-Z + FurMark + 3DMark 三重检测 · 附报告 · SN可查 · 30天质保</p>
+<a href="https://jxdoy.com/product" data-i18n="hero.browse">浏览产品</a>
+</div>
+
+<footer>
+<span data-i18n="art.mining.footer.brand">杭州九旭 · 英伟达GPU二手交易与芯片级维修</span><br>
+<a href="https://jxdoy.com/" data-i18n="footer.backHome">返回首页</a> · <a href="/blog/" data-i18n="footer.kb">技术知识库</a><br><span class="blog-contact-line"><span data-i18n="contact.phone">电话</span> +86 13325714313 · <span data-i18n="contact.wechat">微信</span> 13325714313 <button type="button" class="copy-btn" data-copy="13325714313" data-done-zh="已复制" data-done-en="Copied" data-i18n="contact.copy" onclick="jxCopy(this)">复制</button> · <span data-i18n="contact.whatsapp">WhatsApp</span> <a href="https://wa.me/8613325714313" target="_blank" rel="noopener">+86 13325714313</a> · <span data-i18n="contact.email">邮箱</span> <a href="mailto:xjhua188@gmail.com">xjhua188@gmail.com</a></span>
+</footer>
+
+</div>
+<script src="../js/i18n.js"></script>
+<script>
+i18n.register({
+  'meta.title': { zh:'矿卡识别方法与避坑指南 | 杭州九旭', en:'How to Identify Mining Cards & Avoid Pitfalls | Hangzhou Jiuxu' },
+  'art.mining.bc.home': { zh:'首页', en:'Home' },
+  'art.mining.bc.tag': { zh:'风险识别', en:'Risk Identification' },
+  'art.mining.h1': { zh:'矿卡识别方法与避坑指南', en:'How to Identify Mining Cards and Avoid the Pitfalls' },
+  'art.mining.meta': { zh:'杭州九旭技术团队 · 2026-10-14 · 阅读约7分钟', en:'Hangzhou Jiuxu Tech Team · 2026-10-14 · 7 min read' },
+  'art.mining.lead': { zh:'矿卡不是"便宜一点"的问题，而是"寿命大概只剩一半"的问题。判断一张卡是否挖过矿<strong>没有100%确定的方法</strong>，但有五个维度可以交叉印证，把风险降到可接受的水平。', en:'A mining card is not a "slightly cheaper" deal — it is a "probably only half the life left" problem. There is <strong>no 100% certain method</strong> to tell whether a card has mined, but five dimensions can be cross-checked to bring the risk down to an acceptable level.' },
+  'art.mining.h2.1': { zh:'一、先理解矿卡为什么是问题', en:'1. Why Mining Cards Are a Problem' },
+  'art.mining.p1': { zh:'矿卡指长期用于加密货币挖矿的显卡。挖矿的特点是：', en:'A mining card is a GPU that has been used long-term for cryptocurrency mining. Mining is characterized by:' },
+  'art.mining.t1.th1': { zh:'特征', en:'Characteristic' },
+  'art.mining.t1.th2': { zh:'对硬件的影响', en:'Impact on Hardware' },
+  'art.mining.t1.r1c1': { zh:'24小时不间断满载', en:'24/7 operation at full load' },
+  'art.mining.t1.r1c2': { zh:'核心与显存持续高温，电子迁移加速', en:'Core and VRAM stay hot continuously; electromigration accelerates' },
+  'art.mining.t1.r2c1': { zh:'显存负荷极重', en:'Extremely heavy VRAM load' },
+  'art.mining.t1.r2c2': { zh:'挖矿主要吃显存带宽，显存颗粒损耗最快', en:'Mining is bound by VRAM bandwidth, so memory chips wear out fastest' },
+  'art.mining.t1.r3c1': { zh:'散热环境差', en:'Poor cooling environment' },
+  'art.mining.t1.r3c2': { zh:'矿场为压缩成本往往散热不足，长期高温运行', en:'Mining farms skimp on cooling to cut costs, leaving cards running hot long-term' },
+  'art.mining.t1.r4c1': { zh:'风扇长期满转', en:'Fans at full speed long-term' },
+  'art.mining.t1.r4c2': { zh:'风扇轴承寿命消耗殆尽', en:'Fan bearing life is consumed to exhaustion' },
+  'art.mining.p2': { zh:'换算成实际体验：一张跑了两年矿的卡，<strong>剩余寿命可能只有正常使用一年卡的一半</strong>。而最常出问题的正是显存——这也是维修成本较高的部分。', en:'In practical terms: a card that mined for two years may have <strong>only half the remaining life of a card used normally for one year</strong>. And the part that fails most often is VRAM — which is also the costliest part to repair.' },
+  'art.mining.h2.2': { zh:'二、五个维度的识别方法', en:'2. Identification Methods: Five Dimensions' },
+  'art.mining.h3.1': { zh:'维度1：PCB 变色（最直观）', en:'Dimension 1: PCB Discoloration (Most Obvious)' },
+  'art.mining.p3': { zh:'把卡翻过来看背面，重点看核心对应的区域：', en:'Turn the card over and look at the back, focusing on the area behind the core:' },
+  'art.mining.t2.th1': { zh:'现象', en:'Sign' },
+  'art.mining.t2.th2': { zh:'说明', en:'Interpretation' },
+  'art.mining.t2.r1c1': { zh:'PCB 微微发黄', en:'PCB slightly yellowed' },
+  'art.mining.t2.r1c2': { zh:'轻度高温痕迹，可能是长时间高负载', en:'Mild heat staining; possibly long hours under heavy load' },
+  'art.mining.t2.r2c1': { zh:'PCB 明显发黄发褐', en:'PCB clearly yellowed and browning' },
+  'art.mining.t2.r2c2': { zh:'长期高温，矿卡概率高', en:'Long-term high heat; high probability of a mining card' },
+  'art.mining.t2.r3c1': { zh:'核心背面区域颜色明显深于其他区域', en:'Area behind the core noticeably darker than the rest' },
+  'art.mining.t2.r3c2': { zh:'该区域长期高热，特征性强', en:'That area ran hot long-term — a strong tell' },
+  'art.mining.p4': { zh:'注意：正常游戏卡也会有轻微发黄，但矿卡的颜色更深、范围更集中在核心区。', en:'Note: normal gaming cards yellow slightly too, but on mining cards the discoloration is deeper and concentrated around the core area.' },
+  'art.mining.h3.2': { zh:'维度2：显存颗粒与焊点', en:'Dimension 2: VRAM Chips & Solder Joints' },
+  'art.mining.p5': { zh:'用放大镜或手机微距观察显存颗粒周围：', en:'Use a magnifier or phone macro lens to inspect around the VRAM chips:' },
+  'art.mining.ul1.li1': { zh:'<strong>助焊剂残留</strong>：白色或黄色残留物，说明近期有焊接操作', en:'<strong>Flux residue</strong>: white or yellow residue indicating recent soldering work' },
+  'art.mining.ul1.li2': { zh:'<strong>焊点光泽不均</strong>：原厂焊点应光亮一致，二次焊接的部分会偏暗或有氧化', en:'<strong>Uneven solder luster</strong>: factory joints are bright and uniform; re-soldered areas look dull or oxidized' },
+  'art.mining.ul1.li3': { zh:'<strong>颗粒批次混杂</strong>：同卡上显存品牌或批次不一致 → 换过显存', en:'<strong>Mixed chip batches</strong>: VRAM brand or batch codes differ across one card → the memory has been replaced' },
+  'art.mining.warn1': { zh:'<strong>需要区分两种"修过"：</strong>换过显存可能是矿卡（显存先坏），也可能是正规维修。关键看是否有维修记录、是否能提供维修报告。无记录且焊点可疑的，按矿卡对待。', en:'<strong>Two kinds of "repaired" must be distinguished:</strong> replaced VRAM may mean a mining card (memory fails first), or it may be legitimate repair. The key is whether repair records or a repair report are available. No record plus suspicious joints — treat it as a mining card.' },
+  'art.mining.h3.3': { zh:'维度3：BIOS 版本核对', en:'Dimension 3: BIOS Version Check' },
+  'art.mining.p6': { zh:'矿卡常被刷入修改过的BIOS，用于降功耗或调时序：', en:'Mining cards are often flashed with a modified BIOS to lower power draw or tune timings:' },
+  'art.mining.ul2.li1': { zh:'用 GPU-Z 的 BIOS 版本号 与 官方同型号BIOS 对比', en:'Compare the BIOS version in GPU-Z with the official BIOS for the same model' },
+  'art.mining.ul2.li2': { zh:'查看子厂商ID（Subvendor ID）是否与品牌一致', en:'Check whether the Subvendor ID matches the brand' },
+  'art.mining.ul2.li3': { zh:'观察异常特征：低负载即风扇满转（矿用风扇策略）、功耗墙被解锁到异常值', en:'Watch for anomalies: fans at full speed under light load (mining fan profile), power limit unlocked to abnormal values' },
+  'art.mining.p7': { zh:'<strong>刷过BIOS的卡还有一个隐患</strong>：刷回官方BIOS可能不稳定，因为矿用BIOS可能配合了硬改（如调整供电反馈电阻）。', en:'<strong>A flashed card hides another risk</strong>: flashing back to the official BIOS may be unstable, because mining BIOS is often paired with hardware modifications (such as altered power-sense resistors).' },
+  'art.mining.h3.4': { zh:'维度4：风扇与散热器', en:'Dimension 4: Fans & Heatsink' },
+  'art.mining.t3.th1': { zh:'检查项', en:'Check Item' },
+  'art.mining.t3.th2': { zh:'矿卡特征', en:'Mining Card Tell' },
+  'art.mining.t3.r1c1': { zh:'轴承旷量', en:'Bearing play' },
+  'art.mining.t3.r1c2': { zh:'用手拨动扇叶，有明显松动或异响', en:'Spin the blades by hand: obvious wobble or abnormal noise' },
+  'art.mining.t3.r2c1': { zh:'积灰厚度', en:'Dust buildup' },
+  'art.mining.t3.r2c2': { zh:'扇叶间积灰厚且结块（矿场环境通常潮湿多尘）', en:'Thick, caked dust between the blades (farms are typically humid and dusty)' },
+  'art.mining.t3.r3c1': { zh:'导热硅脂状态', en:'Thermal paste condition' },
+  'art.mining.t3.r3c2': { zh:'已干裂硬化（说明从未更换，且长期高温）', en:'Cracked and hardened (never replaced, long-term high heat)' },
+  'art.mining.t3.r4c1': { zh:'散热片氧化', en:'Heatsink oxidation' },
+  'art.mining.t3.r4c2': { zh:'铝鳍片氧化发白', en:'Aluminum fins oxidized white' },
+  'art.mining.h3.5': { zh:'维度5：SN 码与生产日期', en:'Dimension 5: SN & Manufacture Date' },
+  'art.mining.p8': { zh:'这一步能验证前面所有观察：', en:'This step cross-validates all the observations above:' },
+  'art.mining.ol1.li1': { zh:'查厂商数据库：保修状态、生产日期、是否在册', en:'Check the vendor database: warranty status, manufacture date, whether it is on record' },
+  'art.mining.ol1.li2': { zh:'对比生产日期与外观磨损程度是否匹配', en:'Compare the manufacture date with the degree of visible wear' },
+  'art.mining.ol1.li3': { zh:'若卡是两三年前生产、外观却"崭新"，说明被清洗翻新过', en:'If a card built two or three years ago looks "brand new", it has been cleaned and refurbished' },
+  'art.mining.h2.3': { zh:'三、常见话术拆解', en:'3. Common Sales Pitches, Decoded' },
+  'art.mining.q1': { zh:'"个人自用，只打游戏，平时很少开机"', en:'"Personal use, gaming only, rarely powered on"' },
+  'art.mining.p9': { zh:'需要印证：SN生产日期是否在矿潮期间（显卡大涨价的时期往往对应矿潮）、PCB是否发黄、风扇积灰是否厚。三个都不符合才是真的。', en:'Verify three things: whether the SN manufacture date falls in a mining boom (GPU price surges usually coincide with one), whether the PCB is yellowed, and whether the fans are clogged with dust. Only if none of the three hold is the claim genuine.' },
+  'art.mining.q2': { zh:'"跑分低是因为散热不好，换个硅脂就好了"', en:'"Low scores are just poor cooling — a repaste will fix it"' },
+  'art.mining.p10': { zh:'这句话<strong>大概率是掩饰</strong>。散热差导致的降频，在烤机时表现为温度高、频率低；而硬件降频（如显存通道失效）表现为<strong>功耗上不去</strong>。让卖家在烤机时把功耗数据拿出来，一看便知。', en:'That is <strong>most likely a cover-up</strong>. Throttling caused by poor cooling shows up under stress testing as high temperatures and low clocks; hardware-level throttling (such as a failing VRAM channel) shows up as <strong>power draw that will not ramp up</strong>. Ask the seller to show the power figures during a stress run — it becomes obvious at a glance.' },
+  'art.mining.q3': { zh:'"急着用钱，今天定给你再便宜点"', en:'"I need cash today — commit now and I\'ll take more off"' },
+  'art.mining.p11': { zh:'典型的催促话术。正规卖家不怕验货、不怕等。<strong>越催越要慢。</strong>', en:'A classic pressure tactic. Reputable sellers do not fear inspection or waiting. <strong>The harder they push, the slower you should go.</strong>' },
+  'art.mining.q4': { zh:'"没有原包装和发票，所以便宜"', en:'"No original packaging or invoice, so it\'s cheaper"' },
+  'art.mining.p12': { zh:'无票确实会降价，但这是个好借口——因为无法通过SN查询保修状态。此时必须要求现场完整验机（GPU-Z + 烤机 + 显存测试），一项都不能省。', en:'A missing invoice does reduce the price, but it is also a convenient excuse — since warranty status cannot be checked via the SN. In that case, insist on full on-site testing (GPU-Z + stress test + VRAM test); not a single step may be skipped.' },
+  'art.mining.h2.4': { zh:'四、价格判断基准', en:'4. Price Benchmarks' },
+  'art.mining.p13': { zh:'低于正常二手价多少值得怀疑：', en:'How far below the normal used-market price should raise suspicion:' },
+  'art.mining.t4.th1': { zh:'价差幅度', en:'Discount Range' },
+  'art.mining.t4.th2': { zh:'判断', en:'Verdict' },
+  'art.mining.t4.r1c1': { zh:'低于 15% 以内', en:'Within 15% below market' },
+  'art.mining.t4.r1c2': { zh:'正常，正常折价', en:'Normal — ordinary depreciation' },
+  'art.mining.t4.r2c1': { zh:'低 15% - 30%', en:'15%-30% below market' },
+  'art.mining.t4.r2c2': { zh:'需要合理解释（无票、轻微瑕疵、批量）', en:'Needs a plausible explanation (no invoice, minor cosmetic flaws, bulk sale)' },
+  'art.mining.t4.r3c1': { zh:'低 30% - 40%', en:'30%-40% below market' },
+  'art.mining.t4.r3c2': { zh:'高度怀疑矿卡或翻新', en:'High suspicion of mining card or refurbished' },
+  'art.mining.t4.r4c1': { zh:'低 40% 以上', en:'More than 40% below market' },
+  'art.mining.t4.r4c2': { zh:'基本可判断有问题，除非有充分证据', en:'Almost certainly a problem unless there is solid evidence' },
+  'art.mining.h2.5': { zh:'五、我们的做法', en:'5. How We Do It' },
+  'art.mining.p14': { zh:'杭州九旭在回收与销货环节执行统一标准：', en:'Hangzhou Jiuxu applies a unified standard across buyback and resale:' },
+  'art.mining.ul3.li1': { zh:'每张卡做 <strong>128项指标检测</strong>，显存错误一票否决', en:'Every card undergoes <strong>128-point testing</strong>; any VRAM error is an automatic veto' },
+  'art.mining.ul3.li2': { zh:'提供 <strong>高清实拍图 + SN码</strong>，支持买家自行查询保修状态', en:'We provide <strong>HD photos + SN code</strong>, so buyers can verify warranty status themselves' },
+  'art.mining.ul3.li3': { zh:'明确标注成色等级，不隐瞒历史', en:'Condition grades are clearly labeled; history is never concealed' },
+  'art.mining.ul3.li4': { zh:'矿卡与正常卡分渠道处理，不做混售', en:'Mining cards and normal cards go through separate channels — never mixed' },
+  'art.mining.cta.h3': { zh:'想买有检测报告的二手GPU？', en:'Want a Pre-Owned GPU with a Test Report?' },
+  'art.mining.cta.p': { zh:'GPU-Z + FurMark + 3DMark 三重检测 · 附报告 · SN可查 · 30天质保', en:'GPU-Z + FurMark + 3DMark triple testing · Report included · SN verifiable · 30-day warranty' },
+  'art.mining.footer.brand': { zh:'杭州九旭 · 英伟达GPU二手交易与芯片级维修', en:'Hangzhou Jiuxu · NVIDIA GPU Pre-Owned Trading & Chip-Level Repair' }
+});
+</script>
+<script src="https://lead-bot.xjhua188.workers.dev/widget.js?site=jxdoy" defer></script>
+</body>
+</html>

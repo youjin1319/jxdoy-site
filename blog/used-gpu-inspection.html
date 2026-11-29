@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<title data-i18n="meta.title">二手GPU验机流程：从GPU-Z到FurMark完整七步 | 杭州九旭</title>
+<meta name="description" content="买二手A100/H100/4090必做的七步验机。GPU-Z查参数、FurMark烤机、3DMark比跑分、SN码查保修，每步该看什么数值、什么范围算正常。">
+<meta name="keywords" content="二手GPU验机,二手显卡检测,A100验机,H100验机,GPU-Z检测,FurMark烤机">
+<link rel="canonical" href="https://jxdoy.com/blog/used-gpu-inspection">
+<meta property="og:type" content="article">
+<meta property="og:title" content="二手GPU验机流程：从GPU-Z到FurMark完整七步">
+<meta property="og:url" content="https://jxdoy.com/blog/used-gpu-inspection">
+<meta property="og:locale" content="zh_CN">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "二手GPU验机流程：从GPU-Z到FurMark完整七步",
+  "description": "二手GPU完整验机流程，含参数核对、烤机测试、跑分对比、SN码验证的判读标准。",
+  "datePublished": "2026-10-14",
+  "dateModified": "2026-10-14",
+  "author": { "@type": "Organization", "name": "杭州九旭", "url": "https://jxdoy.com" },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://jxdoy.com/#organization",
+    "name": "杭州九旭",
+    "logo": { "@type": "ImageObject", "url": "https://jxdoy.com/assets/images/logo.svg" }
+  },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://jxdoy.com/blog/used-gpu-inspection" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "二手GPU验机最重要的一步是什么？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "SN码验证。前三步（GPU-Z参数、外观检查、SN码）能在5分钟内排除80%的坑，因为参数可以伪造、外观可以清洗，但SN码是厂商数据库里唯一的身份凭证，一查就知道这张卡是不是翻新、是否过保、有没有维修记录。建议拿到卡第一件事就是上厂商官网或官方客服核验SN。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "FurMark烤机多久才算过关？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "建议至少30分钟，企业级GPU建议跑满12小时。判断标准不只看是否花屏，还要看三项：一是温度是否稳定在85°C以内且曲线平缓无跳变；二是能否维持稳定功耗（不出现功耗墙异常降频）；三是烤机结束后能否正常恢复。只跑十分钟就得出'没问题'的结论，风险很高。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "怎么通过外观判断二手GPU成色？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "看五处：一是PCB背面核心对应区域是否发黄发黑（长期高温的证据）；二是显存颗粒周围的助焊剂残留与焊点光泽（有二次焊接痕迹说明修过）；三是风扇轴承磨损与扇叶积灰厚度；四是螺丝是否有拆装划痕；五是接口挡板是否有氧化。任何一处异常都需要进一步核查。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "二手GPU跑分比官方低多少算正常？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "正常范围是比官方标称低5%以内，主要来自散热差异与测试环境。如果低10%以上，需要警惕：可能是显存部分通道失效、供电模组老化导致功耗墙受限、或核心已被降频。此时应要求卖方提供完整的三项检测报告（GPU-Z参数+压力测试+跑分对比）再决定是否成交。"
+      }
+    }
+  ]
+}
+</script>
+
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #0a0a0f; color: #e0e0ec; font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; line-height: 1.85; padding: 104px 20px 40px; }
+.wrap { max-width: 780px; margin: 0 auto; }
+.breadcrumb { font-size: 14px; color: #7a7a90; margin-bottom: 24px; }
+.breadcrumb a { color: #5b9dff; text-decoration: none; }
+h1 { font-size: 30px; font-weight: 700; color: #fff; margin-bottom: 14px; line-height: 1.4; }
+.meta { color: #606078; font-size: 14px; margin-bottom: 32px; padding-bottom: 20px; border-bottom: 1px solid #1e1e2e; }
+h2 { font-size: 22px; color: #fff; margin: 40px 0 16px; padding-left: 12px; border-left: 3px solid #5b9dff; }
+h3 { font-size: 18px; color: #d0d0e0; margin: 28px 0 12px; }
+p { margin-bottom: 16px; color: #c0c0d0; }
+ul, ol { margin: 0 0 20px 24px; color: #c0c0d0; }
+li { margin-bottom: 8px; }
+table { width: 100%; border-collapse: collapse; margin: 20px 0 28px; font-size: 15px; }
+th { background: #16161f; color: #fff; text-align: left; padding: 12px 14px; border: 1px solid #24243a; font-weight: 600; }
+td { padding: 12px 14px; border: 1px solid #24243a; color: #c0c0d0; }
+tr:nth-child(even) td { background: #10101a; }
+strong { color: #fff; }
+.step { background:#12121c; border:1px solid #1e1e2e; border-radius:10px; padding:20px; margin:18px 0; }
+.step-num { display:inline-block; background:#5b9dff; color:#0a0a0f; font-weight:700; width:26px; height:26px; line-height:26px; text-align:center; border-radius:6px; margin-right:10px; font-size:15px; }
+.step h3 { display:inline; margin:0; font-size:18px; color:#fff; }
+.step p { margin-top:12px; }
+.warn { background: #1a1410; border-left: 3px solid #ff9d4d; padding: 16px 18px; margin: 24px 0; border-radius: 6px; color: #e0c0a0; font-size: 15px; }
+.cta { margin-top: 48px; padding: 28px; background: linear-gradient(135deg,#12121c,#1a1a2e); border: 1px solid #2a2a3e; border-radius: 12px; text-align: center; }
+.cta h3 { margin-top: 0; color: #fff; margin-left:0; }
+.cta p { color: #9090a8; font-size: 15px; }
+.cta a { display: inline-block; background: #5b9dff; color: #0a0a0f; padding: 12px 32px; border-radius: 8px; text-decoration: none; font-weight: 600; }
+footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid #1e1e2e; color: #606078; font-size: 14px; text-align: center; }
+footer a { color: #5b9dff; text-decoration: none; }
+</style>
+<link rel="stylesheet" href="../css/layout.css">
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GLPMJ9Z9G1"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-GLPMJ9Z9G1', { anonymize_ip: true });
+</script>
+<!-- End Google Analytics 4 -->
+<!-- Microsoft Clarity -->
+<script type="text/javascript">
+(function(c,l,a,r,i,t,y){
+  c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+  t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+  y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(window, document, "clarity", "script", "zc05idord1");
+</script>
+<!-- End Microsoft Clarity -->
+</head>
+<body>
+
+<!-- 全局导航（根 Layout）：js/layout.js 注入 -->
+<script src="../js/layout.js"></script>
+<div class="wrap">
+
+<div class="breadcrumb"><a href="https://jxdoy.com/" data-i18n="art.inspection.crumbHome">首页</a> › <a href="/blog/" data-i18n="footer.kb">技术知识库</a> › <span data-i18n="art.inspection.crumbCat">二手交易</span></div>
+
+<h1 data-i18n="art.inspection.h1">二手GPU验机流程：从GPU-Z到FurMark完整七步</h1>
+<div class="meta" data-i18n="art.inspection.meta">杭州九旭技术团队 · 2026-10-14 · 阅读约8分钟</div>
+
+<p data-i18n-html="art.inspection.lead">买二手A100能省几万块，但买错了可能省下的钱全打水漂。<strong>二手GPU市场水很深，但验机这件事本身不复杂</strong>——只要按顺序做这七步，绝大多数坑都能避开。</p>
+
+<div class="warn" data-i18n-html="art.inspection.warnCore">
+<strong>核心原则：</strong>凡是无法提供完整检测报告、无法现场验机、催你"赶紧定"的，直接放弃。正规卖家不怕验。
+</div>
+
+<h2 data-i18n="art.inspection.h2steps">七步验机流程</h2>
+
+<div class="step">
+<span class="step-num">1</span><h3 data-i18n="art.inspection.s1title">外观检查（2分钟）</h3>
+<p data-i18n="art.inspection.s1intro">重点看五处：</p>
+<table>
+<tr><th data-i18n="art.inspection.t1th1">部位</th><th data-i18n="art.inspection.t1th2">看什么</th><th data-i18n="art.inspection.t1th3">异常信号</th></tr>
+<tr><td data-i18n="art.inspection.t1r1c1">PCB背面核心区</td><td data-i18n="art.inspection.t1r1c2">是否发黄发黑</td><td data-i18n="art.inspection.t1r1c3">长期高温运行，可能经历过矿场环境</td></tr>
+<tr><td data-i18n="art.inspection.t1r2c1">显存颗粒周边</td><td data-i18n="art.inspection.t1r2c2">助焊剂残留、焊点光泽</td><td data-i18n="art.inspection.t1r2c3">有二次焊接痕迹 → 修过</td></tr>
+<tr><td data-i18n="art.inspection.t1r3c1">风扇</td><td data-i18n="art.inspection.t1r3c2">轴承旷量、扇叶积灰</td><td data-i18n="art.inspection.t1r3c3">积灰厚且结块 → 高负荷长跑过</td></tr>
+<tr><td data-i18n="art.inspection.t1r4c1">螺丝</td><td data-i18n="art.inspection.t1r4c2">拆装划痕</td><td data-i18n="art.inspection.t1r4c3">有划痕 → 被拆开过</td></tr>
+<tr><td data-i18n="art.inspection.t1r5c1">接口挡板</td><td data-i18n="art.inspection.t1r5c2">氧化、锈迹</td><td data-i18n="art.inspection.t1r5c3">环境潮湿</td></tr>
+</table>
+</div>
+
+<div class="step">
+<span class="step-num">2</span><h3 data-i18n="art.inspection.s2title">GPU-Z 参数核对（3分钟）</h3>
+<p data-i18n="art.inspection.s2intro">打开GPU-Z，逐项对照官方规格：</p>
+<table>
+<tr><th data-i18n="art.inspection.t2th1">参数</th><th data-i18n="art.inspection.t2th2">要注意的</th></tr>
+<tr><td data-i18n="art.inspection.t2r1c1">显存容量</td><td data-i18n="art.inspection.t2r1c2">必须完全一致，少1GB都不行</td></tr>
+<tr><td data-i18n="art.inspection.t2r2c1">显存类型</td><td data-i18n="art.inspection.t2r2c2">如H100应为HBM3，若显示HBM2 → 假卡</td></tr>
+<tr><td data-i18n="art.inspection.t2r3c1">显存带宽</td><td data-i18n="art.inspection.t2r3c2">明显偏低 → 部分通道失效</td></tr>
+<tr><td>Bus Interface</td><td data-i18n="art.inspection.t2r4c2">应正常协商到满速（如PCIe 4.0 x16）</td></tr>
+<tr><td data-i18n="art.inspection.t2r5c1">GPU核心代号</td><td data-i18n="art.inspection.t2r5c2">用"Fake GPU"检测功能交叉验证</td></tr>
+</table>
+</div>
+
+<div class="step">
+<span class="step-num">3</span><h3 data-i18n="art.inspection.s3title">SN码验证（关键一步）</h3>
+<p data-i18n-html="art.inspection.s3intro"><strong>这是唯一无法伪造的证据。</strong>通过三步核验：</p>
+<ol>
+<li data-i18n="art.inspection.ol3a">卡片本体SN 与 包装盒/系统读取的SN 是否三码一致</li>
+<li data-i18n="art.inspection.ol3b">上厂商官网或官方客服查询：保修状态、生产日期、是否在册</li>
+<li data-i18n="art.inspection.ol3c">核对生产日期与卖家声称的使用时长是否矛盾</li>
+</ol>
+<p data-i18n="art.inspection.s3warn">如果SN查不到、或显示生产日期与外观成色严重不符，立即放弃。</p>
+</div>
+
+<div class="step">
+<span class="step-num">4</span><h3 data-i18n="art.inspection.s4title">FurMark 满载烤机（30分钟起）</h3>
+<p data-i18n="art.inspection.s4intro">看三项，不只看花不花屏：</p>
+<table>
+<tr><th data-i18n="art.inspection.t3th1">观察项</th><th data-i18n="art.inspection.t3th2">正常范围</th><th data-i18n="art.inspection.t3th3">异常</th></tr>
+<tr><td data-i18n="art.inspection.t3r1c1">核心温度</td><td data-i18n="art.inspection.t3r1c2">稳定在85°C以内，曲线平缓</td><td data-i18n="art.inspection.t3r1c3">超过90°C 或频繁跳变</td></tr>
+<tr><td data-i18n="art.inspection.t3r2c1">功耗维持</td><td data-i18n="art.inspection.t3r2c2">稳定达到标称TDP</td><td data-i18n="art.inspection.t3r2c3">明显低于标称 → 功耗墙受限</td></tr>
+<tr><td data-i18n="art.inspection.t3r3c1">画面稳定性</td><td data-i18n="art.inspection.t3r3c2">无花屏、无黑屏、无掉驱动</td><td data-i18n="art.inspection.t3r3c3">任一出现即淘汰</td></tr>
+</table>
+</div>
+
+<div class="step">
+<span class="step-num">5</span><h3 data-i18n="art.inspection.s5title">3DMark 跑分对比</h3>
+<p data-i18n="art.inspection.s5intro">跑分结果与官方标称对比：</p>
+<ul>
+<li data-i18n-html="art.inspection.li5a"><strong>低5%以内</strong> → 正常，散热与环境差异</li>
+<li data-i18n-html="art.inspection.li5b"><strong>低5-10%</strong> → 需要进一步排查原因</li>
+<li data-i18n-html="art.inspection.li5c"><strong>低10%以上</strong> → 大概率有问题，要求解释或放弃</li>
+</ul>
+</div>
+
+<div class="step">
+<span class="step-num">6</span><h3 data-i18n="art.inspection.s6title">显存专项测试（企业级卡必做）</h3>
+<p data-i18n="art.inspection.s6intro">对于A100/H100这类高价值卡，务必做显存专项测试：</p>
+<ul>
+<li data-i18n="art.inspection.li6a">Linux 环境：用 MATS 工具，能精确定位到第几颗显存颗粒</li>
+<li data-i18n="art.inspection.li6b">Windows 环境：用 OCCT 的 VRAM 测试功能</li>
+<li data-i18n="art.inspection.li6c">判读：任何报错都不能接受，显存故障会扩散</li>
+</ul>
+</div>
+
+<div class="step">
+<span class="step-num">7</span><h3 data-i18n="art.inspection.s7title">稳定性复测（最后一道关）</h3>
+<p data-i18n="art.inspection.s7intro">跑实际业务场景的负载，而不只是跑分工具。比如：</p>
+<ul>
+<li data-i18n="art.inspection.li7a">AI卡：跑一段真实推理或训练任务</li>
+<li data-i18n="art.inspection.li7b">游戏卡：跑实际游戏30分钟以上</li>
+<li data-i18n="art.inspection.li7c">观察是否出现驱动重置、任务报错、性能衰减</li>
+</ul>
+</div>
+
+<h2 data-i18n="art.inspection.h2traps">三类典型陷阱与识别方法</h2>
+
+<table>
+<tr><th data-i18n="art.inspection.t4th1">陷阱</th><th data-i18n="art.inspection.t4th2">话术</th><th data-i18n="art.inspection.t4th3">识别</th></tr>
+<tr><td data-i18n-html="art.inspection.t4r1c1"><strong>翻新矿卡</strong></td><td data-i18n="art.inspection.t4r1c2">"个人自用，只打游戏"</td><td data-i18n="art.inspection.t4r1c3">PCB发黄 + 风扇积灰 + SN生产日期与实际不符</td></tr>
+<tr><td data-i18n-html="art.inspection.t4r2c1"><strong>维修过的卡</strong></td><td data-i18n="art.inspection.t4r2c2">"没修过，原装"</td><td data-i18n="art.inspection.t4r2c3">显存焊点有二次焊接痕迹 + 螺丝划痕</td></tr>
+<tr><td data-i18n-html="art.inspection.t4r3c1"><strong>降频卡</strong></td><td data-i18n="art.inspection.t4r3c2">"跑分低是散热问题"</td><td data-i18n="art.inspection.t4r3c3">烤机功耗明显低于标称 → 硬件降频而非散热</td></tr>
+</table>
+
+<div class="warn" data-i18n-html="art.inspection.warnTip">
+<strong>一个实用建议：</strong>要求卖家提供"GPU-Z截图 + 烤机录像 + 跑分截图"三件套，且录像中要能看到SN码。愿意提供这三样的卖家，出问题的概率大幅降低。
+</div>
+
+<h2 data-i18n="art.inspection.h2offer">我们能提供什么</h2>
+
+<p data-i18n="art.inspection.poffer">杭州九旭的每张二手GPU在售前都经过三重检测，并出具完整报告：</p>
+<ul>
+<li data-i18n-html="art.inspection.liOffer1"><strong>GPU-Z 参数校验</strong>：确认型号、容量、带宽与标称一致</li>
+<li data-i18n-html="art.inspection.liOffer2"><strong>FurMark 烤机30分钟</strong>：记录完整温度与功耗曲线</li>
+<li data-i18n-html="art.inspection.liOffer3"><strong>3DMark 跑分对比</strong>：附跑分截图，可自行复核</li>
+<li data-i18n-html="art.inspection.liOffer4"><strong>高清实拍 + SN码</strong>：支持官方渠道核验保修状态</li>
+</ul>
+
+<div class="cta">
+<h3 data-i18n="art.inspection.ctaTitle">查看在售二手GPU</h3>
+<p data-i18n="art.inspection.ctaSub">每张卡附完整检测报告 · SN码可查 · 30天质保 · 平台担保交易</p>
+<a href="https://jxdoy.com/product" data-i18n="hero.browse">浏览产品</a>
+</div>
+
+<footer>
+<span data-i18n="art.inspection.footText">杭州九旭 · 英伟达GPU二手交易与芯片级维修</span><br>
+<a href="https://jxdoy.com/" data-i18n="footer.backHome">返回首页</a> · <a href="/blog/" data-i18n="footer.kb">技术知识库</a><br><span class="blog-contact-line"><span data-i18n="contact.phone">电话</span> +86 13325714313 · <span data-i18n="contact.wechat">微信</span> 13325714313 <button type="button" class="copy-btn" data-copy="13325714313" data-done-zh="已复制" data-done-en="Copied" data-i18n="contact.copy" onclick="jxCopy(this)">复制</button> · <span data-i18n="contact.whatsapp">WhatsApp</span> <a href="https://wa.me/8613325714313" target="_blank" rel="noopener">+86 13325714313</a> · <span data-i18n="contact.email">邮箱</span> <a href="mailto:xjhua188@gmail.com">xjhua188@gmail.com</a></span>
+</footer>
+
+</div>
+<script src="../js/i18n.js"></script>
+<script>
+i18n.register({
+  'meta.title': { zh:'二手GPU验机流程：从GPU-Z到FurMark完整七步 | 杭州九旭', en:'Used GPU Inspection Checklist: The Full 7-Step Process from GPU-Z to FurMark | Hangzhou Jiuxu' },
+  'art.inspection.crumbHome': { zh:'首页', en:'Home' },
+  'art.inspection.crumbCat': { zh:'二手交易', en:'Pre-Owned Trading' },
+  'art.inspection.h1': { zh:'二手GPU验机流程：从GPU-Z到FurMark完整七步', en:'Used GPU Inspection Process: The Full 7 Steps from GPU-Z to FurMark' },
+  'art.inspection.meta': { zh:'杭州九旭技术团队 · 2026-10-14 · 阅读约8分钟', en:'Hangzhou Jiuxu Tech Team · 2026-10-14 · ~8 min read' },
+  'art.inspection.lead': { zh:'买二手A100能省几万块，但买错了可能省下的钱全打水漂。<strong>二手GPU市场水很深，但验机这件事本身不复杂</strong>——只要按顺序做这七步，绝大多数坑都能避开。', en:'Buying a used A100 can save you tens of thousands of yuan, but the wrong purchase can wipe out every yuan saved. <strong>The used GPU market is full of traps, yet inspecting a card is not complicated</strong> — follow these seven steps in order and you will avoid almost all of them.' },
+  'art.inspection.warnCore': { zh:'<strong>核心原则：</strong>凡是无法提供完整检测报告、无法现场验机、催你"赶紧定"的，直接放弃。正规卖家不怕验。', en:'<strong>Core rule:</strong> walk away from any seller who cannot provide a complete test report, cannot allow on-site inspection, or rushes you to "decide now". Reputable sellers are not afraid of being inspected.' },
+  'art.inspection.h2steps': { zh:'七步验机流程', en:'The 7-Step Inspection Process' },
+  'art.inspection.s1title': { zh:'外观检查（2分钟）', en:'Visual Inspection (2 min)' },
+  'art.inspection.s1intro': { zh:'重点看五处：', en:'Focus on five areas:' },
+  'art.inspection.t1th1': { zh:'部位', en:'Area' },
+  'art.inspection.t1th2': { zh:'看什么', en:'What to Check' },
+  'art.inspection.t1th3': { zh:'异常信号', en:'Warning Signs' },
+  'art.inspection.t1r1c1': { zh:'PCB背面核心区', en:'PCB back, core area' },
+  'art.inspection.t1r1c2': { zh:'是否发黄发黑', en:'Yellowing or darkening' },
+  'art.inspection.t1r1c3': { zh:'长期高温运行，可能经历过矿场环境', en:'Long-term high-temperature operation — possibly a mining past' },
+  'art.inspection.t1r2c1': { zh:'显存颗粒周边', en:'Around the VRAM chips' },
+  'art.inspection.t1r2c2': { zh:'助焊剂残留、焊点光泽', en:'Flux residue, solder joint luster' },
+  'art.inspection.t1r2c3': { zh:'有二次焊接痕迹 → 修过', en:'Re-soldering marks → repaired before' },
+  'art.inspection.t1r3c1': { zh:'风扇', en:'Fans' },
+  'art.inspection.t1r3c2': { zh:'轴承旷量、扇叶积灰', en:'Bearing play, dust on the blades' },
+  'art.inspection.t1r3c3': { zh:'积灰厚且结块 → 高负荷长跑过', en:'Thick, caked-on dust → ran heavy loads for a long time' },
+  'art.inspection.t1r4c1': { zh:'螺丝', en:'Screws' },
+  'art.inspection.t1r4c2': { zh:'拆装划痕', en:'Disassembly scratches' },
+  'art.inspection.t1r4c3': { zh:'有划痕 → 被拆开过', en:'Scratches present → opened before' },
+  'art.inspection.t1r5c1': { zh:'接口挡板', en:'I/O bracket' },
+  'art.inspection.t1r5c2': { zh:'氧化、锈迹', en:'Oxidation, rust' },
+  'art.inspection.t1r5c3': { zh:'环境潮湿', en:'Humid environment' },
+  'art.inspection.s2title': { zh:'GPU-Z 参数核对（3分钟）', en:'GPU-Z Spec Verification (3 min)' },
+  'art.inspection.s2intro': { zh:'打开GPU-Z，逐项对照官方规格：', en:'Open GPU-Z and compare each item against the official spec:' },
+  'art.inspection.t2th1': { zh:'参数', en:'Parameter' },
+  'art.inspection.t2th2': { zh:'要注意的', en:'What to Watch' },
+  'art.inspection.t2r1c1': { zh:'显存容量', en:'VRAM capacity' },
+  'art.inspection.t2r1c2': { zh:'必须完全一致，少1GB都不行', en:'Must match exactly — even 1GB short is unacceptable' },
+  'art.inspection.t2r2c1': { zh:'显存类型', en:'VRAM type' },
+  'art.inspection.t2r2c2': { zh:'如H100应为HBM3，若显示HBM2 → 假卡', en:'An H100 should show HBM3; if it shows HBM2 → fake card' },
+  'art.inspection.t2r3c1': { zh:'显存带宽', en:'Memory bandwidth' },
+  'art.inspection.t2r3c2': { zh:'明显偏低 → 部分通道失效', en:'Noticeably low → some channels have failed' },
+  'art.inspection.t2r4c2': { zh:'应正常协商到满速（如PCIe 4.0 x16）', en:'Should negotiate to full speed (e.g. PCIe 4.0 x16)' },
+  'art.inspection.t2r5c1': { zh:'GPU核心代号', en:'GPU core codename' },
+  'art.inspection.t2r5c2': { zh:'用"Fake GPU"检测功能交叉验证', en:'Cross-check with the "Fake GPU" detection feature' },
+  'art.inspection.s3title': { zh:'SN码验证（关键一步）', en:'SN Verification (The Critical Step)' },
+  'art.inspection.s3intro': { zh:'<strong>这是唯一无法伪造的证据。</strong>通过三步核验：', en:'<strong>This is the one piece of evidence that cannot be forged.</strong> Verify it in three steps:' },
+  'art.inspection.ol3a': { zh:'卡片本体SN 与 包装盒/系统读取的SN 是否三码一致', en:'Check that the SN on the card, the box, and the system readout all match' },
+  'art.inspection.ol3b': { zh:'上厂商官网或官方客服查询：保修状态、生产日期、是否在册', en:'Query the vendor website or official support: warranty status, manufacture date, whether it is on record' },
+  'art.inspection.ol3c': { zh:'核对生产日期与卖家声称的使用时长是否矛盾', en:'Cross-check the manufacture date against the seller\'s claimed usage duration' },
+  'art.inspection.s3warn': { zh:'如果SN查不到、或显示生产日期与外观成色严重不符，立即放弃。', en:'If the SN cannot be found, or the manufacture date badly contradicts the card\'s condition, walk away immediately.' },
+  'art.inspection.s4title': { zh:'FurMark 满载烤机（30分钟起）', en:'FurMark Full-Load Burn-In (30 min minimum)' },
+  'art.inspection.s4intro': { zh:'看三项，不只看花不花屏：', en:'Watch three things, not just screen artifacts:' },
+  'art.inspection.t3th1': { zh:'观察项', en:'Metric' },
+  'art.inspection.t3th2': { zh:'正常范围', en:'Normal Range' },
+  'art.inspection.t3th3': { zh:'异常', en:'Abnormal' },
+  'art.inspection.t3r1c1': { zh:'核心温度', en:'Core temperature' },
+  'art.inspection.t3r1c2': { zh:'稳定在85°C以内，曲线平缓', en:'Stable below 85°C, smooth curve' },
+  'art.inspection.t3r1c3': { zh:'超过90°C 或频繁跳变', en:'Above 90°C or frequent spikes' },
+  'art.inspection.t3r2c1': { zh:'功耗维持', en:'Power draw' },
+  'art.inspection.t3r2c2': { zh:'稳定达到标称TDP', en:'Holds steadily at the rated TDP' },
+  'art.inspection.t3r2c3': { zh:'明显低于标称 → 功耗墙受限', en:'Well below rating → power limit throttling' },
+  'art.inspection.t3r3c1': { zh:'画面稳定性', en:'Display stability' },
+  'art.inspection.t3r3c2': { zh:'无花屏、无黑屏、无掉驱动', en:'No artifacts, no black screens, no driver resets' },
+  'art.inspection.t3r3c3': { zh:'任一出现即淘汰', en:'Any of these → reject the card' },
+  'art.inspection.s5title': { zh:'3DMark 跑分对比', en:'3DMark Score Comparison' },
+  'art.inspection.s5intro': { zh:'跑分结果与官方标称对比：', en:'Compare the score against official reference numbers:' },
+  'art.inspection.li5a': { zh:'<strong>低5%以内</strong> → 正常，散热与环境差异', en:'<strong>Within 5% below</strong> → normal; cooling and environment differences' },
+  'art.inspection.li5b': { zh:'<strong>低5-10%</strong> → 需要进一步排查原因', en:'<strong>5–10% below</strong> → the cause needs further investigation' },
+  'art.inspection.li5c': { zh:'<strong>低10%以上</strong> → 大概率有问题，要求解释或放弃', en:'<strong>More than 10% below</strong> → likely a problem; demand an explanation or walk away' },
+  'art.inspection.s6title': { zh:'显存专项测试（企业级卡必做）', en:'VRAM-Specific Testing (Must-Do for Enterprise Cards)' },
+  'art.inspection.s6intro': { zh:'对于A100/H100这类高价值卡，务必做显存专项测试：', en:'For high-value cards like the A100/H100, VRAM-specific testing is a must:' },
+  'art.inspection.li6a': { zh:'Linux 环境：用 MATS 工具，能精确定位到第几颗显存颗粒', en:'On Linux: use the MATS tool to pinpoint exactly which VRAM chip is failing' },
+  'art.inspection.li6b': { zh:'Windows 环境：用 OCCT 的 VRAM 测试功能', en:'On Windows: use OCCT\'s VRAM test' },
+  'art.inspection.li6c': { zh:'判读：任何报错都不能接受，显存故障会扩散', en:'Reading results: no errors are acceptable — VRAM faults spread' },
+  'art.inspection.s7title': { zh:'稳定性复测（最后一道关）', en:'Stability Re-Test (The Final Gate)' },
+  'art.inspection.s7intro': { zh:'跑实际业务场景的负载，而不只是跑分工具。比如：', en:'Run a real workload, not just benchmark tools. For example:' },
+  'art.inspection.li7a': { zh:'AI卡：跑一段真实推理或训练任务', en:'AI cards: run a real inference or training job' },
+  'art.inspection.li7b': { zh:'游戏卡：跑实际游戏30分钟以上', en:'Gaming cards: play an actual game for 30+ minutes' },
+  'art.inspection.li7c': { zh:'观察是否出现驱动重置、任务报错、性能衰减', en:'Watch for driver resets, job errors, or performance decay' },
+  'art.inspection.h2traps': { zh:'三类典型陷阱与识别方法', en:'Three Common Scams and How to Spot Them' },
+  'art.inspection.t4th1': { zh:'陷阱', en:'Scam' },
+  'art.inspection.t4th2': { zh:'话术', en:'Seller Pitch' },
+  'art.inspection.t4th3': { zh:'识别', en:'How to Spot It' },
+  'art.inspection.t4r1c1': { zh:'<strong>翻新矿卡</strong>', en:'<strong>Refurbished mining card</strong>' },
+  'art.inspection.t4r1c2': { zh:'"个人自用，只打游戏"', en:'"Personal use, gaming only"' },
+  'art.inspection.t4r1c3': { zh:'PCB发黄 + 风扇积灰 + SN生产日期与实际不符', en:'Yellowed PCB + dusty fans + SN manufacture date inconsistent with reality' },
+  'art.inspection.t4r2c1': { zh:'<strong>维修过的卡</strong>', en:'<strong>Previously repaired card</strong>' },
+  'art.inspection.t4r2c2': { zh:'"没修过，原装"', en:'"Never repaired, all original"' },
+  'art.inspection.t4r2c3': { zh:'显存焊点有二次焊接痕迹 + 螺丝划痕', en:'Re-soldering marks on VRAM joints + screw scratches' },
+  'art.inspection.t4r3c1': { zh:'<strong>降频卡</strong>', en:'<strong>Throttled card</strong>' },
+  'art.inspection.t4r3c2': { zh:'"跑分低是散热问题"', en:'"Low scores are just a cooling issue"' },
+  'art.inspection.t4r3c3': { zh:'烤机功耗明显低于标称 → 硬件降频而非散热', en:'Burn-in power well below rating → hardware throttling, not cooling' },
+  'art.inspection.warnTip': { zh:'<strong>一个实用建议：</strong>要求卖家提供"GPU-Z截图 + 烤机录像 + 跑分截图"三件套，且录像中要能看到SN码。愿意提供这三样的卖家，出问题的概率大幅降低。', en:'<strong>A practical tip:</strong> ask the seller for the three-piece set — "GPU-Z screenshot + burn-in video + benchmark screenshot" — and make sure the SN code is visible in the video. Sellers willing to provide all three are far less likely to have problems.' },
+  'art.inspection.h2offer': { zh:'我们能提供什么', en:'What We Offer' },
+  'art.inspection.poffer': { zh:'杭州九旭的每张二手GPU在售前都经过三重检测，并出具完整报告：', en:'Every pre-owned GPU from Hangzhou Jiuxu undergoes triple testing before sale and comes with a complete report:' },
+  'art.inspection.liOffer1': { zh:'<strong>GPU-Z 参数校验</strong>：确认型号、容量、带宽与标称一致', en:'<strong>GPU-Z spec validation</strong>: model, capacity, and bandwidth confirmed to match the spec' },
+  'art.inspection.liOffer2': { zh:'<strong>FurMark 烤机30分钟</strong>：记录完整温度与功耗曲线', en:'<strong>30-minute FurMark burn-in</strong>: full temperature and power curves recorded' },
+  'art.inspection.liOffer3': { zh:'<strong>3DMark 跑分对比</strong>：附跑分截图，可自行复核', en:'<strong>3DMark score comparison</strong>: benchmark screenshots included for your own verification' },
+  'art.inspection.liOffer4': { zh:'<strong>高清实拍 + SN码</strong>：支持官方渠道核验保修状态', en:'<strong>HD photos + SN code</strong>: warranty status verifiable through official channels' },
+  'art.inspection.ctaTitle': { zh:'查看在售二手GPU', en:'Browse Pre-Owned GPUs' },
+  'art.inspection.ctaSub': { zh:'每张卡附完整检测报告 · SN码可查 · 30天质保 · 平台担保交易', en:'Full test report per card · Verifiable SN · 30-day warranty · Escrow-secured transactions' },
+  'art.inspection.footText': { zh:'杭州九旭 · 英伟达GPU二手交易与芯片级维修', en:'Hangzhou Jiuxu · Pre-Owned NVIDIA GPU Trading & Chip-Level Repair' }
+});
+</script>
+<script src="https://lead-bot.xjhua188.workers.dev/widget.js?site=jxdoy" defer></script>
+</body>
+</html>
